@@ -1,0 +1,18 @@
+@import "@/styles/variables";
+
+.socialMediaButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.socialMediaIcon {
+  opacity: 20%;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  color: $color-pink;
+  &:hover {
+    opacity: 100%;
+    color: $color-text;
+  }
+}

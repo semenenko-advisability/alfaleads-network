@@ -1,10 +1,10 @@
-import styles from "@/styles/ui/AuthButtons.module.scss";
+import styles from "@/styles/ui/AuthButton.module.scss";
 
-interface AuthButtonsProps {
+interface AuthButtonProps {
   text: string;
 }
 
-export const AuthButtons = ({ text }: AuthButtonsProps) => {
+export const AuthButton = ({ text }: AuthButtonProps) => {
   return (
     <button
       type="button"

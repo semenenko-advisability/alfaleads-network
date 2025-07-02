@@ -1,0 +1,19 @@
+@import "@/styles/variables";
+
+.goUpButton {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid #ffffff20;
+  border: 1px solid;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease-in-out;
+  &:hover {
+    border: 1px solid $color-button-hover-border;
+  }
+}

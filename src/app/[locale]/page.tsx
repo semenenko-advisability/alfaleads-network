@@ -1,7 +1,108 @@
+"use client";
+import styles from "@/styles/page.module.scss";
+import ArrowRight from "@/assets/icons/arrow-right.svg";
+
+import { ActionButton } from "@/components/ui/ActionButton";
+import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
+import { GoUpButton } from "@/components/ui/GoUpButton";
+import { StatisticBanner } from "@/components/ui/StatisticBanner";
+import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
+
 export default function Home() {
   return (
-    <div>
-      <main>{/* <h1>Hello World</h1> */}</main>
-    </div>
+    <>
+      <main>
+        <div
+          style={{
+            width: "100%",
+            height: "100vh",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              top: 0,
+              left: 0,
+              zIndex: -1,
+            }}
+          >
+            <source src="/videos/waves.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div className={styles.callToActionContainer}>
+          <div className={styles.readyToJoinContainer}>
+            <ArrowRight width={24} height={24} />
+            <h2 className={styles.readyToJoin}>Ready to join?</h2>
+          </div>
+          <h2 className={styles.readyToJoin_subtitle}>
+            {"Let's turn your traffic into business."}
+          </h2>
+        </div>
+
+        <div className={styles.actionButtonsContainer}>
+          <ActionButton text="Affiliates" onClick={() => {}} />
+          <ActionButton text="Advertisers" onClick={() => {}} secondaryColor />
+        </div>
+
+        <div className={styles.logosContainer}>
+          <h1 className={styles.logo_global}>GLOBAL</h1>
+          <div className={styles.igamingAffiliateContainer}>
+            <h1 className={styles.logo_igaming}>IGAMING</h1>
+            <h1 className={styles.logo_affiliate}>AFFILIATE</h1>
+          </div>
+          <h1 className={styles.logo_network}>NETWORK</h1>
+        </div>
+
+        <div className={styles.followUsContainer}>
+          <p className={styles.followUsText}>
+            Follow us
+            <br />
+            on social media
+          </p>
+
+          <SocialMediaButton variant="instagram" onClick={() => {}} />
+
+          <SocialMediaButton variant="linkedIn" onClick={() => {}} />
+        </div>
+
+        <LayoutWrapper>
+          <div className={styles.statisticsBannersContainer}>
+            <StatisticBanner
+              count="1000+"
+              text={`Direct advertisers\non our platform`}
+            />
+
+            <StatisticBanner count="5000+" text="Offers worldwide" />
+
+            <StatisticBanner
+              count="220%"
+              text={`Average growth of our top 5\npartners over the past year`}
+            />
+
+            <StatisticBanner
+              count="60%"
+              text={`Of our traffic comes\nfrom SEO`}
+            />
+          </div>
+        </LayoutWrapper>
+      </main>
+
+      {/* <LayoutWrapper>
+
+      </LayoutWrapper> */}
+
+      <GoUpButton />
+    </>
   );
 }

@@ -1,0 +1,32 @@
+@import "@/styles/variables";
+
+.actionButton {
+  height: 43px;
+  padding: 0 38px;
+  background-color: $color-pink;
+  border: 1px solid $color-pink;
+  color: $color-text;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 600;
+  font-family: "RFDewi", sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &_secondaryColor {
+    background-color: #f5f5f51a;
+    border: 1px solid #f5f5f500;
+  }
+
+  &:hover {
+    background-color: transparent;
+    border: 1px solid $color-button-hover-border;
+  }
+
+  &:active {
+    background-color: $color-button-active-background;
+    border: 1px solid $color-button-active-background;
+    color: $color-text-secondary;
+  }
+}

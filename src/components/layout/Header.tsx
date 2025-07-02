@@ -1,6 +1,6 @@
 "use client";
 import styles from "@/styles/sections/header.module.scss";
-import { AuthButtons } from "../ui/AuthButtons";
+import { AuthButton } from "../ui/AuthButton";
 import { Burger } from "../ui/Burger";
 import Image from "next/image";
 
@@ -18,8 +18,8 @@ export const Header = () => {
 
       <div className={styles.buttonsContainer}>
         <div className={styles.authContainer}>
-          <AuthButtons text="Login" />
-          <AuthButtons text="Register" />
+          <AuthButton text="Login" />
+          <AuthButton text="Register" />
         </div>
 
         <div className={styles.actionButtonsContainer}>

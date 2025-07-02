@@ -1,0 +1,106 @@
+@import "@/styles/variables";
+
+.bgimage {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.callToActionContainer {
+  position: absolute;
+  top: 213px;
+  left: 20px;
+  width: 296px;
+}
+
+.readyToJoinContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.readyToJoin,
+.readyToJoin_subtitle {
+  font-size: 28px;
+  color: $color-text;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+}
+
+.readyToJoin_subtitle {
+  opacity: 0.5;
+}
+
+.actionButtonsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  position: absolute;
+  top: 225px;
+  left: 375px;
+}
+
+.logosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+}
+
+.logo_global,
+.logo_igaming,
+.logo_affiliate,
+.logo_network {
+  font-size: 100px;
+  font-weight: 700;
+  font-family: "RFDewi Expanded", sans-serif;
+  color: $color-text;
+  line-height: 80%;
+  text-transform: uppercase;
+}
+
+.logo_global {
+  align-self: center;
+}
+
+.logo_network {
+  padding-right: 20px;
+  align-self: end;
+}
+
+.igamingAffiliateContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding-right: 20px;
+  align-self: end;
+}
+
+.followUsContainer {
+  position: absolute;
+  bottom: 32px;
+  left: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.followUsText {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  line-height: 100%;
+}
+
+.statisticsBannersContainer {
+  margin-top: 87px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
