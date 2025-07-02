@@ -7,6 +7,7 @@ import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { GoUpButton } from "@/components/ui/GoUpButton";
 import { StatisticBanner } from "@/components/ui/StatisticBanner";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
+import { About } from "@/components/layout/mainPage/About";
 
 export default function Home() {
   return (
@@ -98,9 +99,9 @@ export default function Home() {
         </LayoutWrapper>
       </main>
 
-      {/* <LayoutWrapper>
-
-      </LayoutWrapper> */}
+      <LayoutWrapper>
+        <About />
+      </LayoutWrapper>
 
       <GoUpButton />
     </>
