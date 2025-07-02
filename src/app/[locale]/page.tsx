@@ -13,6 +13,7 @@ import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
 import { SEO } from "@/components/layout/mainPage/SEO";
+import { OurAwards } from "@/components/layout/mainPage/OurAwards";
 
 export default function Home() {
   return (
@@ -169,6 +170,10 @@ export default function Home() {
       </LayoutWrapper>
 
       <HorizontalLine />
+
+      <div className={styles.awardsSectionContainer}>
+        <OurAwards />
+      </div>
 
       <GoUpButton />
     </>
