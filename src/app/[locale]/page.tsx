@@ -11,6 +11,7 @@ import { About } from "@/components/layout/mainPage/About";
 import { WhatWeOffer } from "@/components/layout/mainPage/WhatWeOffer";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { VerticalLine } from "@/components/ui/VerticalLine";
+import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
 
 export default function Home() {
   return (
@@ -136,7 +137,17 @@ export default function Home() {
       <HorizontalLine />
 
       <LayoutWrapper>
-        <div className={styles.verticalLinesContainerCEO}>
+        <div className={styles.verticalLinesContainerCEOHeader}>
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+        </div>
+
+        <WordFromCEO />
+
+        <div className={styles.verticalLinesContainerCEOFooter}>
           <VerticalLine height={122} />
           <VerticalLine height={122} />
           <VerticalLine height={122} />

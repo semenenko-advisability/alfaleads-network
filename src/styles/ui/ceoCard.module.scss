@@ -1,0 +1,43 @@
+@import "@/styles/variables";
+
+.ceoCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 117px;
+}
+
+.imageContainer {
+  position: relative;
+  width: 315px;
+  height: 378px;
+}
+
+.textContainer {
+  padding: 34px 0;
+}
+
+.text {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 120%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.whoContainer {
+  margin-top: 62px;
+}
+
+.who,
+.position {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 140%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.position {
+  opacity: 50%;
+}

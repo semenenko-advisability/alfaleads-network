@@ -98,7 +98,8 @@
 }
 
 .verticalLinesContainer,
-.verticalLinesContainerCEO {
+.verticalLinesContainerCEOHeader,
+.verticalLinesContainerCEOFooter {
   margin: 0 auto;
   display: flex;
   flex-direction: row;
@@ -120,6 +121,10 @@
   gap: 20px;
 }
 
-.verticalLinesContainerCEO {
+.verticalLinesContainerCEOHeader {
   margin: 73px auto 136px auto;
+}
+
+.verticalLinesContainerCEOFooter {
+  margin: 94px auto 63px auto;
 }
