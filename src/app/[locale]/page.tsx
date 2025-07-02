@@ -8,6 +8,9 @@ import { GoUpButton } from "@/components/ui/GoUpButton";
 import { StatisticBanner } from "@/components/ui/StatisticBanner";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { About } from "@/components/layout/mainPage/About";
+import { WhatWeOffer } from "@/components/layout/mainPage/WhatWeOffer";
+import { HorizontalLine } from "@/components/ui/HorizontalLine";
+import { VerticalLine } from "@/components/ui/VerticalLine";
 
 export default function Home() {
   return (
@@ -78,6 +81,14 @@ export default function Home() {
         </div>
 
         <LayoutWrapper>
+          <div className={styles.verticalLinesContainer}>
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+          </div>
+
           <div className={styles.statisticsBannersContainer}>
             <StatisticBanner
               count="1000+"
@@ -96,11 +107,42 @@ export default function Home() {
               text={`Of our traffic comes\nfrom SEO`}
             />
           </div>
+
+          <div className={styles.verticalLinesContainer}>
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+            <VerticalLine height={60} />
+          </div>
         </LayoutWrapper>
       </main>
 
       <LayoutWrapper>
         <About />
+        <div className={styles.verticalLinesContainer}>
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+        </div>
+      </LayoutWrapper>
+
+      <HorizontalLine />
+
+      <LayoutWrapper>
+        <WhatWeOffer />
+      </LayoutWrapper>
+
+      <HorizontalLine />
+
+      <LayoutWrapper>
+        <div className={styles.verticalLinesContainerCEO}>
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+        </div>
       </LayoutWrapper>
 
       <GoUpButton />

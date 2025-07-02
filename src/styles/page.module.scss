@@ -97,10 +97,29 @@
   line-height: 100%;
 }
 
+.verticalLinesContainer,
+.verticalLinesContainerCEO {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: 233px;
+  width: fit-content;
+}
+
+.verticalLinesContainer:nth-child(2) {
+  margin: 70px 138px 73px 0;
+  justify-self: end;
+}
+
 .statisticsBannersContainer {
-  margin-top: 87px;
+  margin-top: 27px;
+  margin-bottom: 64px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   gap: 20px;
+}
+
+.verticalLinesContainerCEO {
+  margin: 73px auto 136px auto;
 }
