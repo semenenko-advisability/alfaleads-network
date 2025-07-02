@@ -99,7 +99,8 @@
 
 .verticalLinesContainer,
 .verticalLinesContainerCEOHeader,
-.verticalLinesContainerCEOFooter {
+.verticalLinesContainerCEOFooter,
+.verticalLinesContainerSEO {
   margin: 0 auto;
   display: flex;
   flex-direction: row;
@@ -126,5 +127,9 @@
 }
 
 .verticalLinesContainerCEOFooter {
-  margin: 94px auto 63px auto;
+  margin: 94px auto 97px auto;
+}
+
+.verticalLinesContainerSEO {
+  margin: 72px auto 141px auto;
 }

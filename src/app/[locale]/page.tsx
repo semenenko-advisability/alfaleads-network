@@ -12,6 +12,7 @@ import { WhatWeOffer } from "@/components/layout/mainPage/WhatWeOffer";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
+import { SEO } from "@/components/layout/mainPage/SEO";
 
 export default function Home() {
   return (
@@ -155,6 +156,19 @@ export default function Home() {
           <VerticalLine height={122} />
         </div>
       </LayoutWrapper>
+
+      <LayoutWrapper>
+        <SEO />
+        <div className={styles.verticalLinesContainerSEO}>
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+        </div>
+      </LayoutWrapper>
+
+      <HorizontalLine />
 
       <GoUpButton />
     </>

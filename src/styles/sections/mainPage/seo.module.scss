@@ -1,0 +1,43 @@
+@import "@/styles/variables";
+
+.seoTitle {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.contentContainer {
+  margin-top: 73px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cardsContainer {
+  margin-left: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  row-gap: 36px;
+}
+
+.actionContainer {
+  margin-top: 175px;
+  display: flex;
+  flex-direction: row;
+  gap: 90px;
+  align-items: end;
+}
+
+.actionText {
+  font-weight: 400;
+  font-size: 78px;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.actionButtonContainer {
+  margin-bottom: 6px;
+}

@@ -7,8 +7,10 @@ export const GoUpButton = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setVisible(window.scrollY > window.innerHeight);
+      const shouldBeVisible = window.scrollY > window.innerHeight;
+      setVisible(shouldBeVisible);
     };
+
     window.addEventListener("scroll", handleScroll);
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
@@ -16,8 +18,15 @@ export const GoUpButton = () => {
 
   if (!visible) return null;
 
+  const handleClick = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <button className={styles.goUpButton} onClick={() => window.scrollTo(0, 0)}>
+    <button className={styles.goUpButton} onClick={handleClick}>
       <ArrowUp />
     </button>
   );

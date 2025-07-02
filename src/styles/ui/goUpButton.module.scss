@@ -1,13 +1,12 @@
 @import "@/styles/variables";
 
 .goUpButton {
+  position: absolute;
   width: 64px;
   height: 64px;
   border-radius: 50%;
   background-color: transparent;
   border: 1px solid #ffffff20;
-  border: 1px solid;
-  position: absolute;
   bottom: 20px;
   right: 20px;
   cursor: pointer;

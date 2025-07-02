@@ -1,0 +1,25 @@
+@import "@/styles/variables";
+
+.seoCard {
+  display: flex;
+  flex-direction: row;
+}
+
+.dot {
+  position: relative;
+  top: 7px;
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: $color-pink;
+  border-radius: 50%;
+}
+
+.text {
+  margin-left: 16px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 130%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
