@@ -1,6 +1,7 @@
 import "@/styles/global.scss";
-import { Header } from "@/components/layout/Header";
 import type { Metadata } from "next";
+import { Header } from "@/components/layout/Header";
+import { ReactQueryProvider } from "@/app/providers/ReactQueryProvider";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -12,14 +13,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body>
-        <Header />
-        {children}
+        <ReactQueryProvider>
+          <Header />
+          {children}
+        </ReactQueryProvider>
       </body>
     </html>
   );

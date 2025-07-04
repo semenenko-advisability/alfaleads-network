@@ -1,15 +1,15 @@
-@import "@/styles/variables";
+@use "@/styles/variables" as *;
 
 .awardCardContainer {
   display: flex;
   flex-direction: row;
-  gap: 42px;
+  gap: 10px;
 }
 
 .awardCard {
   display: flex;
   flex-direction: column;
-  width: 216px;
+  width: auto;
   height: 344px;
   padding: 27px 0 25px 0;
 }
@@ -20,6 +20,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+  user-select: none;
 }
 
 .word {
@@ -34,6 +35,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   color: $color-text-tertiary;
+  user-select: none;
 }
 
 .yearContainer {
@@ -46,6 +48,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   color: #393939;
+  user-select: none;
 }
 
 .videoContainer,

@@ -1,22 +1,14 @@
-import Image from "next/image";
 import styles from "@/styles/ui/awardCard.module.scss";
 
 interface AwardCardProps {
-  place: string;
+  from: string;
   title: string;
   year: string;
-  video?: string;
-  photo?: string;
+  media?: string;
 }
 
-export const AwardCard = ({
-  place,
-  title,
-  year,
-  video,
-  photo,
-}: AwardCardProps) => {
-  const words = place.split(" ");
+export const AwardCard = ({ from, title, year, media }: AwardCardProps) => {
+  const words = from.split(" ");
 
   const firstPart = year.slice(0, 2);
   const secondPart = year.slice(2);
@@ -38,18 +30,12 @@ export const AwardCard = ({
         </div>
       </div>
 
-      {video && (
+      {media && (
         <div className={styles.videoContainer}>
           <video autoPlay muted loop playsInline className={styles.video}>
-            <source src={video} type="video/mp4" />
+            <source src={media} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-        </div>
-      )}
-
-      {photo && (
-        <div className={styles.photoContainer}>
-          <Image src={photo} alt="award" fill />
         </div>
       )}
     </div>
