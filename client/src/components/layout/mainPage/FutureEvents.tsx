@@ -1,0 +1,66 @@
+"use client";
+import { FutureEventCard } from "@/components/ui/FutureEventCard";
+import { ProgressDots } from "@/components/ui/ProgressDots";
+import { fetchFutureEvents } from "@/lib/fetchFutureEvents";
+import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+
+export const FutureEvents = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const {
+    data: futureEvents,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["futureEvents"],
+    queryFn: fetchFutureEvents,
+    staleTime: 15 * 60 * 1000, // 15 minutes
+    gcTime: 60 * 60 * 1000, // 1 hour
+  });
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error.message}</div>;
+  }
+
+  if (!futureEvents || futureEvents.length === 0) {
+    return <div>You dont have future events to show</div>;
+  }
+
+  return (
+    <section className={styles.futureEvents}>
+      <Swiper
+        slidesPerView={3}
+        spaceBetween={20}
+        allowTouchMove={true}
+        onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+      >
+        {futureEvents.map((event) => (
+          <SwiperSlide
+            key={event.id}
+            style={{ width: "454px", height: "205px" }}
+          >
+            <FutureEventCard
+              key={event.id}
+              id={event.id}
+              name={event.name}
+              event_start={event.event_start}
+              event_end={event.event_end}
+              bg_image={event.bg_image}
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
+      {futureEvents.length - 1 > 2 && (
+        <ProgressDots length={futureEvents.length - 1} active={activeIndex} />
+      )}
+    </section>
+  );
+};

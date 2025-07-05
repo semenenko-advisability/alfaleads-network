@@ -1,0 +1,33 @@
+@use "@/styles/variables" as *;
+
+.futureEventCard {
+  display: flex;
+  flex-direction: column;
+  width: 454px;
+  height: 205px;
+  padding: 39px 100px;
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.eventName {
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.eventDate {
+  margin: 0;
+  margin-top: auto;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  opacity: 50%;
+}

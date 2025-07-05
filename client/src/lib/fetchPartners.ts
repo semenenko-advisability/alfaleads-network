@@ -18,8 +18,6 @@ export const fetchPartners = async (): Promise<PartnerTypes[]> => {
     }
   );
 
-  console.log(response.data);
-
   const partners = response.data.data.map((items: FetchingPartnerTypes) => {
     const logoUrl = items.partner_logo_icon.url
       ? `${BASE_URL}${items.partner_logo_icon.url}`

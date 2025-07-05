@@ -1,0 +1,87 @@
+import styles from "@/styles/ui/futureEventCard.module.scss";
+import { FutureEventTypes } from "@/types/FutureEventTypes";
+
+export const FutureEventCard = ({
+  name,
+  event_start,
+  event_end,
+  bg_image,
+}: FutureEventTypes) => {
+  const formatTitle = (title: string) => {
+    const words = title.trim().split(" ");
+    if (words.length === 1) {
+      return { first: words[0], second: "" };
+    }
+
+    const first = words.slice(0, words.length - 1).join(" ");
+    const second = words[words.length - 1].trim();
+    return { first, second };
+  };
+
+  const { first, second } = formatTitle(name);
+
+  const formatEventDateRange = (event_start: string, event_end: string) => {
+    const start = new Date(event_start);
+    const end = new Date(event_end);
+
+    const sameMonth = start.getMonth() === end.getMonth();
+    const sameYear = start.getFullYear() === end.getFullYear();
+
+    //if same month and same year
+    if (sameMonth && sameYear) {
+      const month = start.toLocaleString("en-US", { month: "long" });
+      const startDay = start.getDate();
+      const endDay = end.getDate();
+      const year = start.getFullYear();
+
+      return `${month} ${startDay}–${endDay}, ${year}`;
+    }
+
+    //if different year
+    if (!sameMonth && sameYear) {
+      const startStrFormatted = start.toLocaleString("en-US", {
+        month: "long",
+        day: "numeric",
+      });
+      const endStrFormatted = end.toLocaleString("en-US", {
+        month: "long",
+        day: "numeric",
+      });
+      const year = start.getFullYear();
+
+      return `${startStrFormatted} – ${endStrFormatted}, ${year}`;
+    }
+
+    //if different month
+    const startStrFull = start.toLocaleString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+    const endStrFull = end.toLocaleString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
+
+    return `${startStrFull} – ${endStrFull}`;
+  };
+
+  return (
+    <div
+      className={styles.futureEventCard}
+      style={{
+        backgroundImage: bg_image ? `url(${bg_image})` : "none",
+        border: bg_image ? "none" : "1px solid #f5f5f520",
+      }}
+    >
+      <h2 className={styles.eventName}>
+        {first}
+        {second && <span style={{ display: "block" }}>{second}</span>}
+      </h2>
+      <p className={styles.eventDate}>
+        {formatEventDateRange(event_start, event_end)}
+      </p>
+    </div>
+  );
+};
