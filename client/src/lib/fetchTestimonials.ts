@@ -1,7 +1,7 @@
 import {
   FetchingTestimonialTypes,
   TestimonialTypes,
-} from "@/types/TestimonialsTypes";
+} from "@/types/TestimonialTypes";
 import axios from "axios";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;

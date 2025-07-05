@@ -1,5 +1,5 @@
 import styles from "@/styles/ui/testimonialCard.module.scss";
-import { TestimonialTypes } from "@/types/TestimonialsTypes";
+import { TestimonialTypes } from "@/types/TestimonialTypes";
 import Image from "next/image";
 
 interface TestimonialCardProps extends TestimonialTypes {

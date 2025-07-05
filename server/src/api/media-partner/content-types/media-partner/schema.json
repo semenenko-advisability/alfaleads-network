@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "media_partners",
+  "info": {
+    "singularName": "media-partner",
+    "pluralName": "media-partners",
+    "displayName": "Media Partner"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "media_partner_logo_icon": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

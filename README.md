@@ -11,7 +11,7 @@ alfaleads-network/
 │   ├── ...
 │   └── package.json
 │
-├── server/   # Backend (the backend part will be here)
+├── server/   # Backend (Strapi)
 │   └── ...
 │
 └── README.md

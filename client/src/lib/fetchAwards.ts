@@ -1,4 +1,4 @@
-import { AwardsTypes, FetchingAwardItemTypes } from "@/types/AwardsTypes";
+import { AwardsTypes, FetchingAwardItemTypes } from "@/types/AwardTypes";
 import axios from "axios";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;

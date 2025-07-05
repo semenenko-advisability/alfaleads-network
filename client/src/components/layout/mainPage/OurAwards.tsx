@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from "react";
 import { Swiper as SwiperClass } from "swiper";
 import { useQuery } from "@tanstack/react-query";
 import { fetchAwards } from "@/lib/fetchAwards";
-import { AwardsTypes } from "@/types/AwardsTypes";
+import { AwardsTypes } from "@/types/AwardTypes";
 import styles from "@/styles/sections/mainPage/ourAwards.module.scss";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";

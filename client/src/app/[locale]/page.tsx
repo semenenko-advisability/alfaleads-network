@@ -14,6 +14,7 @@ import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
 import { SEO } from "@/components/layout/mainPage/SEO";
 import { OurAwards } from "@/components/layout/mainPage/OurAwards";
 import { Testimonials } from "@/components/layout/mainPage/Testimonials";
+import { Partners } from "@/components/layout/mainPage/Partners";
 
 export default function Home() {
   return (
@@ -150,13 +151,17 @@ export default function Home() {
 
       <HorizontalLine />
 
-      <div className={styles.awardsSectionContainer}>
+      <>
         <OurAwards />
-      </div>
+      </>
 
       <LayoutWrapper>
         <Testimonials />
       </LayoutWrapper>
+
+      <>
+        <Partners />
+      </>
 
       <GoUpButton />
     </>
