@@ -58,7 +58,7 @@ export const Partners = () => {
         ))}
       </Marquee>
 
-      <Marquee style={{ marginTop: "30px" }}>
+      <Marquee style={{ marginTop: "25px" }}>
         {duplicatedSecondHalf.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image

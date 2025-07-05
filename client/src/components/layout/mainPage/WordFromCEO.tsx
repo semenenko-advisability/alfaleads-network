@@ -1,9 +1,14 @@
+"use client";
 import { CEOCard } from "@/components/ui/CEOCard";
 import styles from "@/styles/sections/mainPage/wordFromCEO.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import { ProgressDots } from "@/components/ui/ProgressDots";
+import { useState } from "react";
 
 export const WordFromCEO = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section className={styles.wordFromCEO}>
       <Swiper
@@ -12,6 +17,7 @@ export const WordFromCEO = () => {
         allowTouchMove={true}
         touchRatio={2}
         threshold={10}
+        onSlideChange={(s) => setActiveIndex(s.activeIndex)}
       >
         <SwiperSlide>
           <CEOCard
@@ -58,6 +64,8 @@ export const WordFromCEO = () => {
           />
         </SwiperSlide>
       </Swiper>
+
+      <ProgressDots length={2} active={activeIndex} />
     </section>
   );
 };
