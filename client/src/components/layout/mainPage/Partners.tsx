@@ -1,3 +1,4 @@
+import { Marquee } from "@/components/ui/Marquee";
 import { fetchPartners } from "@/lib/fetchPartners";
 import styles from "@/styles/sections/mainPage/partners.module.scss";
 import { useQuery } from "@tanstack/react-query";
@@ -44,35 +45,31 @@ export const Partners = () => {
 
   return (
     <section className={styles.partners}>
-      <div className={styles.marqueeWrapper}>
-        <div className={styles.marqueeContent}>
-          {duplicatedFirstHalf.map((partner, idx) => (
-            <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
-              <Image
-                src={partner.logoUrl}
-                alt={partner.name}
-                width={130}
-                height={130}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <Marquee>
+        {duplicatedFirstHalf.map((partner, idx) => (
+          <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
+            <Image
+              src={partner.logoUrl}
+              alt={partner.name}
+              width={130}
+              height={130}
+            />
+          </div>
+        ))}
+      </Marquee>
 
-      <div className={styles.marqueeWrapper} style={{ marginTop: "30px" }}>
-        <div className={styles.marqueeContent}>
-          {duplicatedSecondHalf.map((partner, idx) => (
-            <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
-              <Image
-                src={partner.logoUrl}
-                alt={partner.name}
-                width={130}
-                height={130}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <Marquee style={{ marginTop: "30px" }}>
+        {duplicatedSecondHalf.map((partner, idx) => (
+          <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
+            <Image
+              src={partner.logoUrl}
+              alt={partner.name}
+              width={130}
+              height={130}
+            />
+          </div>
+        ))}
+      </Marquee>
     </section>
   );
 };
