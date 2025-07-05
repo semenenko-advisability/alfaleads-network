@@ -2,6 +2,7 @@ import "@/styles/global.scss";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { ReactQueryProvider } from "@/app/providers/ReactQueryProvider";
+import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -22,6 +23,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <Header />
           {children}
+          <Footer/>
         </ReactQueryProvider>
       </body>
     </html>
