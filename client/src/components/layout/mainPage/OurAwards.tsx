@@ -1,3 +1,4 @@
+"use client";
 import { AwardCard } from "@/components/ui/AwardCard";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,19 +10,9 @@ import { fetchAwards } from "@/lib/fetchAwards";
 import { AwardsTypes } from "@/types/AwardsTypes";
 import styles from "@/styles/sections/mainPage/ourAwards.module.scss";
 import "swiper/css";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 
 const SLIDES_PER_VIEW = 5;
-
-const ProgressBar = ({ progress }: { progress: number }) => (
-  <div className={styles.progressBar}>
-    <div
-      className={styles.progressBarFill}
-      style={{
-        width: `${progress}%`,
-      }}
-    />
-  </div>
-);
 
 export const OurAwards = () => {
   const [activeIndex, setActiveIndex] = useState(0);

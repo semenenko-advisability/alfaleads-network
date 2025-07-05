@@ -1,7 +1,6 @@
 "use client";
 import styles from "@/styles/page.module.scss";
 import ArrowRight from "@/assets/icons/arrow-right.svg";
-
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { GoUpButton } from "@/components/ui/GoUpButton";
@@ -14,34 +13,14 @@ import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
 import { SEO } from "@/components/layout/mainPage/SEO";
 import { OurAwards } from "@/components/layout/mainPage/OurAwards";
+import { Testimonials } from "@/components/layout/mainPage/Testimonials";
 
 export default function Home() {
   return (
     <>
       <main>
-        <div
-          style={{
-            width: "100%",
-            height: "100vh",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            style={{
-              position: "absolute",
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              top: 0,
-              left: 0,
-              zIndex: -1,
-            }}
-          >
+        <div className={styles.bgVideoContainer}>
+          <video autoPlay muted loop playsInline className={styles.bgVideo}>
             <source src="/videos/waves.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -174,6 +153,10 @@ export default function Home() {
       <div className={styles.awardsSectionContainer}>
         <OurAwards />
       </div>
+
+      <LayoutWrapper>
+        <Testimonials />
+      </LayoutWrapper>
 
       <GoUpButton />
     </>

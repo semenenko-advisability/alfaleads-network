@@ -42,8 +42,18 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Running the Server (Backend)
 
-The `server` folder is currently empty. The backend application (e.g., Node.js, Express, NestJS, etc.) will be located here.
+```bash
+cd server
+npm install
+```
 
+To start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:1337/admin](http://localhost:1337/admin) in your browser.
+
+Enter email and password to log in
 ---
-
-> If you add a backend, don't forget to update this README with server launch instructions!

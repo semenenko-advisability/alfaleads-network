@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "future_events",
+  "info": {
+    "singularName": "future-event",
+    "pluralName": "future-events",
+    "displayName": "Future event"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "event_start": {
+      "type": "date",
+      "required": true
+    },
+    "event_end": {
+      "type": "date",
+      "required": true
+    },
+    "bg_photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

@@ -2,21 +2,18 @@ import { AwardsTypes, FetchingAwardItemTypes } from "@/types/AwardsTypes";
 import axios from "axios";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
-const BASE_URL = "http://localhost:1337";
+const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
 export const fetchAwards = async (): Promise<AwardsTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
 
-  const response = await axios.get(
-    "http://localhost:1337/api/awards?populate=media",
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const response = await axios.get(`${BASE_URL}/api/awards?populate=media`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
   const awards = response.data.data.map((item: FetchingAwardItemTypes) => {
     const mediaUrl = item.media?.url ? `${BASE_URL}${item.media.url}` : null;
