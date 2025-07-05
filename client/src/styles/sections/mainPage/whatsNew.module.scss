@@ -1,0 +1,89 @@
+@use "@/styles/variables" as *;
+
+.whatsNew {
+  margin-top: 235px;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.articlesContainer {
+  display: grid;
+  grid-template-columns: 67% 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+  row-gap: 40px;
+}
+
+.bigImageContainer {
+  position: relative;
+  width: 100%;
+  height: 424px;
+  box-sizing: border-box;
+}
+
+.smallImageContainer {
+  margin-top: auto;
+  position: relative;
+  width: 100%;
+  height: 202px;
+}
+
+.latestTitle,
+.secondTitle {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 120%;
+  color: $color-text;
+}
+
+.latestTitle {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.secondTitle {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.readMoreButton {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  border: none;
+  background-color: transparent;
+  color: $color-text;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  cursor: pointer;
+  justify-self: end;
+}
+
+.actionSectionContainer {
+  margin-top: 71px;
+  display: flex;
+  flex-direction: row;
+  gap: 130px;
+  align-items: center;
+}
+
+.actionSectionTitle {
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.newLine {
+  display: block;
+}
+
+.actionButtonsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
