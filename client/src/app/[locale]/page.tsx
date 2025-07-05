@@ -17,6 +17,7 @@ import { Testimonials } from "@/components/layout/mainPage/Testimonials";
 import { Partners } from "@/components/layout/mainPage/Partners";
 import { MeetConnectBuild } from "@/components/layout/mainPage/MeetConnectBuild";
 import { FutureEvents } from "@/components/layout/mainPage/FutureEvents";
+import { MediaPartners } from "@/components/layout/mainPage/MediaPartners";
 
 export default function Home() {
   return (
@@ -171,6 +172,10 @@ export default function Home() {
 
       <>
         <FutureEvents />
+      </>
+
+      <>
+        <MediaPartners />
       </>
 
       <GoUpButton />
