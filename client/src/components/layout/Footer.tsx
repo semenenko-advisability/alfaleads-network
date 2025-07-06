@@ -1,6 +1,7 @@
 "use client";
 import styles from "@/styles/sections/footer.module.scss";
 import Image from "next/image";
+import { NavButton } from "../ui/NavButton";
 
 export const Footer = () => {
   return (
@@ -20,19 +21,13 @@ export const Footer = () => {
           <p className={styles.columnTitle}>[ Join us ]</p>
 
           <div className={styles.columnContent}>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Affiliates
-            </button>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Advertisers
-            </button>
+            <NavButton text="Affiliates" position="footer" link="" />
+            <NavButton text="Advertisers" position="footer" link="" />
           </div>
 
           <div className={styles.columnExtraContent}>
             <p className={styles.columnTitle}>[ General inquiries ]</p>
-            <button className={styles.footerButton} onClick={() => {}}>
-              support@alfaleads.net
-            </button>
+            <NavButton text="support@alfaleads.net" position="footer" link="" />
           </div>
         </div>
 
@@ -40,30 +35,21 @@ export const Footer = () => {
           <p className={styles.columnTitle}>[ Navigation ]</p>
 
           <div className={styles.columnContent}>
-            <button className={styles.footerButton} onClick={() => {}}>
-              FAQ
-            </button>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Blog
-            </button>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Careers
-            </button>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Contact PR
-            </button>
+            <NavButton text="FAQ" position="footer" link="" />
+
+            <NavButton text="Blog" position="footer" link="" />
+
+            <NavButton text="Careers" position="footer" link="" />
+
+            <NavButton text="Contact PR" position="footer" link="" />
           </div>
 
           <div
             className={styles.columnExtraContent}
             style={{ marginTop: "76px" }}
           >
-            <button className={styles.footerDarkButton} onClick={() => {}}>
-              Terms of use
-            </button>
-            <button className={styles.footerDarkButton} onClick={() => {}}>
-              Manage cookies
-            </button>
+            <NavButton text="Terms of use" position="footer" link="" dark />
+            <NavButton text="Manage cookies" position="footer" link="" dark />
           </div>
         </div>
 
@@ -71,18 +57,12 @@ export const Footer = () => {
           <p className={styles.columnTitle}>[ Social ]</p>
 
           <div className={styles.columnContent}>
-            <button className={styles.footerButton} onClick={() => {}}>
-              Instagram
-            </button>
-            <button className={styles.footerButton} onClick={() => {}}>
-              LinkedIn
-            </button>
+            <NavButton text="Instagram" position="footer" link="" />
+            <NavButton text="LinkedIn" position="footer" link="" />
           </div>
 
           <div className={styles.columnExtraContent}>
-            <button className={styles.footerDarkButton} onClick={() => {}}>
-              Privacy policy
-            </button>
+            <NavButton text="Privacy policy" position="footer" link="" dark />
             <p className={styles.columnTitle}>© Alfaleads Network 2025 </p>
           </div>
         </div>

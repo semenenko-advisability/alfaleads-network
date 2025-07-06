@@ -62,9 +62,9 @@ export default function Home() {
             on social media
           </p>
 
-          <SocialMediaButton variant="instagram" onClick={() => {}} />
+          <SocialMediaButton variant="instagram" link="" opacity="20%" />
 
-          <SocialMediaButton variant="linkedIn" onClick={() => {}} />
+          <SocialMediaButton variant="linkedIn" link="" opacity="20%" />
         </div>
 
         <LayoutWrapper>

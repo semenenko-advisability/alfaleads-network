@@ -12,7 +12,7 @@ import styles from "@/styles/sections/mainPage/ourAwards.module.scss";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
-const SLIDES_PER_VIEW = 5;
+const SLIDES_PER_VIEW = window.innerWidth / 234 - 1;
 
 export const OurAwards = () => {
   const [activeIndex, setActiveIndex] = useState(0);

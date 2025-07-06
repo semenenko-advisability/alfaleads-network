@@ -36,7 +36,7 @@ export const FutureEvents = () => {
   return (
     <section className={styles.futureEvents}>
       <Swiper
-        slidesPerView={3}
+        slidesPerView={"auto"}
         spaceBetween={20}
         allowTouchMove={true}
         onSlideChange={(s) => setActiveIndex(s.activeIndex)}

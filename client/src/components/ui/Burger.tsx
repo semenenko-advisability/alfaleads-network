@@ -10,13 +10,13 @@ interface BurgerProps {
 
 export const Burger = ({ isActive, onClick }: BurgerProps) => {
   return (
-    <div
+    <button
       className={clsx(styles.burger, { [styles.active]: isActive })}
-      onClick={onClick}
+      onClick={onClick} 
     >
       <span />
       <span />
       <span />
-    </div>
+    </button>
   );
 };

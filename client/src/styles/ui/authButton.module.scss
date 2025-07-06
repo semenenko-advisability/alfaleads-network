@@ -9,6 +9,7 @@
   font-weight: 600;
   font-family: "RFDewi", sans-serif;
   cursor: pointer;
+  transition: all 0.3s ease;
 
   &_primary {
     background-color: $color-pink;
@@ -23,13 +24,11 @@
   &:hover {
     background-color: transparent;
     border: 1px solid $color-button-hover-border;
-    transition: all 0.3s ease;
   }
 
   &:active {
     background-color: $color-button-active-background;
     border: 1px solid $color-button-active-background;
     color: $color-text-secondary;
-    transition: all 0.3s ease;
   }
 }

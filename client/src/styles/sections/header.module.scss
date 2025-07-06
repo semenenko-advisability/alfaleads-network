@@ -46,3 +46,30 @@
     cursor: pointer;
   }
 }
+
+.languageButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.languageIcon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
+}

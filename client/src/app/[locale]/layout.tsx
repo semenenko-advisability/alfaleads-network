@@ -23,8 +23,9 @@ export default function RootLayout({
         <ReactQueryProvider>
           <Header />
           {children}
-          <Footer/>
+          <Footer />
         </ReactQueryProvider>
+        <div id="modal"/>
       </body>
     </html>
   );

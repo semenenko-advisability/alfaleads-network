@@ -12,9 +12,24 @@ export const TestimonialCard = ({
   organization_name,
   logoUrl,
 }: TestimonialCardProps) => {
+  const modifyText = (text: string) => {
+    const splited = text.split(" ");
+    const firtWord = splited[0];
+    const otherPart = splited.slice(1).join(" ");
+    return {
+      firtWord,
+      otherPart,
+    };
+  };
+
+  const { firtWord, otherPart } = modifyText(text);
+
   return (
     <div className={styles.testimonialCard} key={id}>
-      <p className={styles.text}>{text}</p>
+      <p className={styles.text}>
+        <span style={{ marginLeft: "55px" }}>{firtWord} </span>
+        {otherPart}
+      </p>
 
       <div className={styles.fromOrganizationContainer}>
         <div className={styles.image} />
