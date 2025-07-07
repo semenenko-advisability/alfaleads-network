@@ -19,47 +19,53 @@ import { MeetConnectBuild } from "@/components/layout/mainPage/MeetConnectBuild"
 import { FutureEvents } from "@/components/layout/mainPage/FutureEvents";
 import { MediaPartners } from "@/components/layout/mainPage/MediaPartners";
 import { WhatsNew } from "@/components/layout/mainPage/WhatsNew";
+import { useTranslations } from "next-intl";
 
 export default function Home() {
+  const t = useTranslations();
   return (
     <>
       <main>
         <div className={styles.bgVideoContainer}>
           <video autoPlay muted loop playsInline className={styles.bgVideo}>
             <source src="/videos/waves.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
+            {t("video_not_supported")}
           </video>
         </div>
 
         <div className={styles.callToActionContainer}>
           <div className={styles.readyToJoinContainer}>
             <ArrowRight width={24} height={24} />
-            <h2 className={styles.readyToJoin}>Ready to join?</h2>
+            <h2 className={styles.readyToJoin}>{t("ready_to_join")}</h2>
           </div>
           <h2 className={styles.readyToJoin_subtitle}>
-            {"Let's turn your traffic into business."}
+            {t("turn_traffic_into_business")}
           </h2>
         </div>
 
         <div className={styles.actionButtonsContainer}>
-          <ActionButton text="Affiliates" onClick={() => {}} />
-          <ActionButton text="Advertisers" onClick={() => {}} secondaryColor />
+          <ActionButton text={t("affiliates")} onClick={() => {}} />
+          <ActionButton
+            text={t("advertisers")}
+            onClick={() => {}}
+            secondaryColor
+          />
         </div>
 
         <div className={styles.logosContainer}>
-          <h1 className={styles.logo_global}>GLOBAL</h1>
+          <h1 className={styles.logo_global}>{t("global")}</h1>
           <div className={styles.igamingAffiliateContainer}>
-            <h1 className={styles.logo_igaming}>IGAMING</h1>
-            <h1 className={styles.logo_affiliate}>AFFILIATE</h1>
+            <h1 className={styles.logo_igaming}>{t("igaming")}</h1>
+            <h1 className={styles.logo_affiliate}>{t("affiliate")}</h1>
           </div>
-          <h1 className={styles.logo_network}>NETWORK</h1>
+          <h1 className={styles.logo_network}>{t("network")}</h1>
         </div>
 
         <div className={styles.followUsContainer}>
           <p className={styles.followUsText}>
-            Follow us
+            {t("follow_us")}
             <br />
-            on social media
+            {t("on_social_media")}
           </p>
 
           <SocialMediaButton variant="instagram" link="" opacity="20%" />
@@ -77,22 +83,13 @@ export default function Home() {
           </div>
 
           <div className={styles.statisticsBannersContainer}>
-            <StatisticBanner
-              count="1000+"
-              text={`Direct advertisers\non our platform`}
-            />
+            <StatisticBanner count="1000+" text={t("direct_advertisers")} />
 
-            <StatisticBanner count="5000+" text="Offers worldwide" />
+            <StatisticBanner count="5000+" text={t("offers_worldwide")} />
 
-            <StatisticBanner
-              count="220%"
-              text={`Average growth of our top 5\npartners over the past year`}
-            />
+            <StatisticBanner count="220%" text={t("average_growth")} />
 
-            <StatisticBanner
-              count="60%"
-              text={`Of our traffic comes\nfrom SEO`}
-            />
+            <StatisticBanner count="60%" text={t("traffic_from_seo")} />
           </div>
 
           <div className={styles.verticalLinesContainer}>

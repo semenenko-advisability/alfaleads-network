@@ -12,11 +12,9 @@ import styles from "@/styles/sections/mainPage/ourAwards.module.scss";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 
-const SLIDES_PER_VIEW = window.innerWidth / 234 - 1;
-
 export const OurAwards = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [slidesPerView, setSlidesPerView] = useState(SLIDES_PER_VIEW);
+  const [slidesPerView, setSlidesPerView] = useState(6);
   const [autoplay, setAutoplay] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperClass | null>(null);
@@ -31,6 +29,12 @@ export const OurAwards = () => {
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });
+
+  useEffect(() => {
+    const windowWidth = window.innerWidth;
+    const newSlidesPerView = windowWidth / 234 - 1;
+    setSlidesPerView(newSlidesPerView);
+  }, []);
 
   useEffect(() => {
     const observer = new window.IntersectionObserver(
@@ -57,7 +61,7 @@ export const OurAwards = () => {
 
   const total = awards?.length || 0;
   const numericSlidesPerView =
-    typeof slidesPerView === "number" ? slidesPerView : SLIDES_PER_VIEW;
+    typeof slidesPerView === "number" ? slidesPerView : 6;
 
   let progress =
     total > numericSlidesPerView
