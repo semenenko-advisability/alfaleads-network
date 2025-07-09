@@ -1,3 +1,9 @@
 .mediaPartners {
   margin-top: 192px;
 }
+
+@media (max-width: 576px) {
+  .mediaPartners {
+    margin-top: 189px;
+  }
+}

@@ -41,10 +41,6 @@
   margin-left: 98px;
 }
 
-.newLineText {
-  display: block;
-}
-
 .aboutContainer {
   margin-top: 73px;
   display: flex;
@@ -83,4 +79,115 @@
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+}
+
+.mobile_actionButtonsContainer {
+  display: none;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .aboutContainer {
+    margin-top: 73px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  @media (max-width: 1200px) {
+    //993
+  }
+
+  @media (max-width: 992px) {
+    //769
+
+    .translatedText {
+      margin-left: 60px;
+    }
+
+    .poweredByButton {
+      left: 60px;
+    }
+
+    .aboutContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .actionButtonsContainer {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      align-items: end;
+      justify-content: end;
+    }
+  }
+
+  @media (max-width: 768px) {
+    //577
+
+    .about {
+      margin-top: 158px;
+    }
+
+    .aboutText {
+      margin-top: 32px;
+      font-size: 24px;
+      line-height: 120%;
+    }
+
+    .aboutSourcesContainer {
+      padding: 12px;
+      background-color: transparent;
+      border: 1px solid #f5f5f520;
+      border-radius: 5px;
+    }
+
+    .sources {
+      margin-top: 20px;
+      font-size: 22px;
+      line-height: 120%;
+    }
+
+    .aboutContainer {
+      margin-top: 50px;
+      gap: 42px;
+    }
+
+    .actionButtonsContainer {
+      display: none;
+    }
+
+    .mobile_actionButtonsContainer {
+      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .poweredByButton {
+      position: inherit;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .translatedText {
+      margin-left: 30px;
+    }
+
+    .aboutContainer {
+      margin-top: 24px;
+    }
+
+    .aboutText {
+      font-size: 22px;
+    }
+
+    .sources {
+      font-size: 20px;
+    }
+  }
 }

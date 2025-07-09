@@ -7,8 +7,9 @@
   height: 205px;
   padding: 39px 100px;
   background-color: transparent;
-  background-size: contain;
+  background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   border-radius: 5px;
   cursor: pointer;
 }
@@ -30,4 +31,21 @@
   font-family: "RFDewi", sans-serif;
   color: $color-text;
   opacity: 50%;
+}
+
+@media (max-width: 576px) {
+  .futureEventCard {
+    width: 100%;
+    box-sizing: border-box;
+    height: 164px;
+    padding: 29px 42px 42px 42px;
+  }
+
+  .eventName {
+    font-size: 32px;
+  }
+
+  .eventDate {
+    font-size: 20px;
+  }
 }

@@ -20,3 +20,28 @@
     transform: translateX(-50%);
   }
 }
+
+@media (max-width: 992px) {
+  //769
+
+  .marqueeContent {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    width: max-content;
+    animation: marquee-scroll 120s linear infinite;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .marqueeContent {
+    gap: 65px;
+  }
+}
+
+@media (max-width: 576px) {
+  .marqueeContent {
+    gap: 50px;
+  }
+}

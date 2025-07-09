@@ -1,3 +1,4 @@
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/ui/awardCard.module.scss";
 
 interface AwardCardProps {
@@ -8,6 +9,8 @@ interface AwardCardProps {
 }
 
 export const AwardCard = ({ from, title, year, media }: AwardCardProps) => {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+
   const words = from.split(" ");
 
   const firstPart = year.slice(0, 2);
@@ -30,7 +33,7 @@ export const AwardCard = ({ from, title, year, media }: AwardCardProps) => {
         </div>
       </div>
 
-      {media && (
+      {!isMobile && media && (
         <div className={styles.videoContainer}>
           <video autoPlay muted loop playsInline className={styles.video}>
             <source src={media} type="video/mp4" />

@@ -11,3 +11,47 @@
   margin-top: 40px;
   display: block;
 }
+
+@media (max-width: 1439px) {
+  //1201
+}
+
+@media (max-width: 1200px) {
+  //993
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .wordFromCEO {
+    margin-top: 179px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .progressDotsContainer {
+    display: none;
+  }
+
+  .imageContainer {
+    width: 328px;
+    height: 394px;
+  }
+
+  .mobile_swiperContainer {
+    position: relative;
+    padding: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .translatedText {
+    margin-left: 45px;
+  }
+
+  .newLineText {
+    margin-top: 24px;
+  }
+}

@@ -11,7 +11,7 @@ export const ProgressDots = ({ length, active }: ProgressDotsProps) => {
       {[...Array(length)].map((_, idx) => (
         <div
           key={idx}
-          className={`${styles.dot} ${idx === active && styles.active}`}
+          className={`${styles.dot} ${idx === active && styles.active}  `}
         />
       ))}
     </div>

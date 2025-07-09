@@ -8,8 +8,10 @@ import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
 import React, { useRef, useState } from "react";
 import { CircleProgressBar } from "@/components/ui/CircleProgressBar";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const Testimonials = () => {
+  const isMobile = useMediaQuery("(max-width: 992px)");
   const {
     data: testimonials,
     isLoading,
@@ -45,24 +47,26 @@ export const Testimonials = () => {
       </h2>
 
       <div className={styles.testimonialsContainer}>
-        <CircleProgressBar progress={leftProgress}>
-          <button
-            className={styles.testimonialButton}
-            onClick={() => {
-              if (swiperRef.current && activeIndex > 0) {
-                swiperRef.current.slidePrev();
-              }
-            }}
-            disabled={activeIndex === 0}
-          >
-            <ChevronLeft className={styles.iconLeft} />
-          </button>
-        </CircleProgressBar>
+        <div className={styles.mobileDisabled}>
+          <CircleProgressBar progress={leftProgress}>
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current && activeIndex > 0) {
+                  swiperRef.current.slidePrev();
+                }
+              }}
+              disabled={activeIndex === 0}
+            >
+              <ChevronLeft className={styles.iconLeft} />
+            </button>
+          </CircleProgressBar>
+        </div>
 
         <Swiper
           slidesPerView={1}
           spaceBetween={67}
-          style={{ width: "710px", margin: "0" }}
+          style={{ width: isMobile ? "100%" : "710px", margin: "0" }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
           }}
@@ -81,19 +85,51 @@ export const Testimonials = () => {
           ))}
         </Swiper>
 
-        <CircleProgressBar progress={rightProgress}>
-          <button
-            className={styles.testimonialButton}
-            onClick={() => {
-              if (swiperRef.current && activeIndex < total - 1) {
-                swiperRef.current.slideNext();
-              }
-            }}
-            disabled={activeIndex === total - 1}
-          >
-            <ChevronRight className={styles.iconRight} />
-          </button>
-        </CircleProgressBar>
+        <div className={styles.mobileDisabled}>
+          <CircleProgressBar progress={rightProgress}>
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current && activeIndex < total - 1) {
+                  swiperRef.current.slideNext();
+                }
+              }}
+              disabled={activeIndex === total - 1}
+            >
+              <ChevronRight className={styles.iconRight} />
+            </button>
+          </CircleProgressBar>
+        </div>
+
+        <div className={styles.mobileProgressButtonsContainer}>
+          <CircleProgressBar progress={leftProgress}>
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current && activeIndex > 0) {
+                  swiperRef.current.slidePrev();
+                }
+              }}
+              disabled={activeIndex === 0}
+            >
+              <ChevronLeft className={styles.iconLeft} />
+            </button>
+          </CircleProgressBar>
+
+          <CircleProgressBar progress={rightProgress}>
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current && activeIndex < total - 1) {
+                  swiperRef.current.slideNext();
+                }
+              }}
+              disabled={activeIndex === total - 1}
+            >
+              <ChevronRight className={styles.iconRight} />
+            </button>
+          </CircleProgressBar>
+        </div>
       </div>
     </section>
   );

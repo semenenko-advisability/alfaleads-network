@@ -30,3 +30,36 @@
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
 }
+
+@media (max-width: 1200px) {
+  //993
+
+  .statisticCount {
+    text-align: center;
+    font-size: 71px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .statisticText {
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .statisticText {
+    text-align: left;
+  }
+
+  .statisticCount {
+    text-align: left;
+    font-size: 90px;
+    letter-spacing: -2%;
+  }
+
+  .statisticText {
+    line-height: 120%;
+  }
+}

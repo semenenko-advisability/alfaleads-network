@@ -1,0 +1,384 @@
+@use "@/styles/variables" as *;
+
+.bgVideoContainer {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.bgVideo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.callToActionContainer {
+  position: absolute;
+  top: 213px;
+  left: 20px;
+  width: 296px;
+}
+
+.readyToJoinContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  align-items: center;
+}
+
+.readyToJoin,
+.readyToJoin_subtitle {
+  font-size: 28px;
+  color: $color-text;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+}
+
+.readyToJoin_subtitle {
+  opacity: 0.5;
+}
+
+.actionButtonsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  position: absolute;
+  top: 225px;
+  left: 375px;
+}
+
+.logosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+}
+
+.logo_global,
+.logo_igaming,
+.logo_affiliate,
+.logo_network {
+  font-size: 100px;
+  font-weight: 700;
+  font-family: "RFDewi Expanded", sans-serif;
+  color: $color-text;
+  line-height: 80%;
+  text-transform: uppercase;
+}
+
+.logo_global {
+  align-self: center;
+}
+
+.logo_network {
+  padding-right: 20px;
+  align-self: end;
+}
+
+.igamingAffiliateContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding-right: 20px;
+  align-self: end;
+}
+
+.followUsContainer {
+  position: absolute;
+  bottom: 32px;
+  left: 20px;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.followUsText {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  line-height: 100%;
+}
+
+.verticalLinesContainer {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: 233px;
+  width: fit-content;
+}
+
+.verticalLinesContainer:nth-child(2) {
+  margin: 70px 138px 73px 0;
+  justify-self: end;
+}
+
+.statisticsBannersContainer {
+  margin-top: 27px;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mobile_actionButtonsContainer {
+  display: none;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 80px;
+  }
+
+  .readyToJoin,
+  .readyToJoin_subtitle {
+    font-size: 24px;
+  }
+
+  .callToActionContainer {
+    width: 269px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+
+  .logosContainer {
+    top: 300px;
+  }
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 69px;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 60px;
+  }
+
+  .readyToJoin,
+  .readyToJoin_subtitle {
+    font-size: 21px;
+  }
+
+  .callToActionContainer {
+    width: 237px;
+    top: 174px;
+  }
+
+  .actionButtonsContainer {
+    top: 186px;
+    left: 295px;
+  }
+
+  .verticalLinesContainer {
+    gap: 200px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+  .actionButtonsContainer {
+    display: none;
+  }
+
+  .followUsContainer {
+    display: none;
+  }
+
+  .bgVideoContainer {
+    width: 100%;
+    height: 860px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .igamingAffiliateContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .igamingAffiliateContainer_ru {
+    gap: 0;
+  }
+
+  .logo_global {
+    display: block;
+    position: relative;
+    left: 103px;
+  }
+
+  .logo_igaming {
+    position: relative;
+    left: -173px;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 43px;
+  }
+
+  .mobile_actionButtonsContainer {
+    position: absolute;
+    bottom: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 328px;
+    margin: 0 auto;
+  }
+
+  .statisticsBannersContainer {
+    margin-top: 27px;
+    margin-bottom: 64px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, auto);
+    column-gap: 20px;
+    row-gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .readyToJoin,
+  .readyToJoin_subtitle {
+    font-size: 18px;
+  }
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 55px;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 36px;
+  }
+
+  .logo_global_ru {
+    position: relative;
+    left: 40px;
+  }
+
+  .logosContainer {
+    top: 310px;
+  }
+
+  .mobile_actionButtonsContainer {
+    position: absolute;
+    top: 606px;
+    height: 100%;
+  }
+
+  .callToActionContainer {
+    width: 237px;
+    top: 150px;
+  }
+
+  .bgVideoContainer {
+    width: 100%;
+    height: 865px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .verticalLinesContainer {
+    gap: 100px;
+  }
+
+  .mobileDisabled {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 40px;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 27px;
+  }
+
+  .bgVideoContainer {
+    width: 100%;
+    height: 835px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mobile_actionButtonsContainer {
+    position: absolute;
+    top: 624px;
+  }
+
+  .logo_global {
+    display: block;
+    position: relative;
+    left: 44px;
+  }
+
+  .logo_global_ru {
+    position: relative;
+    left: 0;
+  }
+
+  .logo_igaming {
+    position: relative;
+    left: -72px;
+  }
+
+  .logo_network_ru {
+    padding-right: 16px;
+  }
+
+  .statisticsBannersContainer {
+    margin-top: 27px;
+    margin-left: 42px;
+    margin-bottom: 64px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, auto);
+    row-gap: 32px;
+  }
+
+  .verticalLinesContainer {
+    gap: 74px;
+  }
+}

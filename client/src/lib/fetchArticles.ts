@@ -30,8 +30,6 @@ export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
     }
   );
 
-  console.log("response", response.data);
-
   const articles = response.data.data.map((item: FetchingArticleType) => {
     const imageUrl = item.preview_image.url
       ? `${BASE_URL}${item.preview_image.url}`

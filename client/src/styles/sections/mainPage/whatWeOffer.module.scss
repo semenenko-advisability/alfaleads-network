@@ -3,12 +3,9 @@
   margin-bottom: 44px;
   display: flex;
   flex-direction: column;
-  // grid-template-rows: repeat(2, 1fr);
-  // justify-content: space-between;
-  // row-gap: 91px;
 }
 
-.offerBunnerContainer {
+.offerBunnersContainer {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -17,4 +14,54 @@
 .horizontalLineContainer {
   margin-top: 44px;
   margin-bottom: 47px;
+}
+
+.mobile_offerBunnersContainer {
+  display: none;
+}
+
+@media (max-width: 1439px) {
+  //1201
+}
+
+@media (max-width: 1200px) {
+  //993
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .mobileDisabled {
+    display: none;
+  }
+
+  .whatWeOffer {
+    margin-top: 178px;
+    margin-bottom: 44px;
+  }
+
+  .mobile_offerBunnersContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    column-gap: 20px;
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .whatWeOffer {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .mobile_offerBunnersContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, auto);
+    row-gap: 48px;
+  }
 }

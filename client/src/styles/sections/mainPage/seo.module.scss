@@ -38,6 +38,189 @@
   color: $color-text;
 }
 
+.videoContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.video {
+  position: absolute;
+  width: 955px;
+  height: 537px;
+  object-fit: cover;
+  overflow: visible;
+  top: -180px;
+  left: -210px;
+  z-index: -1;
+}
+
 .actionButtonContainer {
   margin-bottom: 6px;
+}
+
+.seoTitleMobile {
+  display: none;
+}
+
+.desktopDisabled {
+  display: none;
+}
+
+@media (max-width: 1439px) {
+  //1201
+}
+
+@media (max-width: 1200px) {
+  //993
+
+  .videoContainer {
+    position: relative;
+  }
+
+  .video {
+    position: absolute;
+    width: 695px;
+    height: 437px;
+    top: -519px;
+    left: 361px;
+    overflow: hidden;
+  }
+
+  .contentContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(2, 300px);
+    column-gap: 40px;
+  }
+
+  .actionContainer {
+    margin-top: 125px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .seo {
+    margin-top: 50px;
+  }
+
+  .videoContainer {
+    position: relative;
+  }
+
+  .video {
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+
+  .contentContainer {
+    margin-top: 73px;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .mobileDisabled {
+    display: none;
+  }
+
+  .desktopDisabled {
+    display: block;
+  }
+
+  .cardsContainer {
+    margin-top: 47px;
+  }
+
+  .actionContainer {
+    margin-top: 75px;
+  }
+
+  .actionText {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .seo {
+    margin-top: 173px;
+  }
+
+  .video {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 550px;
+    height: 100%;
+  }
+
+  .contentContainer {
+    margin-top: 0;
+  }
+
+  .cardsContainer {
+    margin: 0 auto;
+    margin-top: 47px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .actionContainer {
+    margin-top: 57px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .actionText {
+    font-size: 38px;
+  }
+
+  .actionButtonContainer {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .cardsContainer {
+    margin: 0 auto;
+    margin-top: 47px;
+  }
+
+  .videoContainer {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 257px;
+    display: flex;
+    justify-content: end;
+  }
+
+  .video {
+    position: relative;
+    width: 360px;
+    height: 257px;
+  }
+
+  .seoTitle {
+    font-size: 32px;
+  }
+
+  .actionContainer {
+    align-items: left;
+  }
+
+  .actionText {
+    align-self: start;
+    font-size: 32px;
+  }
 }

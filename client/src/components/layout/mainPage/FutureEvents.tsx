@@ -1,6 +1,7 @@
 "use client";
 import { FutureEventCard } from "@/components/ui/FutureEventCard";
 import { ProgressDots } from "@/components/ui/ProgressDots";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchFutureEvents } from "@/lib/fetchFutureEvents";
 import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
 import { useQuery } from "@tanstack/react-query";
@@ -8,6 +9,7 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export const FutureEvents = () => {
+  const isTablet = useMediaQuery("(max-width: 992px)");
   const [activeIndex, setActiveIndex] = useState(0);
 
   const {
@@ -42,10 +44,7 @@ export const FutureEvents = () => {
         onSlideChange={(s) => setActiveIndex(s.activeIndex)}
       >
         {futureEvents.map((event) => (
-          <SwiperSlide
-            key={event.id}
-            style={{ width: "454px", height: "205px" }}
-          >
+          <SwiperSlide key={event.id} className={styles.swiperSlide}>
             <FutureEventCard
               key={event.id}
               id={event.id}
@@ -57,6 +56,10 @@ export const FutureEvents = () => {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {isTablet && (
+        <ProgressDots length={futureEvents.length} active={activeIndex} />
+      )}
 
       {futureEvents.length - 1 > 2 && (
         <ProgressDots length={futureEvents.length - 1} active={activeIndex} />

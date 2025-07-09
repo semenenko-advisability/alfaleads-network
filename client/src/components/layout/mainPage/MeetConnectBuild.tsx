@@ -32,20 +32,20 @@ export const MeetConnectBuild = () => {
         onSlideChange={(s) => setActiveIndex(s.activeIndex)}
       >
         {MEET_CONNECT_BUILD_IMAGES.map((image, index) => (
-          <SwiperSlide key={index} style={{ width: "648px", height: "324px" }}>
+          <SwiperSlide key={index} className={styles.swiperSlide}>
             <Image
               src={image.src}
               alt={image.alt}
-              style={{ objectFit: "cover" }}
+              style={{ objectFit: "cover", borderRadius: "5px" }}
               fill
-              sizes="(max-width: 768px) 100vw, 648px"
+              sizes="(max-width: 768px) 328px, 328px"
             />
           </SwiperSlide>
         ))}
       </Swiper>
 
       <ProgressDots
-        length={MEET_CONNECT_BUILD_IMAGES.length - 1}
+        length={MEET_CONNECT_BUILD_IMAGES.length}
         active={activeIndex}
       />
     </section>

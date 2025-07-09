@@ -73,3 +73,14 @@
 .hidden {
   opacity: 0;
 }
+
+@media (max-width: 768px) {
+  //577
+  .header {
+    height: 80px;
+  }
+
+  .authContainer {
+    display: none;
+  }
+}

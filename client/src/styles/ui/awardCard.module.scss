@@ -51,8 +51,7 @@
   user-select: none;
 }
 
-.videoContainer,
-.photoContainer {
+.videoContainer {
   width: 216px;
   height: 344px;
   position: relative;
@@ -67,4 +66,12 @@
   object-fit: cover;
   top: 0;
   left: 0;
+}
+
+@media (max-width: 768px) {
+  //577
+  .title {
+    width: 150px;
+    font-size: 18px;
+  }
 }

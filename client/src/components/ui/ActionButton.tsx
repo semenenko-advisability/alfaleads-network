@@ -5,12 +5,14 @@ interface ActionButtonProps {
   text: string;
   onClick?: () => void;
   secondaryColor?: boolean;
+  width?: string;
 }
 
 export const ActionButton = ({
   text,
   onClick,
   secondaryColor,
+  width,
 }: ActionButtonProps) => {
   return (
     <button
@@ -19,6 +21,7 @@ export const ActionButton = ({
         secondaryColor && styles.actionButton_secondaryColor
       )}
       onClick={onClick}
+      style={{ width: `${width}` }}
     >
       {text}
     </button>

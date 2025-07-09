@@ -1,10 +1,13 @@
 import { Marquee } from "@/components/ui/Marquee";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchMediaPartners } from "@/lib/fetchMediaPartners";
 import styles from "@/styles/sections/mainPage/mediaPartners.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 
 export const MediaPartners = () => {
+  const isMobile = useMediaQuery("(max-width: 576px)");
+
   const {
     data: mediaPartners,
     isLoading,
@@ -41,8 +44,8 @@ export const MediaPartners = () => {
             <Image
               src={mediaPartner.iconUrl}
               alt={mediaPartner.name}
-              width={100}
-              height={100}
+              width={isMobile ? 65 : 100}
+              height={isMobile ? 65 : 100}
             />
           </div>
         ))}

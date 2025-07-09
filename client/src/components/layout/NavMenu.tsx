@@ -1,7 +1,9 @@
 import { createPortal } from "react-dom";
-import styles from "@/styles/navMenu.module.scss";
 import { NavButton } from "../ui/NavButton";
 import { SocialMediaButton } from "../ui/SocialMediaButton";
+import Image from "next/image";
+import styles from "@/styles/navMenu.module.scss";
+import { Burger } from "../ui/Burger";
 
 interface NavMenuProps {
   closeMenu: () => void;
@@ -14,6 +16,10 @@ export const NavMenu = ({ closeMenu }: NavMenuProps) => {
   return createPortal(
     <nav className={styles.navMenuWrapper} onMouseLeave={() => closeMenu()}>
       <div className={styles.navMenu}>
+        <div className={styles.mobile_navMenuHeader}>
+          <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
+        </div>
+
         <div className={styles.navButtons}>
           <NavButton text="Affiliates" position="navMenu" link="/affiliates" />
           <NavButton
@@ -26,9 +32,26 @@ export const NavMenu = ({ closeMenu }: NavMenuProps) => {
           <NavButton text="Careers" position="navMenu" link="/careers" />
         </div>
 
+        <div className={styles.mobile_navButtonsContainer}>
+          <NavButton text="Log in" position="footer" link="" />
+          <NavButton text="Register" position="footer" link="" />
+
+          <NavButton
+            text="[ General inquiries ]"
+            position="footer"
+            link=""
+            dark
+          />
+          <NavButton text="support@alfaleads.net" position="footer" link="" />
+        </div>
+
         <div className={styles.socialButtonsContainer}>
           <SocialMediaButton variant="instagram" link="" opacity="100%" />
           <SocialMediaButton variant="telegram" link="" opacity="100%" />
+        </div>
+
+        <div className={styles.mobile_burgerContainer}>
+          <Burger isActive={true} onClick={() => {}} />
         </div>
       </div>
     </nav>,

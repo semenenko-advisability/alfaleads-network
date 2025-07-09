@@ -12,3 +12,12 @@
   min-width: 120px;
 }
 
+@media (max-width: 576px) {
+  .partners {
+    margin-top: 182px;
+  }
+
+  .partnerLogo {
+    min-width: 65px;
+  }
+}

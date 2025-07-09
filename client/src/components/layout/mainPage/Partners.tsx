@@ -1,10 +1,13 @@
 import { Marquee } from "@/components/ui/Marquee";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchPartners } from "@/lib/fetchPartners";
 import styles from "@/styles/sections/mainPage/partners.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 
 export const Partners = () => {
+  const isMobile = useMediaQuery("(max-width: 576px)");
+
   const {
     data: partners,
     isLoading,
@@ -51,8 +54,8 @@ export const Partners = () => {
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={130}
-              height={130}
+              width={isMobile ? 65 : 130}
+              height={isMobile ? 65 : 130}
             />
           </div>
         ))}
@@ -64,8 +67,8 @@ export const Partners = () => {
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={130}
-              height={130}
+              width={isMobile ? 65 : 130}
+              height={isMobile ? 65 : 130}
             />
           </div>
         ))}

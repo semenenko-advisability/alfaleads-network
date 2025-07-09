@@ -41,3 +41,62 @@
 .position {
   opacity: 50%;
 }
+
+@media (max-width: 1439px) {
+  //1201
+}
+
+@media (max-width: 1200px) {
+  //993
+}
+
+@media (max-width: 992px) {
+  //769
+  .ceoCard {
+    gap: 38px;
+  }
+
+  .text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .ceoCard {
+    display: flex;
+    flex-direction: column;
+    gap: 117px;
+  }
+
+  .imageContainer {
+    margin: 0 auto;
+    width: 328px;
+    height: 394px;
+  }
+
+  .whoContainer {
+    margin-top: 23px;
+    margin-left: 102px;
+  }
+
+  .textContainer {
+    padding: 47px 20px 0 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .whoContainer {
+    margin-top: 23px;
+    margin-left: 34px;
+  }
+
+  .textContainer {
+    padding: 47px 34px 0 34px;
+  }
+
+  .text {
+    font-size: 18px;
+  }
+}

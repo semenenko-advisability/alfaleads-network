@@ -3,7 +3,6 @@ import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import ArrowUpRight from "@/assets/icons/arrow-up-right.svg";
 import Image from "next/image";
-import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { ActionButton } from "@/components/ui/ActionButton";
 
 export const WhatsNew = () => {
@@ -41,7 +40,7 @@ export const WhatsNew = () => {
             src={latest.imageUrl}
             alt="article image"
             fill
-            style={{ objectFit: "cover" }}
+            className={styles.image}
             priority
           />
         </div>
@@ -53,7 +52,7 @@ export const WhatsNew = () => {
             src={second.imageUrl}
             alt="article image"
             fill
-            style={{ objectFit: "cover" }}
+            className={styles.image}
             priority
           />
         </div>
@@ -66,10 +65,10 @@ export const WhatsNew = () => {
         <ArrowUpRight className={styles.arrowupright} />
       </button>
 
-      <LayoutWrapper>
+      <div className={styles.layoutWrapper}>
         <div className={styles.actionSectionContainer}>
           <h3 className={styles.actionSectionTitle}>
-            Start earning <span className={styles.newLine}>today</span>
+            Start earning today<span className={styles.newLine}></span>
           </h3>
           <div className={styles.actionButtonsContainer}>
             <ActionButton text="Affiliates" onClick={() => {}} />
@@ -80,7 +79,7 @@ export const WhatsNew = () => {
             />
           </div>
         </div>
-      </LayoutWrapper>
+      </div>
     </section>
   );
 };

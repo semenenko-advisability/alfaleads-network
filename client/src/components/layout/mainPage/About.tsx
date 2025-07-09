@@ -1,36 +1,46 @@
 import ZAP from "@/assets/icons/zap.svg";
 import { ActionButton } from "@/components/ui/ActionButton";
 import styles from "@/styles/sections/mainPage/about.module.scss";
+import { useTranslations } from "next-intl";
+import React from "react";
 
 export const About = () => {
+  const t = useTranslations();
   return (
     <section className={styles.about}>
       <button className={styles.poweredByButton}>
         <ZAP />
-        Powered by Alfaleads Group
+        {t("about_powered_by")}
       </button>
 
       <h2 className={styles.aboutText}>
-        <span className={styles.translatedText}>Alfaleads Network</span> is the
-        only iGaming affiliate network with{" "}
-        <span className={styles.newLineText}>
-          in-depth SEO expertise on a global scale and years of hands-on
-          experience in all other traffic sources.
-        </span>
+        <span className={styles.translatedText}>{t("about_title")}</span>{" "}
+        {t("about_description_1")}
       </h2>
 
       <div className={styles.aboutContainer}>
         <div className={styles.actionButtonsContainer}>
-          <ActionButton text="Affiliates" onClick={() => {}} />
-          <ActionButton text="Advertisers" onClick={() => {}} secondaryColor />
+          <ActionButton text={t("affiliates")} onClick={() => {}} />
+          <ActionButton
+            text={t("advertisers")}
+            onClick={() => {}}
+            secondaryColor
+          />
         </div>
 
         <span className={styles.aboutSourcesContainer}>
-          <p className={styles.sourcesTitle}>{`[ Sources we work with ]`}</p>
-          <h3 className={styles.sources}>
-            SEO, ASO, PPC, UAC, In-App, Social, Influence, Email etc.
-          </h3>
+          <p className={styles.sourcesTitle}>{t("about_sources_title")}</p>
+          <h3 className={styles.sources}>{t("about_sources")}</h3>
         </span>
+
+        <div className={styles.mobile_actionButtonsContainer}>
+          <ActionButton text={t("affiliates")} onClick={() => {}} />
+          <ActionButton
+            text={t("advertisers")}
+            onClick={() => {}}
+            secondaryColor
+          />
+        </div>
       </div>
     </section>
   );

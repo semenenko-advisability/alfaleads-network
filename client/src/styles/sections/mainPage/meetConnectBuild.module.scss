@@ -1,3 +1,38 @@
 .meetConnectBuild {
   margin-top: 270px;
 }
+
+.swiperSlide {
+  width: 648px;
+  height: 324px;
+}
+
+@media (max-width: 1439px) {
+  //1201
+
+  .meetConnectBuild {
+    margin-top: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .meetConnectBuild {
+    padding: 0 16px;
+    margin-top: 185px;
+  }
+
+  .swiperSlide {
+    width: 100%;
+    box-sizing: border-box;
+    height: 324px;
+  }
+}
+
+@media (max-width: 576px) {
+  .swiperSlide {
+    width: 100%;
+    box-sizing: border-box;
+    height: 164px;
+  }
+}
