@@ -1,0 +1,80 @@
+@use "@/styles/variables" as *;
+
+.whatWeOffer {
+  margin: 117px 118px 0 118px;
+}
+
+.title {
+  margin-bottom: 83px;
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.cardsContainer {
+  padding: 48px 0 38px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.mobile_offerBunnersContainer {
+  display: none;
+}
+
+@media (max-width: 1200px) {
+  //993
+  .whatWeOffer {
+    margin: 117px 65px 0 65px;
+  }
+
+  .title {
+    margin-bottom: 83px;
+    font-size: 54px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .mobileDisabled {
+    display: none;
+  }
+
+  .mobile_offerBunnersContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    column-gap: 20px;
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .title {
+    margin-bottom: 83px;
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 576px) {
+  .whatWeOffer {
+    margin: 179px 16px 0 16px;
+  }
+
+  .title {
+    margin-bottom: 44px;
+    font-size: 32px;
+  }
+
+  .mobile_offerBunnersContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(6, auto);
+    row-gap: 48px;
+  }
+}

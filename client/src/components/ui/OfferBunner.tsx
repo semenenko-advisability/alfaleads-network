@@ -1,14 +1,21 @@
-import styles from "@/styles/ui/offerBunner.module.scss";
+import React from "react";
 import Colums from "@/assets/icons/columns-increasing.svg";
 import Lock from "@/assets/icons/lock.svg";
 import Settings from "@/assets/icons/settings.svg";
 import Sparkle from "@/assets/icons/sparkle.svg";
 import Zap from "@/assets/icons/whitezap.svg";
 import ArrowUp from "@/assets/icons/arrow-up32.svg";
-import React from "react";
+import Dollar from "@/assets/icons/dollar-sign.svg";
+import Layers from '@/assets/icons/layers.svg';
+import Statistic from '@/assets/icons/chart-line.svg'
+import User from '@/assets/icons/user-round.svg'
+import Refresh from '@/assets/icons/refresh-ccw.svg'
+import Maximize from '@/assets/icons/maximize-2.svg'
+import Shield from '@/assets/icons/shield-check.svg'
+import styles from "@/styles/ui/offerBunner.module.scss";
 
 interface OfferBunnerProps {
-  icon: "colums" | "lock" | "settings" | "sparkle" | "zap" | "arraowUp";
+  icon: "colums" | "lock" | "settings" | "sparkle" | "zap" | "arraowUp" | "dollar" | "layers" | "statistic" | "user" | "refresh" | "maximize" | "shield";
   title: string;
   text: string;
 }
@@ -28,6 +35,22 @@ export const OfferBunner = ({ icon, title, text }: OfferBunnerProps) => {
         return <Zap />;
       case "arraowUp":
         return <ArrowUp />;
+      case "dollar":
+        return <Dollar />;
+      case "layers":
+        return <Layers />;
+      case "statistic":
+        return <Statistic />;
+      case "user":
+        return <User />;
+      case "refresh":
+        return <Refresh />;
+      case "maximize":
+        return <Maximize />;
+      case "shield":
+        return <Shield />;
+      default:
+        return null;
     }
   };
 
