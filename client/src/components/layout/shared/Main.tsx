@@ -34,7 +34,7 @@ export const Main = ({
         </h1>
 
         <div className={styles.actionTextContainer}>
-          <h2 className={styles.actionText}>
+          <p className={styles.actionText}>
             {isMobile ? (
               <ArrowRightSmall width={16} height={16} />
             ) : (
@@ -42,11 +42,11 @@ export const Main = ({
             )}
             <span className={styles.opacity100}>{actionTextHighlight}</span>{" "}
             {actionText}
-          </h2>
+          </p>
         </div>
 
         <div className={styles.readyTextContainer}>
-          <h3 className={styles.readyText}>{readyText}</h3>
+          <p className={styles.readyText}>{readyText}</p>
         </div>
 
         <div className={styles.buttonContainer}>

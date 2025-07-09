@@ -1,0 +1,125 @@
+@use "@/styles/variables" as *;
+
+.workWithUs {
+  margin: 153px 0 0 124px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 180px;
+}
+
+.title {
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.cardsContainer {
+  margin-top: 72px;
+  padding-bottom: 167px;
+  display: grid;
+  grid-template-columns: repeat(2, 404px);
+  grid-template-rows: repeat(3, auto);
+  column-gap: 70px;
+  row-gap: 38px;
+  grid-column: 1/2;
+}
+
+.videoContainer {
+  margin-top: 10px;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  grid-column: 2/3;
+  grid-row: 1/3;
+}
+
+.video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .workWithUs {
+    column-gap: 90px;
+  }
+
+  .cardsContainer {
+    margin-top: 72px;
+    padding-bottom: 167px;
+    display: grid;
+    grid-template-columns: repeat(2, 304px);
+    grid-template-rows: repeat(3, auto);
+    column-gap: 50px;
+    row-gap: 38px;
+    grid-column: 1/2;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .workWithUs {
+    margin: 153px 0 0 65px;
+    column-gap: 50px;
+  }
+
+  .cardsContainer {
+    margin-top: 72px;
+    padding-bottom: 167px;
+    display: grid;
+    grid-template-columns: repeat(2, 234px);
+    grid-template-rows: repeat(3, auto);
+    column-gap: 50px;
+    row-gap: 38px;
+    grid-column: 1/2;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+  .workWithUs {
+    grid-template-columns: 1fr;
+  }
+
+  .videoContainer {
+    display: none;
+  }
+
+  .cardsContainer {
+    grid-template-columns: repeat(2, 300px);
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .title {
+    font-size: 52px;
+  }
+
+  .workWithUs {
+    margin: 141px 16px 0 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cardsContainer {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+}
+
+@media (max-width: 576px) {
+  .title {
+    font-size: 32px;
+  }
+}

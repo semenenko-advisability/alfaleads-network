@@ -1,0 +1,67 @@
+@use "@/styles/variables" as *;
+
+.card {
+  display: flex;
+  flex-direction: row;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $color-pink;
+  margin: 6px 16px 0 0;
+}
+
+.cardTitle {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 120%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  opacity: 50%;
+}
+
+.cardText {
+  margin: 0;
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 140%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .cardText {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .cardText {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .cardTitle {
+    font-size: 18px;
+  }
+
+  .cardText {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+}
