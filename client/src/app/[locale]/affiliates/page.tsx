@@ -3,6 +3,7 @@ import { Main } from "@/components/layout/shared/Main";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WorkWithUs } from "@/components/layout/shared/WorkWithUs";
 import { WhatWeOffer } from "@/components/layout/affiliatesPage/WhatWeOffer";
+import { Registration } from "@/components/layout/affiliatesPage/Registration";
 export default function AffiliatesPage() {
   return (
     <>
@@ -32,6 +33,10 @@ export default function AffiliatesPage() {
 
       <>
         <WhatWeOffer />
+      </>
+
+      <>
+        <Registration />
       </>
     </>
   );
