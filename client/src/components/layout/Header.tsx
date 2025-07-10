@@ -8,6 +8,7 @@ import { NavMenu } from "./NavMenu";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 
+
 export const Header = () => {
   const [hover, setHover] = useState(false);
   const [navMenuOpen, setNavMenuOpen] = useState(false);
