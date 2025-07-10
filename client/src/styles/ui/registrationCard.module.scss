@@ -114,6 +114,10 @@
   transition: opacity 0.4s 0.35s, transform 0.4s 0.35s;
 }
 
+.translatedText {
+  margin-left: 55px;
+}
+
 .textActive {
   opacity: 1;
   transform: translateY(0);
@@ -160,15 +164,76 @@
 
 @media (max-width: 1200px) {
   //993
+  .registrationCard {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .step {
+    font-size: 76px;
+  }
+
+  .text {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 992px) {
   //769
+  .registrationCard {
+    padding: 48px 23px 48px 48px;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .step {
+    justify-self: start;
+  }
+
+  .text {
+    text-align: left;
+  }
+
+  .buttonsContainer {
+    margin-top: 20px;
+  }
 }
 
 @media (max-width: 768px) {
   //577
+  .verticalStepLabel {
+    top: -150px;
+    left: -2px;
+  }
+
+  .translatedText {
+    margin-left: 0;
+  }
+
+  .text {
+    font-size: 24px;
+  }
+
+  .buttonsContainer {
+    margin-top: 59px;
+  }
 }
 
 @media (max-width: 576px) {
+  .verticalStepLabel {
+    top: -150px;
+    left: 4px;
+  }
+
+  .registrationCard {
+    padding: 48px 37px 48px 19px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .text {
+    font-size: 22px;
+  }
 }

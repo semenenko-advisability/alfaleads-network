@@ -85,7 +85,7 @@ export const RegistrationCard = ({
             (isActive ? styles.textActive : styles.textInactive)
           }
         >
-          <span style={{ marginLeft: "55px" }}>{firstWord} </span>
+          <span className={styles.translatedText}>{firstWord} </span>
           {otherPart}
         </p>
       </div>
