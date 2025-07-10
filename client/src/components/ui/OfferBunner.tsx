@@ -12,10 +12,11 @@ import User from '@/assets/icons/user-round.svg'
 import Refresh from '@/assets/icons/refresh-ccw.svg'
 import Maximize from '@/assets/icons/maximize-2.svg'
 import Shield from '@/assets/icons/shield-check.svg'
+import Globe from '@/assets/icons/globe-icon.svg'
 import styles from "@/styles/ui/offerBunner.module.scss";
 
 interface OfferBunnerProps {
-  icon: "colums" | "lock" | "settings" | "sparkle" | "zap" | "arraowUp" | "dollar" | "layers" | "statistic" | "user" | "refresh" | "maximize" | "shield";
+  icon: "colums" | "lock" | "settings" | "sparkle" | "zap" | "arraowUp" | "dollar" | "layers" | "statistic" | "user" | "refresh" | "maximize" | "shield" | "globe";
   title: string;
   text: string;
 }
@@ -49,6 +50,8 @@ export const OfferBunner = ({ icon, title, text }: OfferBunnerProps) => {
         return <Maximize />;
       case "shield":
         return <Shield />;
+      case "globe":
+        return <Globe />;
       default:
         return null;
     }

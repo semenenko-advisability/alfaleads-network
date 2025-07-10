@@ -14,6 +14,7 @@ export const NavButton = ({ text, position, dark, link }: NavButtonProps) => {
 
   const handleNavigate = () => {
     router.push(link);
+    
   };
 
   return (
