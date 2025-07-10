@@ -4,6 +4,7 @@ import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WorkWithUs } from "@/components/layout/shared/WorkWithUs";
 import { WhatWeOffer } from "@/components/layout/affiliatesPage/WhatWeOffer";
 import { Registration } from "@/components/layout/affiliatesPage/Registration";
+import { FAQ } from "@/components/layout/affiliatesPage/FAQ";
 export default function AffiliatesPage() {
   return (
     <>
@@ -37,6 +38,10 @@ export default function AffiliatesPage() {
 
       <>
         <Registration />
+      </>
+
+      <>
+        <FAQ />
       </>
     </>
   );

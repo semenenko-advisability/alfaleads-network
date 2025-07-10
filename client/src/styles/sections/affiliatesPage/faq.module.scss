@@ -1,0 +1,101 @@
+@use "@/styles/variables" as *;
+
+.faq {
+  margin: 203px 76px 0 76px;
+}
+
+.contentContainer {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  column-gap: 50px;
+}
+
+.descrContainer {
+  width: 237px;
+}
+
+.descr {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 130%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  opacity: 50%;
+}
+
+.faqFooter {
+  margin: 90px 0 0 138px;
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  gap: 184px;
+}
+
+.faqFooterText {
+  width: 550px;
+  margin: 0;
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+@media (max-width: 1439px) {
+  //1201
+
+  .faqFooter {
+    margin: 90px 0 0 60px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .faqFooter {
+    margin: 90px 0 0 0;
+    gap: 84px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+  .contentContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .faqFooter {
+    flex-direction: column;
+    align-items: end;
+    gap: 30px;
+  }
+
+  .faqFooterText {
+    align-self: start;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .faq {
+    margin: 147px 16px 0 16px;
+  }
+
+  .faqFooterText {
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  .buttonContainer {
+    margin: 0 auto;
+    width: 328px;
+  }
+}
+
+@media (max-width: 576px) {
+  .faqFooter {
+    margin: 60px 0 0 0;
+  }
+}

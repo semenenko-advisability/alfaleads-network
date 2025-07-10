@@ -1,0 +1,102 @@
+@use "@/styles/variables" as *;
+
+.faqBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.titleAndIconButton {
+  padding: 24px 17px 32px 17px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  user-select: none;
+  user-select: none;
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE */
+}
+
+.open {
+  background-color: $color-pink;
+}
+
+.title {
+  text-align: left;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.textContainer {
+  margin: 0 91px 20px 7px;
+}
+
+.text,
+.text2 {
+  text-align: left;
+  margin: 35px 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 130%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+@media (max-width: 1439px) {
+  //1201
+}
+
+@media (max-width: 1200px) {
+  //993
+  .textContainer {
+    margin: 0 60px 20px 7px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+}
+
+@media (max-width: 768px) {
+  //577
+  .title {
+    font-size: 21px;
+    line-height: 120%;
+  }
+
+  .text,
+  .text2 {
+    font-size: 18px;
+    line-height: 130%;
+  }
+}
+
+@media (max-width: 576px) {
+  .textContainer {
+    margin: 0 7px 20px 7px;
+  }
+
+  .title {
+    width: 269px;
+    font-size: 18px;
+    line-height: 100%;
+  }
+
+  .titleAndIconButton {
+    padding: 20px 16px 25px 17px;
+  }
+
+  .text,
+  .text2 {
+    margin: 24px 0;
+    font-size: 14px;
+    line-height: 140%;
+  }
+}
