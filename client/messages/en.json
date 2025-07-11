@@ -43,5 +43,261 @@
   "seo_text_2": "Finding your perfect\ntraffic monetization\nmodel (CPA, RevShare,\nHybrid, Flat Fee, etc.).",
   "seo_text_3": "Quickly build out review\nwebsites targeting\nbroad keywords with\nadvertisers, offer\nlistings and profitable\ndeals for webmasters.",
   "seo_text_4": "We have deep expertise\nin both product metrics\n(NGR, sumdep, retention,\nin-out) and analytics\ntools (Ahrefs, Google\nTrends, Semrush,\nSimilarweb, and others).",
-  "seo_action_text": "One step to profit"
+  "seo_action_text": "One step to profit",
+  "faq": {
+    "sections": [
+      {
+        "title": "common",
+        "items": [
+          {
+            "question": "I’m having trouble completing the registration — who should I contact?",
+            "answer": [
+              "Reach out to our <support>Customer Care Team</support> or email us at <email>support@alfaleads.info</email>. Our managers will help you resolve the issue quickly."
+            ]
+          },
+          {
+            "question": "Which GEOs can I target with my traffic?",
+            "answer": [
+              "Any you like — there are no restrictions. Our offer base is constantly growing with new products."
+            ]
+          },
+          {
+            "question": "What traffic sources does Alfaleads Network work with?",
+            "answer": [
+              "We work with SEO, ASO, UAC, FB, In-App, etc. If you don’t see your traffic source listed, feel free to check with our <support>Customer Care Team</support>."
+            ]
+          },
+          {
+            "question": "How will I know if my application to Alfaleads Network was approved?",
+            "answer": [
+              "If your application is approved, a manager from our <support>Customer Care Team</support> or our Welcome Bot will get in touch with you shortly. The average review time is one business day, though in some cases it may take a bit longer."
+            ]
+          },
+          {
+            "question": "I was denied access. What should I do?",
+            "answer": [
+              "If you received a rejection email, it means the information you provided wasn’t sufficient. You can send additional details by contacting our <support>Customer Care Team</support> or emailing us at <emailnet>support@alfaleads.net</emailnet>."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Getting Started",
+        "items": [
+          {
+            "question": "How do I register with the Alfaleads Network?",
+            "answer": [
+              "Fill out the application form and attach relevant stats that reflect your traffic experience. The more detailed your description, the better we can tailor our offer for you."
+            ]
+          },
+          {
+            "question": "How long does it take to process my registration application?",
+            "answer": [
+              "On average, it takes 1 business day to review an application. If you registered on a weekend or public holiday, your application will be reviewed on the next business day.",
+              "Our <support>Customer Care Team</support> manager or Welcome Bot will notify you of the approval."
+            ]
+          },
+          {
+            "question": "Why is your registration private?",
+            "answer": [
+              "We are interested in quality traffic and work with verified affiliates only.",
+              "During registration, every partner goes through a mandatory traffic quality check. This way, we ensure consistent results for our advertisers."
+            ]
+          },
+          {
+            "question": "I was denied access. What should I do?",
+            "answer": [
+              "If you received a rejection letter, the information you provided was not sufficient. You can follow up by contacting our <support>Customer Care Team</support>."
+            ]
+          },
+          {
+            "question": "I can't log into my account. What should I do?",
+            "answer": [
+              "Clear your browser cookies. If that doesn’t help, contact our <support>Customer Care Team</support>."
+            ]
+          },
+          {
+            "question": "I don't understand how to use the account. Who can I ask for help?",
+            "answer": [
+              "Reach out to our <support>Customer Care Team</support> — our managers will quickly help you navigate the interface."
+            ]
+          },
+          {
+            "question": "How to apply for an offer?",
+            "answer": [
+              "Please contact your personal manager or our <support>Customer Care Team</support>.",
+              "In your request, please specify which traffic sources you will be using and attach screenshots of your performance stats."
+            ]
+          },
+          {
+            "question": "How to choose and join an offer?",
+            "answer": [
+              "Your manager will help you select the product that best fits your inquiry. Some offers on our platform are available immediately after registration — you can find them in your dashboard under the \"Available Offers\" section."
+            ]
+          },
+          {
+            "question": "Can an offer have unrealistic KPIs?",
+            "answer": [
+              "No, our system does not include products with unrealistic conditions. We test offers and verify whether the advertiser’s KPIs can be met."
+            ]
+          },
+          {
+            "question": "Is it possible to increase the rate?",
+            "answer": [
+              "A high volume of traffic (given it is high-quality) is the main reason for a rate increase."
+            ]
+          },
+          {
+            "question": "How often is the statistical data updated?",
+            "answer": [
+              "Click statistics are updated in real time. Conversion statistics may appear instantly or with a delay ranging from 15 minutes to 1.5 hours. In rare cases of some offers, conversion statistics are updated once a day."
+            ]
+          },
+          {
+            "question": "When does the advertiser reconciliation happen?",
+            "answer": [
+              "Each advertiser has their reconciliation schedule — weekly, bi-weekly, or monthly.",
+              "Once conversions are out of hold (and the test cap is met), the advertiser reviews traffic quality and reconciles conversion statistics with ours for each affiliate."
+            ]
+          },
+          {
+            "question": "How is traffic quality assessed?",
+            "answer": [
+              "The advertiser analyzes user activity on the platform, return visits, CR from registrations to paid action, repeat conversions, time spent on landing pages, bounce rate, and many other metrics. These make up part of the offer’s KPIs. The other criteria used by advertisers are not disclosed."
+            ]
+          },
+          {
+            "question": "Where can I see how much is paid for one conversion?",
+            "answer": [
+              "The payout amount, KPIs, and other offer terms are available in the offer description before you apply for it. You can find payout information in the \"Payouts\" column, as well as in the \"Geo & Paid Actions\" section on the offer page."
+            ]
+          },
+          {
+            "question": "What is a test cap?",
+            "answer": [
+              "Test cap is a limited number of conversions that need to be delivered for an initial traffic quality check. Typically, it's 50–100 CPL or 10–20 CPA.",
+              "Once the cap is reached, traffic must be paused and your manager informed. After the review is completed, you can continue working and receive your payout."
+            ]
+          },
+          {
+            "question": "Can I use my own landing pages?",
+            "answer": [
+              "This option is available for certain offers only. However, many offers allow the use of pre-landers that have been approved by the advertiser. Your manager can provide detailed information on this."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Technical issues",
+        "items": [
+          {
+            "question": "Can Traffic Back be customized?",
+            "answer": [
+              "No, Traffic Back is built into the offer and cannot be changed."
+            ]
+          },
+          {
+            "question": "Why am I redirected to a different offer?",
+            "answer": [
+              "If the offer doesn’t accept the GEO from which the link was accessed, check whether your IP matches the GEOs accepted by the offer."
+            ]
+          },
+          {
+            "question": "Why don’t I see the conversions?",
+            "answer": [
+              "If conversions are missing, they may have been rejected by the anti-fraud system due to matches in IP, device, or other data. Such conversions cannot be restored. To check this, you can do a test registration from a new device using mobile internet."
+            ]
+          },
+          {
+            "question": "I can’t log in: Specified email does not exist. What should I do?",
+            "answer": [
+              "Possible reasons: an error in the email, your registration is pending approval, or was rejected. Check your mailbox and messengers — we could have notified you."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Payouts",
+        "items": [
+          {
+            "question": "How does the payout process work?",
+            "answer": [
+              "It depends on the method you choose: Capitalist, Wire, bank transfer, or another option upon request.",
+              "Our finance support team is always ready to provide detailed instructions for each method."
+            ]
+          },
+          {
+            "question": "What’s the minimum payout?",
+            "answer": ["The minimum payout is 30 USD."]
+          },
+          {
+            "question": "Can I receive payouts to my individual entrepreneur’s bank account?",
+            "answer": [
+              "Yes, payouts to an individual entrepreneur’s bank account are possible after signing a contract. To arrange this, please contact your manager or write to <email>support@alfaleads.info</email>."
+            ]
+          },
+          {
+            "question": "When will I get the payout? Is there a hold period?",
+            "answer": [
+              "To check the traffic quality, a hold period of 14–30 days is set, depending on the offer. After positive feedback, the payout will be transferred within a week. Trusted affiliates may get a shortened hold period."
+            ]
+          },
+          {
+            "question": "What types of traffic are banned?",
+            "answer": [
+              "Fraud, bots, incentivized traffic, cashback, paid-to-click sites, phishing, and any illegal schemes are strictly prohibited. Mixing quality traffic with fraud is also not allowed."
+            ]
+          },
+          {
+            "question": "Why can traffic be flagged as fraud?",
+            "answer": [
+              "Traffic is monitored both by anti-fraud systems and manually. Advertisers evaluate behavioral factors, conversion rates (CR), lifetime value (LTV), and other metrics. If these indicators don’t meet the KPIs, the traffic is considered fraudulent."
+            ]
+          },
+          {
+            "question": "What happens if the rules are violated?",
+            "answer": [
+              "Fraudulent traffic is not paid for, the account is blocked, and cooperation with Alfaleads Network is terminated."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Other",
+        "items": [
+          {
+            "question": "How can I get a personal manager?",
+            "answer": [
+              "After registration, each affiliate is assigned a manager from our <support>Customer Care Team</support>. With good feedback and growing volumes, you’ll gain access to a personal manager who can help you access exclusives and boost your earnings."
+            ]
+          },
+          {
+            "question": "What are Alfaleads Network support hours?",
+            "answer": [
+              "Support is available daily from 9:00 AM to 9:00 PM (GMT+3), and managers respond within an hour.",
+              "You can contact them via email at <email>support@alfaleads.info</email>, through the ticket system in your dashboard, or by reaching out to our <support>Customer Care Team</support>. Support experts speak both Russian and English."
+            ]
+          },
+          {
+            "question": "I want to work at Alfaleads Network. Who should I contact?",
+            "answer": [
+              "We’re always happy to work with driven and talented people. <careers>Visit the careers section</careers> on the Alfaleads Network website and send us your CV."
+            ]
+          },
+          {
+            "question": "Where can I follow company news?",
+            "answer": [
+              "We share updates on our <telegram>Telegram</telegram> and <instagram>Instagram</instagram> channels, as well as in the blog section of the Alfaleads Network website."
+            ]
+          },
+          {
+            "question": "Didn't find the answer to your question?",
+            "answer": [
+              "Send us an email at <email>support@alfaleads.info</email> or contact our <support>Customer Care Team</support> — we're always here to help!"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

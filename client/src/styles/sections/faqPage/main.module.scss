@@ -1,0 +1,112 @@
+@use "@/styles/variables" as *;
+
+.main {
+  margin: 220px 138px 0 138px;
+  display: flex;
+  flex-direction: row;
+  gap: 257px;
+}
+
+.title {
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.label {
+  margin-top: 28px;
+  padding: 12px 12px 16px 24px;
+  height: 42px;
+  border: 1px solid #393939;
+  background-color: #0b0b0b;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease-out;
+
+  &:focus-within {
+    border: 1px solid $color-button-hover-border;
+  }
+
+  &:hover {
+    background-color: #434343;
+  }
+}
+
+.input {
+  background-color: transparent;
+  border: none;
+  font-size: 14px;
+  line-height: 100%;
+  width: 166px;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+
+  &::placeholder {
+    color: #7e7e7e;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .main {
+    margin: 220px 105px 0 105px;
+    gap: 123px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .main {
+    margin: 220px 65px 0 65px;
+    gap: 56px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .main {
+    gap: 39px;
+  }
+
+  .title {
+    font-size: 46px;
+  }
+
+  .label {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .main {
+    margin: 125px 16px 0 16px;
+  }
+
+  .title {
+    font-size: 32px;
+    font-weight: 600;
+  }
+}
