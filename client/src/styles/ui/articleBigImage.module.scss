@@ -1,0 +1,26 @@
+.articleBigImage {
+  position: relative;
+  width: 100%;
+  height: 424px;
+  box-sizing: border-box;
+  border-radius: 5px;
+}
+
+.image {
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .articleBigImage {
+    height: 324px;
+  }
+}
+
+@media (max-width: 576px) {
+  .articleBigImage {
+    height: 164px;
+  }
+}

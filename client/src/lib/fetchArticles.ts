@@ -44,3 +44,32 @@ export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
 
   return articles;
 };
+
+export const fetchArticles = async (): Promise<ArticleTypes[]> => {
+  if (!token) {
+    throw new Error("STRAPI API token is not set in environment variables");
+  }
+
+  const response = await axios.get(
+    `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const articles = response.data.data.map((item: FetchingArticleType) => {
+    const imageUrl = item.preview_image.url
+      ? `${BASE_URL}${item.preview_image.url}`
+      : null;
+
+    return {
+      id: item.id,
+      title: item.main_title,
+      imageUrl,
+    };
+  });
+
+  return articles;
+};

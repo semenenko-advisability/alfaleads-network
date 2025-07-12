@@ -10,7 +10,7 @@ interface MainProps {
   title: string;
   actionTextHighlight: string;
   actionText: string;
-  readyText: string;
+  readyText?: string;
 }
 
 export const Main = ({
@@ -45,13 +45,17 @@ export const Main = ({
           </p>
         </div>
 
-        <div className={styles.readyTextContainer}>
-          <p className={styles.readyText}>{readyText}</p>
-        </div>
+        {readyText && (
+          <>
+            <div className={styles.readyTextContainer}>
+              <p className={styles.readyText}>{readyText}</p>
+            </div>
 
-        <div className={styles.buttonContainer}>
-          <ActionButton text="Partner up" width="100%" />
-        </div>
+            <div className={styles.buttonContainer}>
+              <ActionButton text="Partner up" width="100%" />
+            </div>
+          </>
+        )}
       </div>
     </main>
   );

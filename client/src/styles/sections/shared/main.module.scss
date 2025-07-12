@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
-  column-gap: 100px;
+  column-gap: 80px;
   row-gap: 47px;
 }
 
@@ -112,6 +112,10 @@
 
 @media (max-width: 768px) {
   //577
+
+  .affiliatesPage {
+    margin: 220px 16px 0 16px;
+  }
 
   .title {
     font-size: 46px;

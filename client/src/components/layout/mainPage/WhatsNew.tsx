@@ -1,9 +1,9 @@
-import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
-import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
-import { useQuery } from "@tanstack/react-query";
 import ArrowUpRight from "@/assets/icons/arrow-up-right.svg";
-import Image from "next/image";
+import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
+import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
+import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
+import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
 
 export const WhatsNew = () => {
   const {
@@ -34,31 +34,7 @@ export const WhatsNew = () => {
 
   return (
     <section className={styles.whatsNew}>
-      <div className={styles.articlesContainer}>
-        <div className={styles.bigImageContainer}>
-          <Image
-            src={latest.imageUrl}
-            alt="article image"
-            fill
-            className={styles.image}
-            priority
-          />
-        </div>
-
-        <h2 className={styles.latestTitle}>{latest.title}</h2>
-
-        <div className={styles.smallImageContainer}>
-          <Image
-            src={second.imageUrl}
-            alt="article image"
-            fill
-            className={styles.image}
-            priority
-          />
-        </div>
-
-        <h2 className={styles.secondTitle}>{second.title}</h2>
-      </div>
+      <ArticlesHeader latest={latest} second={second} />
 
       <button className={styles.readMoreButton}>
         Read more

@@ -1,0 +1,63 @@
+@use "@/styles/variables" as *;
+
+.articlesHeader {
+  display: grid;
+  grid-template-columns: 67% 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+  row-gap: 40px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.latestTitle,
+.secondTitle {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 120%;
+  color: $color-text;
+}
+
+.latestTitle {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.secondTitle {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+.secondToTop {
+  align-self: flex-start;
+}
+
+.secondToBottom {
+  align-self: flex-end;
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .articlesHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .latestTitle,
+  .secondTitle {
+    margin-top: 25px;
+    margin-bottom: 45px;
+  }
+}
+
+@media (max-width: 576px) {
+  .latestTitle,
+  .secondTitle {
+    font-size: 22px;
+    line-height: 120%;
+  }
+}
