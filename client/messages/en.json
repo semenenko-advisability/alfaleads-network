@@ -45,6 +45,7 @@
   "seo_text_4": "We have deep expertise\nin both product metrics\n(NGR, sumdep, retention,\nin-out) and analytics\ntools (Ahrefs, Google\nTrends, Semrush,\nSimilarweb, and others).",
   "seo_action_text": "One step to profit",
   "faq": {
+    "notFound": "No results found",
     "sections": [
       {
         "title": "common",

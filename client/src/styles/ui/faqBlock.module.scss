@@ -17,8 +17,8 @@
   border-radius: 5px;
   user-select: none;
   user-select: none;
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE */
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 .open {
@@ -26,6 +26,7 @@
 }
 
 .title {
+  padding-left: 20px;
   text-align: left;
   font-size: 24px;
   font-weight: 400;
@@ -39,7 +40,8 @@
 }
 
 .text,
-.text2 {
+.text2,
+.link {
   text-align: left;
   margin: 35px 0;
   font-size: 20px;
@@ -49,8 +51,33 @@
   color: $color-text;
 }
 
+.link {
+  color: $color-text;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+  &:hover {
+    color: #7e7e7e;
+  }
+}
+
+.highlighted {
+  background-color: #ffe0ec; // нежно-розовый
+  color: inherit;
+  font-weight: 500;
+}
+
+.horizontalLine {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 @media (max-width: 1439px) {
   //1201
+
+  .title {
+    line-height: 120%;
+  }
 }
 
 @media (max-width: 1200px) {
@@ -66,13 +93,19 @@
 
 @media (max-width: 768px) {
   //577
+
+  .titleAndIconButton {
+    padding: 20px 16px 25px 0;
+  }
+
   .title {
     font-size: 21px;
     line-height: 120%;
   }
 
   .text,
-  .text2 {
+  .text2,
+  .link {
     font-size: 18px;
     line-height: 130%;
   }
@@ -89,12 +122,9 @@
     line-height: 100%;
   }
 
-  .titleAndIconButton {
-    padding: 20px 16px 25px 17px;
-  }
-
   .text,
-  .text2 {
+  .text2,
+  .link {
     margin: 24px 0;
     font-size: 14px;
     line-height: 140%;

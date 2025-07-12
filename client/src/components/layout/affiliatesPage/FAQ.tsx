@@ -1,9 +1,15 @@
 import { ActionButton } from "@/components/ui/ActionButton";
 import { FAQBlock } from "@/components/ui/FAQBlock";
-import { FAQCONTENT } from "@/constants/faq";
 import styles from "@/styles/sections/affiliatesPage/faq.module.scss";
+import { FAQSectionType } from "@/types/FAQSectionType";
+import { useTranslations } from "next-intl";
 
 export const FAQ = () => {
+  const t = useTranslations("faq");
+  const sections = t.raw("sections") as FAQSectionType[];
+
+  const commonSection = sections[0];
+
   return (
     <section className={styles.faq}>
       <div className={styles.contentContainer}>
@@ -15,12 +21,12 @@ export const FAQ = () => {
         </div>
 
         <div>
-          {FAQCONTENT.map((item, index) => (
+          {commonSection.items.map((item, index) => (
             <FAQBlock
               key={index}
-              title={item.title}
-              text={item.text}
-              text2={item.text2}
+              title={item.question}
+              text={item.answer[0]}
+              text2={item.answer[1]}
             />
           ))}
         </div>

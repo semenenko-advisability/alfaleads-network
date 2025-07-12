@@ -28,11 +28,11 @@ export const SocialMediaButton = ({
       case "instagram":
         return <Instagram className={styles.socialMediaIcon} />;
       case "telegram":
-        return <Telegram className={styles.socialMediaIcon} />;
+        return <Telegram className={`${styles.socialMediaIcon} ${styles.telegram}`} />;
       case "linkedIn":
         return <LinkedIn className={styles.socialMediaIcon} />;
       case "email":
-        return <Email className={styles.socialMediaIcon} />;
+        return <Email className={`${styles.socialMediaIcon} ${styles.email}`} />;
       case "share":
         return <Share className={styles.socialMediaIcon} />;
     }
