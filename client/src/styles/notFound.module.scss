@@ -1,0 +1,13 @@
+@use "@/styles/variables" as *;
+
+.notFoundContainer {
+  margin: 200px 138px 0 138px;
+}
+
+.notFoundTitle {
+  font-size: 78px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}

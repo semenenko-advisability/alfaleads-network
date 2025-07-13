@@ -1,20 +1,20 @@
+import { ArticleTypes, FetchingArticleType } from "@/types/ArticleTypes";
 import axios from "axios";
-
-type FetchingArticleType = {
-  id: number;
-  main_title: string;
-  preview_image: {
-    url: string;
-  };
-};
-type ArticleTypes = {
-  id: number;
-  title: string;
-  imageUrl: string;
-};
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
+
+const toSlug = (str: string) =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-");
+
+type SlimArticle = Pick<
+  FetchingArticleType,
+  "documentId" | "main_title" | "preview_image"
+>;
 
 export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
   if (!token) {
@@ -30,13 +30,16 @@ export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
     }
   );
 
-  const articles = response.data.data.map((item: FetchingArticleType) => {
-    const imageUrl = item.preview_image.url
+  const articles = response.data.data.map((item: SlimArticle) => {
+    const imageUrl = item.preview_image?.url
       ? `${BASE_URL}${item.preview_image.url}`
-      : null;
+      : "";
+
+    const slug = `${toSlug(item.main_title)}-${item.documentId}`;
 
     return {
-      id: item.id,
+      slug,
+      documentId: item.documentId,
       title: item.main_title,
       imageUrl,
     };
@@ -59,13 +62,18 @@ export const fetchArticles = async (): Promise<ArticleTypes[]> => {
     }
   );
 
-  const articles = response.data.data.map((item: FetchingArticleType) => {
-    const imageUrl = item.preview_image.url
+  console.log("response", response);
+
+  const articles = response.data.data.map((item: SlimArticle) => {
+    const imageUrl = item.preview_image?.url
       ? `${BASE_URL}${item.preview_image.url}`
-      : null;
+      : "";
+
+    const slug = `${toSlug(item.main_title)}-${item.documentId}`;
 
     return {
-      id: item.id,
+      slug,
+      documentId: item.documentId,
       title: item.main_title,
       imageUrl,
     };

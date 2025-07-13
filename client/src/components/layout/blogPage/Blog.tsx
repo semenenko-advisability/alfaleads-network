@@ -40,8 +40,8 @@ export const Blog = () => {
       <div className={styles.othersContainer}>
         {others.map((article) => (
           <Link
-            key={article.id}
-            href={`/blog/${article.id}`}
+            key={article.slug}
+            href={`/blog/${article.slug}`}
             className={styles.articleLink}
           >
             <ArticleSmallImage src={article.imageUrl} />

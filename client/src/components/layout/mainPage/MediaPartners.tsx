@@ -4,8 +4,10 @@ import { fetchMediaPartners } from "@/lib/fetchMediaPartners";
 import styles from "@/styles/sections/mainPage/mediaPartners.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export const MediaPartners = () => {
+  const t = useTranslations();
   const isMobile = useMediaQuery("(max-width: 576px)");
 
   const {
@@ -38,6 +40,7 @@ export const MediaPartners = () => {
 
   return (
     <section className={styles.mediaPartners}>
+      <h2 className="visually-hidden">{t("media_partners_title")}</h2>
       <Marquee>
         {modifiedMediaPartners.map((mediaPartner, index) => (
           <div key={mediaPartner.id + index}>

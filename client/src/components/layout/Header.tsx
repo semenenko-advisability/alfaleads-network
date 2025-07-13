@@ -7,7 +7,7 @@ import { useState } from "react";
 import { NavMenu } from "./NavMenu";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
-
+import Link from "next/link";
 
 export const Header = () => {
   const [hover, setHover] = useState(false);
@@ -16,7 +16,7 @@ export const Header = () => {
   const router = useRouter();
 
   // Extract current locale from pathname
-  const currentLocale = pathname.split("/")[1];
+  const currentLocale = pathname.split("/")[1] || "en";
   const nextLocale = currentLocale === "en" ? "ru" : "en";
 
   const handleLanguageSwitch = () => {
@@ -29,16 +29,16 @@ export const Header = () => {
 
   return (
     <header className={styles.header}>
-      <div className={styles.logoContainer}>
+      <Link href={`/${currentLocale}`} className={styles.logoContainer}>
         <Image
           src="/icons/logo.svg"
-          alt="logo"
+          alt="Alfaleads Network"
           fill
           className={styles.logoContainer_logo}
         />
-      </div>
+      </Link>
 
-      <div className={styles.buttonsContainer}>
+      <nav className={styles.buttonsContainer}>
         <div className={styles.authContainer}>
           <AuthButton text="Login" />
           <AuthButton text="Register" />
@@ -50,11 +50,12 @@ export const Header = () => {
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
             onClick={handleLanguageSwitch}
+            aria-label={`Switch to ${nextLocale} language`}
           >
             <div className={styles.languageIcon}>
               <Image
                 src="/icons/globe-icon.svg"
-                alt="globe"
+                alt=""
                 width={24}
                 height={24}
                 priority
@@ -64,7 +65,7 @@ export const Header = () => {
               />
               <Image
                 src="/icons/globe-icon-hover.svg"
-                alt="globe"
+                alt=""
                 width={24}
                 height={24}
                 priority
@@ -77,7 +78,7 @@ export const Header = () => {
 
           <Burger isActive={false} onClick={() => setNavMenuOpen(true)} />
         </div>
-      </div>
+      </nav>
 
       {navMenuOpen && <NavMenu closeMenu={() => setNavMenuOpen(false)} />}
     </header>

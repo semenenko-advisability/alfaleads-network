@@ -22,6 +22,10 @@ body {
   margin: 0;
 }
 
+a {
+  text-decoration: none;
+}
+
 @font-face {
   font-family: "RFDewi";
   src: url("/fonts/RFDewi/RFDewi-Light.woff2") format("woff2");
@@ -79,4 +83,15 @@ body {
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }

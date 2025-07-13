@@ -74,8 +74,14 @@ export const OurAwards = () => {
         <>
           <div className={styles.mobile_awardsHeader}>
             <div className={styles.videoContainer}>
-              <video autoPlay muted loop playsInline className={styles.video}>
-                <source src={awards[0].mediaUrl!} type="video/mp4" />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className={styles.video}
+                preload="none">
+                <source src={awards[0].mediaUrl!} type="video/webm" />
                 Your browser does not support the video tag.
               </video>
             </div>

@@ -300,5 +300,10 @@
         ]
       }
     ]
-  }
+  },
+  "back_to_home": "Back to home",
+  "what_we_offer_title": "What we offer",
+  "partners_title": "Our Partners",
+  "future_events_title": "Future Events",
+  "media_partners_title": "Media Partners"
 }

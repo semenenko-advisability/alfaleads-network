@@ -1,0 +1,31 @@
+@use "@/styles/variables" as *;
+
+.readMoreButton {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  border: none;
+  background-color: transparent;
+  color: $color-text;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  cursor: pointer;
+  justify-self: end;
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .readMoreButton {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .readMoreButton {
+    margin-top: 15px;
+  }
+}

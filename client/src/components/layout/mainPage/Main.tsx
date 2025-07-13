@@ -11,10 +11,10 @@ export const Main = () => {
   const t = useTranslations();
   const locale = useLocale();
   return (
-    <main>
+    <section>
       <div className={styles.bgVideoContainer}>
         <video autoPlay muted loop playsInline className={styles.bgVideo}>
-          <source src="/videos/waves.mp4" type="video/mp4" />
+          <source src="/videos/waves.webm" type="video/webm" />
           {t("video_not_supported")}
         </video>
       </div>
@@ -22,7 +22,7 @@ export const Main = () => {
       <div className={styles.callToActionContainer}>
         <div className={styles.readyToJoinContainer}>
           <ArrowRight width={24} height={24} />
-          <h2 className={styles.readyToJoin}>{t("ready_to_join")}</h2>
+          <p className={styles.readyToJoin}>{t("ready_to_join")}</p>
         </div>
         <h2 className={styles.readyToJoin_subtitle}>
           {t("turn_traffic_into_business")}
@@ -38,42 +38,42 @@ export const Main = () => {
         />
       </div>
 
-      <div className={styles.logosContainer}>
-        <h1
+      <h1 className={styles.logosContainer}>
+        <span
           className={`${styles.logo_global} ${
             locale === "ru" && styles.logo_global_ru
           }`}
         >
           {t("global")}
-        </h1>
+        </span>
         <div
           className={`${styles.igamingAffiliateContainer} ${
             locale === "ru" && styles.igamingAffiliateContainer_ru
           }`}
         >
-          <h1
+          <span
             className={`${styles.logo_igaming} ${
               locale === "ru" && styles.logo_igaming_ru
             }`}
           >
             {t("igaming")}
-          </h1>
-          <h1
+          </span>
+          <span
             className={`${styles.logo_affiliate} ${
               locale === "ru" && styles.logo_affiliate_ru
             }`}
           >
             {t("affiliate")}
-          </h1>
+          </span>
         </div>
-        <h1
+        <span
           className={`${styles.logo_network} ${
             locale === "ru" && styles.logo_network_ru
           }`}
         >
           {t("network")}
-        </h1>
-      </div>
+        </span>
+      </h1>
 
       {/* MOBILE */}
       <div className={styles.mobile_actionButtonsContainer}>
@@ -126,6 +126,6 @@ export const Main = () => {
           <VerticalLine height={60} />
         </div>
       </LayoutWrapper>
-    </main>
+    </section>
   );
 };

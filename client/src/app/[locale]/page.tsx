@@ -20,10 +20,8 @@ import { Main } from "@/components/layout/mainPage/Main";
 
 export default function Home() {
   return (
-    <>
-      <>
-        <Main />
-      </>
+    <main>
+      <Main />
 
       <LayoutWrapper>
         <About />
@@ -87,35 +85,23 @@ export default function Home() {
         <HorizontalLine />
       </div>
 
-      <>
-        <OurAwards />
-      </>
+      <OurAwards />
 
       <LayoutWrapper>
         <Testimonials />
       </LayoutWrapper>
 
-      <>
-        <Partners />
-      </>
+      <Partners />
 
-      <>
-        <MeetConnectBuild />
-      </>
+      <MeetConnectBuild />
 
-      <>
-        <FutureEvents />
-      </>
+      <FutureEvents />
 
-      <>
-        <MediaPartners />
-      </>
+      <MediaPartners />
 
-      <>
-        <WhatsNew />
-      </>
+      <WhatsNew />
 
       <GoUpButton />
-    </>
+    </main>
   );
 }

@@ -7,8 +7,10 @@ import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { useTranslations } from "next-intl";
 
 export const FutureEvents = () => {
+  const t = useTranslations();
   const isTablet = useMediaQuery("(max-width: 992px)");
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -37,6 +39,7 @@ export const FutureEvents = () => {
 
   return (
     <section className={styles.futureEvents}>
+      <h2 className="visually-hidden">{t("future_events_title")}</h2>
       <Swiper
         slidesPerView={"auto"}
         spaceBetween={20}

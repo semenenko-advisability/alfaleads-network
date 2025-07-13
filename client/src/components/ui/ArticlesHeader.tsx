@@ -5,12 +5,14 @@ import Link from "next/link";
 
 interface ArticlesHeaderProps {
   latest: {
-    id: number;
+    slug: string;
+    documentId: string;
     title: string;
     imageUrl: string;
   };
   second: {
-    id: number;
+    slug: string;
+    documentId: string;
     title: string;
     imageUrl: string;
   };
@@ -25,14 +27,14 @@ export const ArticlesHeader = ({
   return (
     <div className={styles.articlesHeader}>
       {/* latest article */}
-      <Link href={`/blog/${latest.id}`} className={styles.link}>
+      <Link href={`/blog/${latest.slug}`} className={styles.link}>
         <ArticleBigImage src={latest.imageUrl} />
         <h2 className={styles.latestTitle}>{latest.title}</h2>
       </Link>
 
       {/* second article | Blog Page */}
       {secondPositionUp && (
-        <Link href={`/blog/${second.id}`} className={styles.link}>
+        <Link href={`/blog/${second.slug}`} className={styles.link}>
           <div className={styles.secondToTop}>
             <ArticleSmallImage src={second.imageUrl} />
             <h2 className={styles.secondTitle}>{second.title}</h2>
@@ -42,7 +44,7 @@ export const ArticlesHeader = ({
 
       {/* second article | Main Page */}
       {!secondPositionUp && (
-        <Link href={`/blog/${second.id}`} className={styles.link}>
+        <Link href={`/blog/${second.slug}`} className={styles.link}>
           <div className={styles.secondToBottom}>
             <ArticleSmallImage src={second.imageUrl} />
           </div>

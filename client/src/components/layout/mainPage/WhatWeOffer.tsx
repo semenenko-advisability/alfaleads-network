@@ -7,6 +7,7 @@ export const WhatWeOffer = () => {
   const t = useTranslations();
   return (
     <section className={styles.whatWeOffer}>
+      <h2 className="visually-hidden">{t("what_we_offer_title")}</h2>
       <div
         className={`${styles.offerBunnersContainer} ${styles.mobileDisabled}`}
       >

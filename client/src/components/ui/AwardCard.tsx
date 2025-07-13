@@ -36,7 +36,7 @@ export const AwardCard = ({ from, title, year, media }: AwardCardProps) => {
       {!isMobile && media && (
         <div className={styles.videoContainer}>
           <video autoPlay muted loop playsInline className={styles.video}>
-            <source src={media} type="video/mp4" />
+            <source src={media} type="video/webm" />
             Your browser does not support the video tag.
           </video>
         </div>

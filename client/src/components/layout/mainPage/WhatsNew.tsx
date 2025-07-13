@@ -1,8 +1,8 @@
-import ArrowUpRight from "@/assets/icons/arrow-up-right.svg";
 import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
 import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
+import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
 
 export const WhatsNew = () => {
@@ -36,10 +36,7 @@ export const WhatsNew = () => {
     <section className={styles.whatsNew}>
       <ArticlesHeader latest={latest} second={second} />
 
-      <button className={styles.readMoreButton}>
-        Read more
-        <ArrowUpRight className={styles.arrowupright} />
-      </button>
+      <ReadMoreButton text="Read more" />
 
       <div className={styles.layoutWrapper}>
         <div className={styles.actionSectionContainer}>

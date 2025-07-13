@@ -300,5 +300,10 @@
         ]
       }
     ]
-  }
+  },
+  "back_to_home": "На главную",
+  "what_we_offer_title": "Что мы предлагаем",
+  "partners_title": "Наши партнеры",
+  "future_events_title": "Будущие события",
+  "media_partners_title": "Медиа-партнеры"
 }

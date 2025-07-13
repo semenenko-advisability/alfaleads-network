@@ -1,0 +1,164 @@
+@use "@/styles/variables" as *;
+
+.article {
+  margin-top: 164px;
+  display: grid;
+  grid-template-columns: 927px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 80px;
+}
+
+.imageContainer {
+  margin-bottom: 80px;
+  position: relative;
+  width: 927px;
+  height: 424px;
+  grid-column: 1/2;
+}
+
+.image {
+  position: absolute;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.contentContainer {
+  width: 690px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  grid-column: 1/2;
+}
+
+.contentTitle {
+  margin-left: 65px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 160%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.contentDescription {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 160%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+}
+
+.moreNewsbuttonContainer {
+  justify-self: start;
+  margin-top: 122px;
+  grid-column: 1/2;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .article {
+    margin-top: 164px;
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 80px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .imageContainer {
+    margin-bottom: 80px;
+    position: relative;
+    width: 100%;
+    height: 424px;
+    grid-column: 1/2;
+  }
+
+  .image {
+    position: absolute;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+
+  .moreNewsbuttonContainer {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+  .article {
+    margin-top: 100px;
+  }
+
+  .moreNewsbuttonContainer {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .article {
+    margin-top: 60px;
+  }
+
+  .contentContainer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 50px 0 50px;
+  }
+
+  .imageContainer {
+    margin-bottom: 14px;
+    height: 324px;
+    box-sizing: border-box;
+  }
+
+  .shareContainer {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .createdAt {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 100%;
+    font-family: "RFDewi", sans-serif;
+    color: #393939;
+  }
+
+  .contentTitle {
+    margin-left: 0;
+  }
+
+  .contentDescription {
+    margin-top: 20px;
+  }
+
+  .moreNewsbuttonContainer {
+    justify-self: end;
+    margin-top: 46px;
+  }
+}
+
+@media (max-width: 576px) {
+  .imageContainer {
+    margin-bottom: 14px;
+    height: 164px;
+    box-sizing: border-box;
+  }
+
+  .article {
+    margin-top: 36px;
+  }
+
+  .contentTitle {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 120%;
+  }
+}
