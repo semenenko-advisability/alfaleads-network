@@ -7,10 +7,11 @@ import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 export const FutureEvents = () => {
   const t = useTranslations();
+  const locale = useLocale();
   const isTablet = useMediaQuery("(max-width: 992px)");
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -19,8 +20,8 @@ export const FutureEvents = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["futureEvents"],
-    queryFn: fetchFutureEvents,
+    queryKey: ["futureEvents", locale],
+    queryFn: () => fetchFutureEvents(locale),
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });

@@ -5,7 +5,8 @@ const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
 export const fetchArticleBySlug = async (
-  slug: string
+  slug: string,
+  locale: string = "en"
 ): Promise<ArticleTypes | null> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
@@ -15,7 +16,7 @@ export const fetchArticleBySlug = async (
     const documentId = slug.split("-").pop();
 
     const response = await axios.get(
-      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&populate[content_blocks]=true`,
+      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&populate[content_blocks]=true&locale=${locale}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

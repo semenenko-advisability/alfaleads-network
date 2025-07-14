@@ -4,15 +4,17 @@ import { ArticleSmallImage } from "@/components/ui/ArticleSmallImage";
 import { fetchArticles } from "@/lib/fetchArticles";
 import styles from "@/styles/sections/blogPage/blog.module.scss";
 import { useQuery } from "@tanstack/react-query";
+import { useLocale } from "next-intl";
 import Link from "next/link";
 export const Blog = () => {
+  const locale = useLocale();
   const {
     data: articles,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["blog"],
-    queryFn: fetchArticles,
+    queryKey: ["blog", locale],
+    queryFn: () => fetchArticles(locale),
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });

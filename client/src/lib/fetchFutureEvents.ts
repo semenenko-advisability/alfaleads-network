@@ -7,7 +7,9 @@ import axios from "axios";
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
-export const fetchFutureEvents = async (): Promise<FutureEventTypes[]> => {
+export const fetchFutureEvents = async (
+  locale: string = "en"
+): Promise<FutureEventTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
@@ -15,7 +17,7 @@ export const fetchFutureEvents = async (): Promise<FutureEventTypes[]> => {
   const now = new Date().toISOString();
 
   const response = await axios.get(
-    `${BASE_URL}/api/future-events?populate=bg_photo&sort=event_start:asc&filters[event_start][$gte]=${now}`,
+    `${BASE_URL}/api/future-events?populate=bg_photo&sort=event_start:asc&filters[event_start][$gte]=${now}&locale=${locale}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

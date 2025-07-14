@@ -6,13 +6,15 @@ import axios from "axios";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
-export const fetchTestimonials = async (): Promise<TestimonialTypes[]> => {
+export const fetchTestimonials = async (
+  locale: string = "en"
+): Promise<TestimonialTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
 
   const response = await axios.get(
-    `${BASE_URL}/api/testimonials?populate=organization_icon`,
+    `${BASE_URL}/api/testimonials?populate=organization_icon&locale=${locale}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

@@ -4,7 +4,8 @@ import axios from "axios";
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
-export const fetchPartners = async (): Promise<PartnerTypes[]> => {
+export const fetchPartners = async (
+): Promise<PartnerTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }

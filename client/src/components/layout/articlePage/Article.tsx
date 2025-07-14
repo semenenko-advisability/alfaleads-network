@@ -22,8 +22,8 @@ export const Article = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["article", slug],
-    queryFn: () => fetchArticleBySlug(slug as string),
+    queryKey: ["article", slug, locale],
+    queryFn: () => fetchArticleBySlug(slug as string, locale),
     enabled: !!slug,
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour

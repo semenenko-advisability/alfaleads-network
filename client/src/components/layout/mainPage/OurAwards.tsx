@@ -80,7 +80,8 @@ export const OurAwards = () => {
                 loop
                 playsInline
                 className={styles.video}
-                preload="none">
+                preload="none"
+              >
                 <source src={awards[0].mediaUrl!} type="video/webm" />
                 Your browser does not support the video tag.
               </video>

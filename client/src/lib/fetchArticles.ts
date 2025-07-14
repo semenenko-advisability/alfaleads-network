@@ -16,13 +16,15 @@ type SlimArticle = Pick<
   "documentId" | "main_title" | "preview_image"
 >;
 
-export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
+export const fetchTwoLatestArticles = async (
+  locale: string = "en"
+): Promise<ArticleTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
 
   const response = await axios.get(
-    `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&pagination[limit]=2`,
+    `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&pagination[limit]=2&locale=${locale}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -48,13 +50,15 @@ export const fetchTwoLatestArticles = async (): Promise<ArticleTypes[]> => {
   return articles;
 };
 
-export const fetchArticles = async (): Promise<ArticleTypes[]> => {
+export const fetchArticles = async (
+  locale: string = "en"
+): Promise<ArticleTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
 
   const response = await axios.get(
-    `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc`,
+    `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&locale=${locale}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

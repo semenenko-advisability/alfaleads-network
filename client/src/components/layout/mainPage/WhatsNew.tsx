@@ -3,16 +3,18 @@ import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
+import { useLocale } from "next-intl";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
 
 export const WhatsNew = () => {
+  const locale = useLocale();
   const {
     data: articles,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["whatsNew"],
-    queryFn: fetchTwoLatestArticles,
+    queryKey: ["whatsNew", locale],
+    queryFn: () => fetchTwoLatestArticles(locale),
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });

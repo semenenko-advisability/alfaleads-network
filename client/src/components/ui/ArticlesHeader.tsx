@@ -10,7 +10,7 @@ interface ArticlesHeaderProps {
     title: string;
     imageUrl: string;
   };
-  second: {
+  second?: {
     slug: string;
     documentId: string;
     title: string;
@@ -33,7 +33,7 @@ export const ArticlesHeader = ({
       </Link>
 
       {/* second article | Blog Page */}
-      {secondPositionUp && (
+      {second && secondPositionUp && (
         <Link href={`/blog/${second.slug}`} className={styles.link}>
           <div className={styles.secondToTop}>
             <ArticleSmallImage src={second.imageUrl} />
@@ -43,7 +43,7 @@ export const ArticlesHeader = ({
       )}
 
       {/* second article | Main Page */}
-      {!secondPositionUp && (
+      {second && !secondPositionUp && (
         <Link href={`/blog/${second.slug}`} className={styles.link}>
           <div className={styles.secondToBottom}>
             <ArticleSmallImage src={second.imageUrl} />

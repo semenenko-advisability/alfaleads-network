@@ -5,17 +5,20 @@ import styles from "@/styles/sections/articlePage/suggestions.module.scss";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 export const Suggestions = () => {
   const { id: slug } = useParams();
+
+  const locale = useLocale();
 
   const {
     data: articles,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["suggestions", slug],
-    queryFn: fetchArticles,
+    queryKey: ["suggestions", slug, locale],
+    queryFn: () => fetchArticles(locale),
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });

@@ -4,6 +4,7 @@ import ChevronLeft from "@/assets/icons/chevron-left.svg";
 import ChevronRight from "@/assets/icons/chevron-right.svg";
 import { useQuery } from "@tanstack/react-query";
 import { fetchTestimonials } from "@/lib/fetchTestimonials";
+import { useLocale } from "next-intl";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
 import React, { useRef, useState } from "react";
@@ -11,14 +12,15 @@ import { CircleProgressBar } from "@/components/ui/CircleProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const Testimonials = () => {
+  const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
   const {
     data: testimonials,
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["testimonials"],
-    queryFn: fetchTestimonials,
+    queryKey: ["testimonials", locale],
+    queryFn: () => fetchTestimonials(locale),
     staleTime: 15 * 60 * 1000, // 15 minutes
     gcTime: 60 * 60 * 1000, // 1 hour
   });
