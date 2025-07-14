@@ -39,11 +39,12 @@ export const Header = () => {
       </Link>
 
       <nav className={styles.buttonsContainer}>
-        <div className={styles.authContainer}>
-          <AuthButton text="Login" />
-          <AuthButton text="Register" />
-        </div>
-
+        {!pathname.includes("/form") && (
+          <div className={styles.authContainer}>
+            <AuthButton text="Login" />
+            <AuthButton text="Register" />
+          </div>
+        )}
         <div className={styles.actionButtonsContainer}>
           <button
             className={styles.languageButton}

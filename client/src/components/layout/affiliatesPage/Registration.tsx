@@ -4,6 +4,7 @@ import { RegistrationCard } from "@/components/ui/RegistrationCard";
 import { STEPS } from "@/constants/registration";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/affiliatesPage/registration.module.scss";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export const Registration = () => {
@@ -11,6 +12,8 @@ export const Registration = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
   
   const [activeStep, setActiveStep] = useState(0);
+
+  const router = useRouter();
 
   const handleNext = () => {
     if (activeStep < 2) setActiveStep(activeStep + 1);
@@ -41,7 +44,7 @@ export const Registration = () => {
           Alfaleads Network
         </h2>
         <div className={styles.buttonContainer}>
-          <ActionButton text="Start earning" width="100%" />
+          <ActionButton text="Start earning" width="100%" onClick={() => router.push("/affiliates/form")}/>
         </div>
       </div>
 

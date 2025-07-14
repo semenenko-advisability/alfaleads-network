@@ -1,0 +1,288 @@
+@use "@/styles/variables" as *;
+
+.selectContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 26px;
+  color: #7e7e7e;
+  width: 100%;
+  font-family: "RFDewi", sans-serif;
+}
+
+.inputContainer {
+  position: relative;
+}
+
+.selectedTags {
+  position: absolute;
+  top: 9px;
+  left: 18px;
+  right: 52px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 1;
+  max-height: 34px;
+  overflow: hidden;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: #2a2a2a;
+  border: 1px solid #434343;
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: $color-text;
+  font-family: "RFDewi", sans-serif;
+  gap: 7px;
+}
+
+.tagRemove {
+  background: none;
+  border: none;
+  color: #bc0003;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tagsBelow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  margin-left: 18px;
+}
+
+.tagBelow {
+  display: inline-flex;
+  align-items: center;
+  background-color: #2a2a2a;
+  border: 1px solid #434343;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: $color-text;
+  font-family: "RFDewi", sans-serif;
+  gap: 6px;
+}
+
+.tagRemoveBelow {
+  background: none;
+  border: none;
+  color: #bc0003;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #bc0003;
+    color: #fff;
+  }
+}
+
+.input {
+  padding: 0 48px 0 24px;
+  width: 100%;
+  height: 42px;
+  border-radius: 5px;
+  border: 1px solid #393939;
+  background-color: #0b0b0b;
+  color: $color-text;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  font-family: "RFDewi", sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+
+  &::placeholder {
+    color: #7e7e7e;
+  }
+
+  &:hover {
+    background-color: #151515;
+    border: 1px solid #434343;
+  }
+
+  &:focus {
+    border: 1px solid #f5f5f5;
+  }
+}
+
+.inputError {
+  border: 1px solid #bc0003;
+}
+
+.chevron {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  color: #7e7e7e;
+
+  &:hover {
+    color: #f5f5f5;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+  }
+}
+
+.chevronOpen {
+  svg {
+    transform: rotate(180deg);
+  }
+}
+
+.errorMessage {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 26px;
+  color: #bc0003;
+  font-family: "RFDewi", sans-serif;
+}
+
+.optionsList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #0b0b0b;
+  border: 1px solid #393939;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: slideDown 0.2s ease-out;
+}
+
+.option {
+  padding: 8px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+  color: $color-text;
+  font-family: "RFDewi", sans-serif;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background-color: #151515;
+  }
+
+  &:last-child {
+    border-radius: 0 0 5px 5px;
+  }
+}
+
+.optionSelected {
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+}
+
+.customOption {
+  color: $color-text;
+  font-style: italic;
+  border-top: 1px solid #393939;
+
+  &:hover {
+    background-color: #151515;
+  }
+}
+
+.addIcon {
+  color: $color-text;
+  font-weight: bold;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #434343;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #f5f5f5;
+  flex-shrink: 0;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.optionsList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.optionsList::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.optionsList::-webkit-scrollbar-thumb {
+  background: #393939;
+  border-radius: 3px;
+}
+
+.optionsList::-webkit-scrollbar-thumb:hover {
+  background: #434343;
+}
