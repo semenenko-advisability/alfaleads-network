@@ -17,4 +17,12 @@ export const schema = z.object({
   username: z
     .array(z.string().regex(/^@.+/, { message: "Username must start with @" }))
     .min(1, { message: "At least one username is required" }),
+
+  company_name: z.string().optional(),
+  website: z
+    .string()
+    .url({ message: "Invalid URL" })
+    .optional()
+    .or(z.literal("")),
+  experience: z.string().optional(),
 });
