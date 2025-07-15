@@ -1,7 +1,7 @@
 import { makeAutoObservable } from "mobx";
 
 class StepStore {
-  currentStep: number = 1;
+  currentStep: number = 2;
 
   constructor() {
     makeAutoObservable(this);

@@ -1,0 +1,14 @@
+.formProgressBar {
+  margin-top: 60px;
+  width: 100%;
+  box-sizing: border-box;
+  height: 3px;
+  background-color: #393939;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.formProgressBarFill {
+  height: 100%;
+  background-color: #7e7e7e;
+}

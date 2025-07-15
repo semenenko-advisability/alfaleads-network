@@ -11,14 +11,10 @@ export const schema = z.object({
   messengers: z
     .array(z.string())
     .min(1, { message: "At least one messenger is required" }),
-  verticals: z
-    .array(z.string())
-    .min(1, { message: "At least one vertical is required" }),
   username: z
     .array(z.string().regex(/^@.+/, { message: "Username must start with @" }))
     .min(1, { message: "At least one username is required" }),
 
-  company_name: z.string().optional(),
   website: z
     .string()
     .url({ message: "Invalid URL" })

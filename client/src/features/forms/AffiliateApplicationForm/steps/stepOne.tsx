@@ -1,7 +1,6 @@
 import { getCountryOptions } from "@/constants/countries";
 import { useLocale } from "next-intl";
 import { MESSENGERS } from "@/constants/messengers";
-import { VERTICALS } from "@/constants/verticals";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Controller, Control } from "react-hook-form";
@@ -118,7 +117,7 @@ export const StepOne = ({ control }: StepOneProps) => {
         )}
       />
 
-      <Controller
+      {/* <Controller
         control={control}
         name="verticals"
         render={({ field, fieldState }) => (
@@ -133,7 +132,7 @@ export const StepOne = ({ control }: StepOneProps) => {
             required
           />
         )}
-      />
+      /> */}
 
       <Controller
         control={control}

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+// import { useEffect } from "react"; // Убираем неиспользуемый импорт
 import { useForm } from "react-hook-form";
 import { StepOne } from "./AffiliateApplicationForm/steps/stepOne";
 import { StepTwo } from "./AffiliateApplicationForm/steps/stepTwo";
@@ -11,6 +11,8 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { observer } from "mobx-react-lite";
 import { stepStore } from "@/store/stepStore";
 import { useStepValidation } from "@/hooks/useStepValidation";
+import { GoBackButton } from "@/components/ui/GoBackButton";
+import { FormProgressBar } from "@/components/ui/FormProgressBar";
 
 export const Form = observer(() => {
   const totalSteps = 3;
@@ -22,7 +24,7 @@ export const Form = observer(() => {
     formState: { errors },
   } = useForm<AffiliateApplicationFormValues>({
     resolver: zodResolver(schema),
-    mode: "onChange",
+    mode: "onTouched",
     defaultValues: {
       first_name: "",
       last_name: "",
@@ -30,9 +32,7 @@ export const Form = observer(() => {
       password: "",
       country: "",
       messengers: [],
-      verticals: [],
       username: [],
-      company_name: "",
       website: "",
       experience: "",
     },
@@ -49,11 +49,9 @@ export const Form = observer(() => {
         "password",
         "country",
         "messengers",
-        "verticals",
         "username",
       ] as (keyof AffiliateApplicationFormValues)[],
       2: [
-        "company_name",
         "website",
         "experience",
       ] as (keyof AffiliateApplicationFormValues)[],
@@ -69,9 +67,9 @@ export const Form = observer(() => {
     validationConfig
   );
 
-  useEffect(() => {
-    trigger();
-  }, [trigger]);
+  // useEffect(() => {
+  //   trigger();
+  // }, [trigger]);
 
   const onSubmit = (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);
@@ -113,6 +111,10 @@ export const Form = observer(() => {
         prevStep={prevStep}
         isCurrentStepValid={isCurrentStepValid}
       />
+
+      <FormProgressBar currentStep={currentStep} totalSteps={totalSteps} />
+
+      {currentStep > 1 && <GoBackButton onClick={prevStep} />}
     </form>
   );
 });

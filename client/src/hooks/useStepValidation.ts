@@ -19,10 +19,14 @@ export const useStepValidation = <T extends Record<string, unknown>>(
 
     const hasErrors = currentStepFields.some((field) => errors[field]);
 
+    if (hasErrors) {
+      return false;
+    }
+
     const isRequiredStep = config.requiredSteps.includes(currentStep);
 
     if (!isRequiredStep) {
-      return !hasErrors; 
+      return true;
     }
 
     const hasEmptyRequiredFields = currentStepFields.some((field) => {
@@ -35,7 +39,7 @@ export const useStepValidation = <T extends Record<string, unknown>>(
       return !value || value === "";
     });
 
-    return !hasErrors && !hasEmptyRequiredFields;
+    return !hasEmptyRequiredFields;
   }, [watchedValues, errors, currentStep, config]);
 
   return {

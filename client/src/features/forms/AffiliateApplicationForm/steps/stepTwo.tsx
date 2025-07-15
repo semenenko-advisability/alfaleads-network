@@ -1,7 +1,7 @@
 import { Controller, Control } from "react-hook-form";
 import { Input } from "@/components/ui/Input";
 import { AffiliateApplicationFormValues } from "../types";
-import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
+import { TextArea } from "@/components/ui/TextArea";
 
 interface StepTwoProps {
   control: Control<AffiliateApplicationFormValues>;
@@ -10,16 +10,13 @@ interface StepTwoProps {
 export const StepTwo = ({ control }: StepTwoProps) => {
   return (
     <>
-      <h3>Дополнительная информация</h3>
-
       <Controller
         control={control}
-        name="company_name"
+        name="experience"
         render={({ field, fieldState }) => (
-          <Input
-            type="text"
-            label="Название компании"
-            placeholder="Введите название компании"
+          <TextArea
+            label="Your past experience"
+            placeholder="Tell us about your past experience"
             value={field.value || ""}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
