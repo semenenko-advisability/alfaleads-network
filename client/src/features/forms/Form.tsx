@@ -1,5 +1,4 @@
 "use client";
-// import { useEffect } from "react"; // Убираем неиспользуемый импорт
 import { useForm } from "react-hook-form";
 import { StepOne } from "./AffiliateApplicationForm/steps/stepOne";
 import { StepTwo } from "./AffiliateApplicationForm/steps/stepTwo";
@@ -33,8 +32,11 @@ export const Form = observer(() => {
       country: "",
       messengers: [],
       username: [],
-      website: "",
+      CPA: "",
       experience: "",
+      cannotAccessStats: false,
+      documents: [],
+      trafficSources: "",
     },
   });
 
@@ -52,12 +54,27 @@ export const Form = observer(() => {
         "username",
       ] as (keyof AffiliateApplicationFormValues)[],
       2: [
-        "website",
         "experience",
+        "trafficSources",
       ] as (keyof AffiliateApplicationFormValues)[],
       3: [] as (keyof AffiliateApplicationFormValues)[],
     },
-    requiredSteps: [1],
+    requiredSteps: [1, 2],
+    customValidation: {
+      2: (values: AffiliateApplicationFormValues) => {
+        const hasTrafficSources = !!(
+          values.trafficSources && values.trafficSources.trim().length > 0
+        );
+
+        const hasDocuments = !!(
+          values.documents && values.documents.length > 0
+        );
+        const cannotAccessStats = values.cannotAccessStats || false;
+        const documentsValid = hasDocuments || cannotAccessStats;
+
+        return hasTrafficSources && documentsValid;
+      },
+    },
   };
 
   const { isCurrentStepValid } = useStepValidation(
@@ -66,10 +83,6 @@ export const Form = observer(() => {
     currentStep,
     validationConfig
   );
-
-  // useEffect(() => {
-  //   trigger();
-  // }, [trigger]);
 
   const onSubmit = (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);

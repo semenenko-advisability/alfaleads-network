@@ -4,6 +4,7 @@ import { useMemo } from "react";
 interface StepValidationConfig<T> {
   stepFields: Record<number, (keyof T)[]>;
   requiredSteps: number[];
+  customValidation?: Record<number, (values: T) => boolean>;
 }
 
 export const useStepValidation = <T extends Record<string, unknown>>(
@@ -21,6 +22,10 @@ export const useStepValidation = <T extends Record<string, unknown>>(
 
     if (hasErrors) {
       return false;
+    }
+
+    if (config.customValidation?.[currentStep]) {
+      return config.customValidation[currentStep](watchedValues as T);
     }
 
     const isRequiredStep = config.requiredSteps.includes(currentStep);

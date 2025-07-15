@@ -1,0 +1,62 @@
+.checkboxContainer {
+  margin: 0 0 10px 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 26px;
+  font-family: "RFDewi", sans-serif;
+  color: #7e7e7e;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #666;
+
+    .customCheckbox {
+      opacity: 0.8;
+    }
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+
+    &:hover {
+      color: #7e7e7e;
+
+      .customCheckbox {
+        opacity: 0.5;
+      }
+    }
+  }
+}
+
+.hiddenCheckbox {
+  display: none;
+}
+
+.customCheckbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.labelText {
+  user-select: none;
+}

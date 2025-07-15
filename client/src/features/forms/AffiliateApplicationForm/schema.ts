@@ -14,11 +14,9 @@ export const schema = z.object({
   username: z
     .array(z.string().regex(/^@.+/, { message: "Username must start with @" }))
     .min(1, { message: "At least one username is required" }),
-
-  website: z
-    .string()
-    .url({ message: "Invalid URL" })
-    .optional()
-    .or(z.literal("")),
   experience: z.string().optional(),
+  cannotAccessStats: z.boolean().optional(),
+  documents: z.array(z.instanceof(File)).optional(),
+  CPA: z.string().optional(),
+  trafficSources: z.string().min(1, { message: "Traffic sources is required" }),
 });
