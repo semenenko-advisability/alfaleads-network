@@ -1,0 +1,15 @@
+.formStepCounter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.formStepCounterText {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 26px;
+  color: #7e7e7e;
+  font-family: "RFDewi", sans-serif;
+}

@@ -18,6 +18,7 @@
 
 .inputContainer {
   position: relative;
+  min-height: 42px;
 }
 
 .selectedTags {
@@ -29,8 +30,11 @@
   flex-wrap: wrap;
   gap: 10px;
   z-index: 1;
-  max-height: 34px;
-  overflow: hidden;
+  pointer-events: none;
+}
+
+.selectedTags .tag {
+  pointer-events: auto;
 }
 
 .tag {
@@ -115,9 +119,9 @@
 }
 
 .input {
-  padding: 0 48px 0 24px;
+  padding: 8px 48px 8px 24px;
   width: 100%;
-  height: 42px;
+  min-height: 42px;
   border-radius: 5px;
   border: 1px solid #393939;
   background-color: #0b0b0b;
@@ -128,6 +132,7 @@
   font-family: "RFDewi", sans-serif;
   outline: none;
   transition: all 0.3s ease;
+  resize: none;
 
   &::placeholder {
     color: #7e7e7e;
@@ -143,6 +148,11 @@
   }
 }
 
+.inputWithTags {
+  min-height: 70px;
+  padding-top: 35px;
+}
+
 .inputError {
   border: 1px solid #bc0003;
 }
@@ -150,7 +160,7 @@
 .chevron {
   position: absolute;
   right: 24px;
-  top: 50%;
+  top: 21px;
   transform: translateY(-50%);
   background: none;
   border: none;

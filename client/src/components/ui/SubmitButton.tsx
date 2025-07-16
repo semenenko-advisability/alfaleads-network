@@ -35,7 +35,7 @@ export const SubmitButton = observer(
         onClick={handleClick}
         type="button"
       >
-        {isLastStep ? "Submit" : "Next"}
+        {isLastStep ? "Submit application" : "Next"}
       </button>
     );
   }

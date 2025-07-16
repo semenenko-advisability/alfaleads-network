@@ -19,4 +19,12 @@ export const schema = z.object({
   documents: z.array(z.instanceof(File)).optional(),
   CPA: z.string().optional(),
   trafficSources: z.string().min(1, { message: "Traffic sources is required" }),
+  verticals: z.array(z.string()).min(1, { message: "At least one vertical is required" }),
+  targetRegions: z.array(z.string()).optional(),
+  howDidYouHearAboutUs: z.string().optional(),
+  refferedByPartner: z.array(z.string()).min(1, { message: "At least one partner is required" }),
+  subscribeToNewsletter: z.boolean().optional(),
+  termsAndConditions: z.boolean().refine((val) => val, {
+    message: "You must agree to the terms and conditions",
+  }),
 });

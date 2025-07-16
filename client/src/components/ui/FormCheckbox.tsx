@@ -5,7 +5,7 @@ import { CustomCheckbox } from "./CustomCheckbox";
 interface FormCheckboxProps<T extends FieldValues> {
   control: Control<T>;
   name: FieldPath<T>;
-  label: string;
+  label: string | React.ReactNode;
   disabled?: boolean;
   className?: string;
   id?: string;

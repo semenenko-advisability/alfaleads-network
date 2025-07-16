@@ -2,6 +2,7 @@
 import { useForm } from "react-hook-form";
 import { StepOne } from "./AffiliateApplicationForm/steps/stepOne";
 import { StepTwo } from "./AffiliateApplicationForm/steps/stepTwo";
+import { StepThree } from "./AffiliateApplicationForm/steps/stepThree";
 import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
 import { schema } from "./AffiliateApplicationForm/schema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,8 +13,14 @@ import { stepStore } from "@/store/stepStore";
 import { useStepValidation } from "@/hooks/useStepValidation";
 import { GoBackButton } from "@/components/ui/GoBackButton";
 import { FormProgressBar } from "@/components/ui/FormProgressBar";
+import { FormStepCounter } from "@/components/ui/FormStepCounter";
+import { FormCheckbox } from "@/components/ui/FormCheckbox";
+import { useLocale } from "next-intl";
 
 export const Form = observer(() => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
   const totalSteps = 3;
 
   const {
@@ -37,6 +44,12 @@ export const Form = observer(() => {
       cannotAccessStats: false,
       documents: [],
       trafficSources: "",
+      verticals: [],
+      targetRegions: [],
+      howDidYouHearAboutUs: "",
+      refferedByPartner: [],
+      subscribeToNewsletter: false,
+      termsAndConditions: false,
     },
   });
 
@@ -57,9 +70,13 @@ export const Form = observer(() => {
         "experience",
         "trafficSources",
       ] as (keyof AffiliateApplicationFormValues)[],
-      3: [] as (keyof AffiliateApplicationFormValues)[],
+      3: [
+        "verticals",
+        "refferedByPartner",
+        "termsAndConditions",
+      ] as (keyof AffiliateApplicationFormValues)[],
     },
-    requiredSteps: [1, 2],
+    requiredSteps: [1, 2, 3],
     customValidation: {
       2: (values: AffiliateApplicationFormValues) => {
         const hasTrafficSources = !!(
@@ -86,6 +103,7 @@ export const Form = observer(() => {
 
   const onSubmit = (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);
+    
   };
 
   const nextStep = async () => {
@@ -108,7 +126,7 @@ export const Form = observer(() => {
       case 2:
         return <StepTwo control={control} />;
       case 3:
-        return <div>Step 3 content (будет создан позже)</div>;
+        return <StepThree control={control} />;
       default:
         return <StepOne control={control} />;
     }
@@ -118,16 +136,67 @@ export const Form = observer(() => {
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       {renderCurrentStep()}
 
-      <SubmitButton
-        totalSteps={totalSteps}
-        nextStep={nextStep}
-        prevStep={prevStep}
-        isCurrentStepValid={isCurrentStepValid}
-      />
+      <div className={styles.submitButtonContainer}>
+        <SubmitButton
+          totalSteps={totalSteps}
+          nextStep={nextStep}
+          prevStep={prevStep}
+          isCurrentStepValid={isCurrentStepValid}
+        />
+
+        {currentStep === 3 && (
+          <div>
+            <FormCheckbox
+              control={control}
+              name="subscribeToNewsletter"
+              label="Subscribe to newsletter"
+            />
+
+            <FormCheckbox
+              control={control}
+              name="termsAndConditions"
+              label={
+                <>
+                  I have read and agree to Alfaleads Network{" "}
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf"
+                        : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"
+                    }
+                    download="Alfaleads-Privacy-Policy.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Privacy Policy
+                  </a>
+                  {" & "}
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                        : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                    }
+                    download="Alfaleads-Terms-of-Use.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Terms of Use
+                  </a>
+                  *
+                </>
+              }
+            />
+          </div>
+        )}
+      </div>
 
       <FormProgressBar currentStep={currentStep} totalSteps={totalSteps} />
 
-      {currentStep > 1 && <GoBackButton onClick={prevStep} />}
+      <div className={styles.extraFeaturesContainer}>
+        {currentStep > 1 && <GoBackButton onClick={prevStep} />}
+        <FormStepCounter currentStep={currentStep} totalSteps={totalSteps} />
+      </div>
     </form>
   );
 });

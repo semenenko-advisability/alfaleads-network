@@ -6,7 +6,7 @@ import styles from "@/styles/ui/customCheckbox.module.scss";
 interface CustomCheckboxProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  label: string;
+  label: string | React.ReactNode;
   disabled?: boolean;
   className?: string;
   id?: string;

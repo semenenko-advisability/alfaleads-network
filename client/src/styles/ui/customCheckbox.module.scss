@@ -7,7 +7,7 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 26px;
   font-family: "RFDewi", sans-serif;
@@ -59,4 +59,12 @@
 
 .labelText {
   user-select: none;
+  a {
+    color: #7e7e7e;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 26px;
+    font-family: "RFDewi", sans-serif;
+    text-decoration: underline;
+  }
 }

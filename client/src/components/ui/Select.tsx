@@ -145,6 +145,20 @@ export const Select = ({
     return placeholder;
   };
 
+  const getInputClasses = () => {
+    const classes = [styles.input];
+
+    if (errorMessage) {
+      classes.push(styles.inputError);
+    }
+
+    if (isMultiple && selectedOptions.length > 0 && !showTagsBelow) {
+      classes.push(styles.inputWithTags);
+    }
+
+    return classes.join(" ");
+  };
+
   return (
     <div className={styles.selectContainer} ref={containerRef}>
       <label className={styles.label}>{label}</label>
@@ -176,9 +190,7 @@ export const Select = ({
           onFocus={handleFocus}
           required={required}
           autoComplete="off"
-          className={
-            errorMessage ? `${styles.input} ${styles.inputError}` : styles.input
-          }
+          className={getInputClasses()}
         />
         <button
           type="button"
