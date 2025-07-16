@@ -58,24 +58,25 @@ export const FormContent = observer(
               {isFormSubmitted ? (
                 <>
                   <h1 className={styles.formTitle}>
-                    <span>Success!</span>
+                    <span>{t("form_success_title")}</span>
                   </h1>
                   <p className={styles.formDescription}>
-                    Our team is already processing your application.
+                    {t("form_success_description")}
                   </p>
                   <p
                     className={styles.formDescription}
                     style={{ display: "block" }}
                   >
-                    Be the first to see what we&apos;re up to and learn the
-                    latest iGaming trends.
+                    {t("form_success_social_text")}
                   </p>
                 </>
               ) : (
                 <>
                   <h1 className={styles.formTitle}>
                     <span>{title}</span>
-                    <span style={{ display: "block" }}>application form</span>
+                    <span style={{ display: "block" }}>
+                      {t("form_application_form")}
+                    </span>
                   </h1>
 
                   <p className={styles.formDescription}>{description}</p>
@@ -92,16 +93,17 @@ export const FormContent = observer(
               {!isFormSubmitted && pathname.includes("/affiliates/form") && (
                 <p className={styles.loginText}>
                   <a href="login" className={styles.loginLink}>
-                    Log in {""}
+                    {t("form_login_link")} {""}
                   </a>
-                  if you have an account.
+                  {t("form_login_text")}
                 </p>
               )}
 
               <p className={styles.supportText}>
-                <span>Got questions or need a hand with registration?</span>
-                <span style={{ display: "block" }}>{`We're always here
-              to help.`}</span>
+                <span>{t("form_support_text")}</span>
+                <span style={{ display: "block" }}>
+                  {t("form_support_help")}
+                </span>
               </p>
 
               <div className={styles.linksContainer}>
@@ -113,7 +115,7 @@ export const FormContent = observer(
                     href="https://t.me/alfaleads_support"
                     target="_blank"
                   >
-                    support@alfaleads.net
+                    {t("form_support_email")}
                   </a>
                 </div>
 
@@ -125,7 +127,7 @@ export const FormContent = observer(
                     href="https://t.me/alfa_support24"
                     target="_blank"
                   >
-                    alfa_support24
+                    {t("form_support_telegram")}
                   </a>
                 </div>
               </div>
@@ -134,12 +136,11 @@ export const FormContent = observer(
           {!isFormSubmitted && (
             <div className={styles.formStepsContainer}>{children}</div>
           )}
-        
+
           <div className={styles.mobileFormFooter}>
             <p className={styles.supportText_Mobile}>
-              <span>Got questions or need a hand with registration?</span>
-              <span style={{ display: "block" }}>{`We're always here
-              to help.`}</span>
+              <span>{t("form_support_text")}</span>
+              <span style={{ display: "block" }}>{t("form_support_help")}</span>
             </p>
 
             <div className={styles.linksContainer_Mobile}>
@@ -151,7 +152,7 @@ export const FormContent = observer(
                   href="https://t.me/alfaleads_support"
                   target="_blank"
                 >
-                  support@alfaleads.net
+                  {t("form_support_email")}
                 </a>
               </div>
 
@@ -163,7 +164,7 @@ export const FormContent = observer(
                   href="https://t.me/alfa_support24"
                   target="_blank"
                 >
-                  alfa_support24
+                  {t("form_support_telegram")}
                 </a>
               </div>
             </div>

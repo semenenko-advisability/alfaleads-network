@@ -1,6 +1,6 @@
 import { getCountryOptions } from "@/constants/countries";
-import { useLocale } from "next-intl";
-import { MESSENGERS } from "@/constants/messengers";
+import { useLocale, useTranslations } from "next-intl";
+import { getMessengers } from "@/constants/messengers";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Controller, Control } from "react-hook-form";
@@ -13,7 +13,9 @@ interface StepOneProps {
 
 export const StepOne = ({ control }: StepOneProps) => {
   const locale = useLocale();
+  const t = useTranslations();
   const countryOptions = getCountryOptions(locale);
+  const messengers = getMessengers(t);
 
   return (
     <>
@@ -24,8 +26,8 @@ export const StepOne = ({ control }: StepOneProps) => {
           render={({ field, fieldState }) => (
             <Input
               type="text"
-              label="First name*"
-              placeholder="First name*"
+              label={t("form_first_name")}
+              placeholder={t("form_first_name_placeholder")}
               value={field.value}
               onChange={field.onChange}
               errorMessage={fieldState.error?.message}
@@ -40,8 +42,8 @@ export const StepOne = ({ control }: StepOneProps) => {
           render={({ field, fieldState }) => (
             <Input
               type="text"
-              label="Last name*"
-              placeholder="Last name*"
+              label={t("form_last_name")}
+              placeholder={t("form_last_name_placeholder")}
               value={field.value}
               onChange={field.onChange}
               errorMessage={fieldState.error?.message}
@@ -57,8 +59,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="email"
-            label="Email*"
-            placeholder="Email"
+            label={t("form_email")}
+            placeholder={t("form_email_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -73,8 +75,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="password"
-            label="Password*"
-            placeholder="Password"
+            label={t("form_password")}
+            placeholder={t("form_password_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -89,8 +91,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         name="country"
         render={({ field, fieldState }) => (
           <Select
-            label="Country*"
-            placeholder="Search or select country..."
+            label={t("form_country")}
+            placeholder={t("form_country_placeholder")}
             value={field.value}
             onChange={field.onChange}
             options={countryOptions}
@@ -105,11 +107,11 @@ export const StepOne = ({ control }: StepOneProps) => {
         name="messengers"
         render={({ field, fieldState }) => (
           <Select
-            label="Preferred messengers*"
-            placeholder="Select messengers..."
+            label={t("form_messengers")}
+            placeholder={t("form_messengers_placeholder")}
             value={field.value}
             onChange={field.onChange}
-            options={MESSENGERS}
+            options={messengers}
             errorMessage={fieldState.error?.message}
             isMultiple
             required
@@ -117,30 +119,13 @@ export const StepOne = ({ control }: StepOneProps) => {
         )}
       />
 
-      {/* <Controller
-        control={control}
-        name="verticals"
-        render={({ field, fieldState }) => (
-          <Select
-            label="Preferred verticals*"
-            placeholder="Select verticals..."
-            value={field.value}
-            onChange={field.onChange}
-            options={VERTICALS}
-            errorMessage={fieldState.error?.message}
-            isMultiple
-            required
-          />
-        )}
-      /> */}
-
       <Controller
         control={control}
         name="username"
         render={({ field, fieldState }) => (
           <Select
-            label="Username*"
-            placeholder="@username"
+            label={t("form_username")}
+            placeholder={t("form_username_placeholder")}
             value={field.value}
             onChange={field.onChange}
             options={[]}

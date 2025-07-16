@@ -1,11 +1,11 @@
 import { Control, Controller } from "react-hook-form";
 import { AffiliateApplicationFormValues } from "../types";
-import { VERTICALS } from "@/constants/verticals";
+import { getVerticals } from "@/constants/verticals";
 import { Select } from "@/components/ui/Select";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { getCountryOptions } from "@/constants/countries";
 import { Input } from "@/components/ui/Input";
-import { BOOLEAN } from "@/constants/boolean";
+import { getBoolean } from "@/constants/boolean";
 
 interface StepThreeProps {
   control: Control<AffiliateApplicationFormValues>;
@@ -13,7 +13,10 @@ interface StepThreeProps {
 
 export const StepThree = ({ control }: StepThreeProps) => {
   const locale = useLocale();
+  const t = useTranslations();
   const countryOptions = getCountryOptions(locale);
+  const verticals = getVerticals(t);
+  const booleanOptions = getBoolean(t);
 
   return (
     <>
@@ -22,11 +25,11 @@ export const StepThree = ({ control }: StepThreeProps) => {
         name="verticals"
         render={({ field, fieldState }) => (
           <Select
-            label="Which vertical(s) do you work with?*"
-            placeholder="Select verticals*"
+            label={t("form_verticals")}
+            placeholder={t("form_verticals_placeholder")}
             value={field.value || []}
             onChange={field.onChange}
-            options={VERTICALS}
+            options={verticals}
             errorMessage={fieldState.error?.message}
             required
             isMultiple
@@ -39,8 +42,8 @@ export const StepThree = ({ control }: StepThreeProps) => {
         name="targetRegions"
         render={({ field, fieldState }) => (
           <Select
-            label="Target regions"
-            placeholder="Select regions"
+            label={t("form_target_regions")}
+            placeholder={t("form_target_regions_placeholder")}
             value={field.value || []}
             onChange={field.onChange}
             options={countryOptions}
@@ -56,8 +59,8 @@ export const StepThree = ({ control }: StepThreeProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="How did you hear about us?"
-            placeholder="How did you hear about us?"
+            label={t("form_how_hear_about_us")}
+            placeholder={t("form_how_hear_about_us_placeholder")}
             value={field.value || ""}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -70,11 +73,11 @@ export const StepThree = ({ control }: StepThreeProps) => {
         name="refferedByPartner"
         render={({ field, fieldState }) => (
           <Select
-            label="Reffered by a partner?*"
-            placeholder="A partner recommended your company*"
+            label={t("form_referred_by_partner")}
+            placeholder={t("form_referred_by_partner_placeholder")}
             value={field.value || ""}
             onChange={field.onChange}
-            options={BOOLEAN}
+            options={booleanOptions}
             errorMessage={fieldState.error?.message}
             required
           />

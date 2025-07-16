@@ -1,15 +1,17 @@
 import ArrowBackIcon from "@/assets/icons/arrow-back.svg";
 import styles from "@/styles/ui/goBackButton.module.scss";
+import { useTranslations } from "next-intl";
 
 interface GoBackButtonProps {
   onClick: () => void;
 }
 
 export const GoBackButton = ({ onClick }: GoBackButtonProps) => {
+  const t = useTranslations();
   return (
     <button className={styles.goBackButton} onClick={onClick}>
       <ArrowBackIcon />
-      <span>Back</span>
+      <span>{t("back_button")}</span>
     </button>
   );
 };

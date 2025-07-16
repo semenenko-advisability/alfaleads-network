@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import styles from "@/styles/ui/fileUpload.module.scss";
+import { useTranslations } from "next-intl";
 
 interface FileUploadProps {
   label: string;
@@ -24,6 +25,7 @@ export const FileUpload = ({
   maxSize = 10 * 1024 * 1024, // 10MB default
   required = false,
 }: FileUploadProps) => {
+  const t = useTranslations();
   const [isDragOver, setIsDragOver] = useState(false);
   const [uploadError, setUploadError] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -45,7 +47,7 @@ export const FileUpload = ({
       const currentFiles = value || [];
 
       if (!multiple && fileArray.length > 1) {
-        setUploadError("Only one file is allowed");
+        setUploadError(t("validation_set_upload"));
         return;
       }
 
@@ -54,7 +56,6 @@ export const FileUpload = ({
         return;
       }
 
-      // Валидируем каждый файл
       for (const file of fileArray) {
         const error = validateFile(file);
         if (error) {

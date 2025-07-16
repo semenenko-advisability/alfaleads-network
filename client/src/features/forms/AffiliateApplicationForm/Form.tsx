@@ -4,7 +4,7 @@ import { StepOne } from "./steps/stepOne";
 import { StepTwo } from "./steps/stepTwo";
 import { StepThree } from "./steps/stepThree";
 import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
-import { AffiliateApplicationFormSchema } from "./schema";
+import { createAffiliateApplicationFormSchema } from "./schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AffiliateApplicationFormValues } from "./types";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -15,10 +15,11 @@ import { GoBackButton } from "@/components/ui/GoBackButton";
 import { FormProgressBar } from "@/components/ui/FormProgressBar";
 import { FormStepCounter } from "@/components/ui/FormStepCounter";
 import { FormCheckbox } from "@/components/ui/FormCheckbox";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export const Form = observer(() => {
   const locale = useLocale();
+  const t = useTranslations();
   const isEn = locale === "en";
 
   const totalSteps = 3;
@@ -29,7 +30,7 @@ export const Form = observer(() => {
     trigger,
     formState: { errors },
   } = useForm<AffiliateApplicationFormValues>({
-    resolver: zodResolver(AffiliateApplicationFormSchema),
+    resolver: zodResolver(createAffiliateApplicationFormSchema(t)),
     mode: "onTouched",
     defaultValues: {
       first_name: "",
@@ -169,7 +170,7 @@ export const Form = observer(() => {
             <FormCheckbox
               control={control}
               name="subscribeToNewsletter"
-              label="Subscribe to newsletter"
+              label={t("form_subscribe_newsletter")}
             />
 
             <FormCheckbox
@@ -177,7 +178,7 @@ export const Form = observer(() => {
               name="termsAndConditions"
               label={
                 <>
-                  I have read and agree to Alfaleads Network{" "}
+                  {t("form_terms_conditions")}{" "}
                   <a
                     href={
                       isEn
@@ -188,7 +189,7 @@ export const Form = observer(() => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Privacy Policy
+                    {t("form_privacy_policy")}
                   </a>
                   {" & "}
                   <a
@@ -201,7 +202,7 @@ export const Form = observer(() => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Terms of Use
+                    {t("form_terms_of_use")}
                   </a>
                   *
                 </>

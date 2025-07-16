@@ -1,6 +1,7 @@
 import { stepStore } from "@/store/stepStore";
 import styles from "@/styles/ui/submitButton.module.scss";
 import { observer } from "mobx-react-lite";
+import { useTranslations } from "next-intl";
 
 interface SubmitButtonProps {
   nextStep: () => void;
@@ -18,7 +19,8 @@ export const SubmitButton = observer(
   }: SubmitButtonProps) => {
     const currentStep = stepStore.currentStep;
     const isLastStep = currentStep === totalSteps;
-
+    const t = useTranslations();
+    
     const handleClick = () => {
       if (isLastStep) {
         onSubmit?.();
@@ -35,7 +37,7 @@ export const SubmitButton = observer(
         onClick={handleClick}
         type={isLastStep ? "submit" : "button"}
       >
-        {isLastStep ? "Submit application" : "Next"}
+        {isLastStep ? t("submit_button") : t("next_button")}
       </button>
     );
   }
