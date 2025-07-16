@@ -1,6 +1,8 @@
 "use client";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
+import { stepStore } from "@/store/stepStore";
 import styles from "@/styles/sections/shared/formContent.module.scss";
+import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 
@@ -10,76 +12,106 @@ interface FormContentProps {
   children: React.ReactNode;
 }
 
-export const FormContent = ({
-  title,
-  description,
-  children,
-}: FormContentProps) => {
-  const t = useTranslations();
+export const FormContent = observer(
+  ({ title, description, children }: FormContentProps) => {
+    const t = useTranslations();
 
-  const pathname = usePathname();
+    const pathname = usePathname();
 
-  return (
-    <>
-      <div className={styles.bgVideoContainer}>
-        <video autoPlay muted loop playsInline className={styles.bgVideo}>
-          <source src="/videos/wave_form.webm" type="video/webm" />
-          {t("video_not_supported")}
-        </video>
-      </div>
-      <section className={styles.formContent}>
-        <div className={styles.leftSide}>
-          <div className={styles.formInfoContainer}>
-            <h1 className={styles.formTitle}>
-              <span>{title}</span>
-              <span style={{ display: "block" }}>application form</span>
-            </h1>
-            <p className={styles.formDescription}>{description}</p>
+    const { isFormSubmitted } = stepStore;
 
-            {pathname.includes("/affiliates/form") && (
-              <p className={styles.loginText}>
-                <a href="login" className={styles.loginLink}>
-                  Log in {""}
-                </a>
-                if you have an account.
-              </p>
-            )}
+    return (
+      <>
+        <div className={styles.bgVideoContainer}>
+          <video autoPlay muted loop playsInline className={styles.bgVideo}>
+            <source src="/videos/wave_form.webm" type="video/webm" />
+            {t("video_not_supported")}
+          </video>
+        </div>
+        <section className={styles.formContent}>
+          <div className={styles.leftSide}>
+            <div className={styles.formInfoContainer}>
+              {isFormSubmitted ? (
+                <>
+                  <h1 className={styles.formTitle}>
+                    <span>Success!</span>
+                  </h1>
+                  <p className={styles.formDescription}>
+                    Our team is already processing your application.
+                  </p>
+                  <p
+                    className={styles.formDescription}
+                    style={{ display: "block" }}
+                  >
+                    Be the first to see what we’re up to and learn the latest
+                    iGaming trends.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h1 className={styles.formTitle}>
+                    <span>{title}</span>
+                    <span style={{ display: "block" }}>application form</span>
+                  </h1>
 
-            <p className={styles.supportText}>
-              <span>Got questions or need a hand with registration?</span>
-              <span style={{ display: "block" }}>{`We're always here
+                  <p className={styles.formDescription}>{description}</p>
+                </>
+              )}
+
+              {isFormSubmitted && (
+                <div className={styles.socialMediaButtonsContainer}>
+                  <SocialMediaButton variant="instagram" link="" smallIcon />
+                  <SocialMediaButton variant="linkedIn" link="" smallIcon />
+                </div>
+              )}
+
+              {!isFormSubmitted && pathname.includes("/affiliates/form") && (
+                <p className={styles.loginText}>
+                  <a href="login" className={styles.loginLink}>
+                    Log in {""}
+                  </a>
+                  if you have an account.
+                </p>
+              )}
+
+              <p className={styles.supportText}>
+                <span>Got questions or need a hand with registration?</span>
+                <span style={{ display: "block" }}>{`We're always here
               to help.`}</span>
-            </p>
+              </p>
 
-            <div className={styles.linksContainer}>
-              <div className={styles.socialWrapper}>
-                <SocialMediaButton variant="email" link="" smallIcon />
+              <div className={styles.linksContainer}>
+                <div className={styles.socialWrapper}>
+                  <SocialMediaButton variant="email" link="" smallIcon />
 
-                <a
-                  className={styles.link}
-                  href="https://t.me/alfaleads_support"
-                  target="_blank"
-                >
-                  support@alfaleads.net
-                </a>
-              </div>
+                  <a
+                    className={styles.link}
+                    href="https://t.me/alfaleads_support"
+                    target="_blank"
+                  >
+                    support@alfaleads.net
+                  </a>
+                </div>
 
-              <div className={styles.socialWrapper}>
-                <SocialMediaButton variant="telegram" link="" smallIcon />
+                <div className={styles.socialWrapper}>
+                  <SocialMediaButton variant="telegram" link="" smallIcon />
 
-                <a
-                  className={styles.link}
-                  href="https://t.me/alfa_support24"
-                  target="_blank"
-                >
-                  alfa_support24
-                </a>
+                  <a
+                    className={styles.link}
+                    href="https://t.me/alfa_support24"
+                    target="_blank"
+                  >
+                    alfa_support24
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className={styles.formStepsContainer}>{children}</div>
-      </section>
-    </>
-  );
-};
+          {!isFormSubmitted && (
+            <div className={styles.formStepsContainer}>{children}</div>
+          )}
+        </section>
+      </>
+    );
+  }
+);

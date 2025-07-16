@@ -4,24 +4,24 @@ import { observer } from "mobx-react-lite";
 
 interface SubmitButtonProps {
   nextStep: () => void;
-  prevStep: () => void;
   totalSteps: number;
   isCurrentStepValid: boolean;
+  onSubmit?: () => void;
 }
 
 export const SubmitButton = observer(
   ({
     totalSteps,
     nextStep,
-    prevStep,
     isCurrentStepValid,
+    onSubmit,
   }: SubmitButtonProps) => {
     const currentStep = stepStore.currentStep;
     const isLastStep = currentStep === totalSteps;
 
     const handleClick = () => {
       if (isLastStep) {
-        prevStep();
+        onSubmit?.();
       } else {
         nextStep();
       }
@@ -33,7 +33,7 @@ export const SubmitButton = observer(
           isCurrentStepValid ? styles.valid : styles.invalid
         }`}
         onClick={handleClick}
-        type="button"
+        type={isLastStep ? "submit" : "button"}
       >
         {isLastStep ? "Submit application" : "Next"}
       </button>

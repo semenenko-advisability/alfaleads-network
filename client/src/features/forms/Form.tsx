@@ -47,7 +47,7 @@ export const Form = observer(() => {
       verticals: [],
       targetRegions: [],
       howDidYouHearAboutUs: "",
-      refferedByPartner: [],
+      refferedByPartner: "",
       subscribeToNewsletter: false,
       termsAndConditions: false,
     },
@@ -91,6 +91,20 @@ export const Form = observer(() => {
 
         return hasTrafficSources && documentsValid;
       },
+      3: (values: AffiliateApplicationFormValues) => {
+        const hasVerticals = !!(
+          values.verticals && values.verticals.length > 0
+        );
+        const hasRefferedByPartner = !!(
+          values.refferedByPartner &&
+          values.refferedByPartner.trim().length > 0 &&
+          (values.refferedByPartner === "Yes" ||
+            values.refferedByPartner === "No")
+        );
+        const hasTermsAndConditions = values.termsAndConditions || false;
+
+        return hasVerticals && hasRefferedByPartner && hasTermsAndConditions;
+      },
     },
   };
 
@@ -103,11 +117,17 @@ export const Form = observer(() => {
 
   const onSubmit = (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);
-    
+    stepStore.setIsFormSubmitted(true);
   };
 
   const nextStep = async () => {
-    const isValid = await trigger();
+    const currentStepFields =
+      validationConfig.stepFields[
+        currentStep as keyof typeof validationConfig.stepFields
+      ] || [];
+
+    const isValid = await trigger(currentStepFields);
+
     if (isValid && currentStep < totalSteps) {
       stepStore.setCurrentStep(currentStep + 1);
     }
@@ -140,8 +160,8 @@ export const Form = observer(() => {
         <SubmitButton
           totalSteps={totalSteps}
           nextStep={nextStep}
-          prevStep={prevStep}
           isCurrentStepValid={isCurrentStepValid}
+          onSubmit={() => handleSubmit(onSubmit)()}
         />
 
         {currentStep === 3 && (

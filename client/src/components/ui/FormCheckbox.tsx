@@ -11,27 +11,6 @@ interface FormCheckboxProps<T extends FieldValues> {
   id?: string;
 }
 
-/**
- * Кастомный checkbox для интеграции с react-hook-form
- *
- * @example
- * // Использование в форме
- * <FormCheckbox
- *   control={control}
- *   name="agreeToTerms"
- *   label="I agree to terms and conditions"
- * />
- *
- * @example
- * // Условная логика (как в stepTwo)
- * {!hasFiles && (
- *   <FormCheckbox
- *     control={control}
- *     name="cannotAccessStats"
- *     label="I can't access statistics now, I'll follow up soon"
- *   />
- * )}
- */
 export const FormCheckbox = <T extends FieldValues>({
   control,
   name,

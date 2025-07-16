@@ -5,6 +5,7 @@ import { Select } from "@/components/ui/Select";
 import { useLocale } from "next-intl";
 import { getCountryOptions } from "@/constants/countries";
 import { Input } from "@/components/ui/Input";
+import { BOOLEAN } from "@/constants/boolean";
 
 interface StepThreeProps {
   control: Control<AffiliateApplicationFormValues>;
@@ -23,11 +24,12 @@ export const StepThree = ({ control }: StepThreeProps) => {
           <Select
             label="Which vertical(s) do you work with?*"
             placeholder="Select verticals*"
-            value={field.value}
+            value={field.value || []}
             onChange={field.onChange}
             options={VERTICALS}
             errorMessage={fieldState.error?.message}
             required
+            isMultiple
           />
         )}
       />
@@ -70,11 +72,11 @@ export const StepThree = ({ control }: StepThreeProps) => {
           <Select
             label="Reffered by a partner?*"
             placeholder="A partner recommended your company*"
-            value={field.value}
+            value={field.value || ""}
             onChange={field.onChange}
-            options={countryOptions}
+            options={BOOLEAN}
             errorMessage={fieldState.error?.message}
-            isMultiple
+            required
           />
         )}
       />

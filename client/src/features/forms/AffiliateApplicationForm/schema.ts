@@ -18,13 +18,11 @@ export const schema = z.object({
   cannotAccessStats: z.boolean().optional(),
   documents: z.array(z.instanceof(File)).optional(),
   CPA: z.string().optional(),
-  trafficSources: z.string().min(1, { message: "Traffic sources is required" }),
-  verticals: z.array(z.string()).min(1, { message: "At least one vertical is required" }),
+  trafficSources: z.string().optional(),
+  verticals: z.array(z.string()).optional(),
   targetRegions: z.array(z.string()).optional(),
   howDidYouHearAboutUs: z.string().optional(),
-  refferedByPartner: z.array(z.string()).min(1, { message: "At least one partner is required" }),
+  refferedByPartner: z.string().optional(),
   subscribeToNewsletter: z.boolean().optional(),
-  termsAndConditions: z.boolean().refine((val) => val, {
-    message: "You must agree to the terms and conditions",
-  }),
+  termsAndConditions: z.boolean().optional(),
 });

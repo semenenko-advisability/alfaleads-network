@@ -105,6 +105,9 @@ export const Select = ({
 
   const handleFocus = () => {
     setIsOpen(true);
+    if (!isMultiple && selectedOptions.length > 0) {
+      setSearchTerm("");
+    }
   };
 
   const handleChevronClick = (e: React.MouseEvent) => {
@@ -184,14 +187,28 @@ export const Select = ({
         <input
           type="text"
           placeholder={getPlaceholder()}
-          value={searchTerm}
+          value={
+            isMultiple
+              ? searchTerm
+              : selectedOptions.length > 0
+              ? selectedOptions[0].label
+              : searchTerm
+          }
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           onFocus={handleFocus}
-          required={required}
+          required={required && !isMultiple}
           autoComplete="off"
           className={getInputClasses()}
         />
+
+        {isMultiple && required && (
+          <input
+            type="hidden"
+            value={selectedValues.length > 0 ? "valid" : ""}
+            required={true}
+          />
+        )}
         <button
           type="button"
           onClick={handleChevronClick}
