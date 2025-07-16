@@ -1,43 +1,80 @@
-"use client";
-import { WhatWeOffer } from "@/components/layout/advertisersPage/WhatWeOffer";
-import { Main } from "@/components/layout/shared/Main";
-import { WorkWithUs } from "@/components/layout/shared/WorkWithUs";
-import { VerticalLine } from "@/components/ui/VerticalLine";
-import styles from "@/styles/sections/advertisersPage/page.module.scss";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { Metadata } from "next";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
+import { AdvertisersPageClient } from "@/components/layout/advertisersPage/AdvertisersPageClient";
 
-export default function AdvertisersPage() {
-  const t = useTranslations();
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return {
+    title: t("seo_advertisers_title"),
+    description: t("seo_advertisers_description"),
+    keywords: t("seo_advertisers_keywords"),
+    openGraph: {
+      title: t("seo_advertisers_og_title"),
+      description: t("seo_advertisers_og_description"),
+      type: "website",
+      locale: locale,
+      siteName: "Alfaleads Network",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("seo_advertisers_og_title"),
+      description: t("seo_advertisers_og_description"),
+    },
+    alternates: {
+      canonical: `/${locale}/advertisers`,
+      languages: {
+        en: "/en/advertisers",
+        ru: "/ru/advertisers",
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function AdvertisersPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  const breadcrumbItems = [
+    {
+      name: t("seo_advertisers_breadcrumb_home"),
+      href: `/${locale}`,
+    },
+    {
+      name: t("seo_advertisers_breadcrumb_current"),
+      href: `/${locale}/advertisers`,
+    },
+  ];
 
   return (
-    <>
-      <>
-        <Main
-          title={t("advertisers_title")}
-          actionTextHighlight={t("advertisers_action_highlight")}
-          actionText={t("advertisers_action_text")}
-          readyText={t("advertisers_ready_text")}
-          buttonText={t("advertisers_main_button")}
-        />
+    <article itemScope itemType="https://schema.org/WebPage">
+      <OrganizationStructuredData
+        locale={locale}
+        pageUrl={`/${locale}/advertisers`}
+        nameKey="seo_advertisers_structured_data_name"
+        descriptionKey="seo_advertisers_structured_data_description"
+      />
 
-        <div
-          className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
-        >
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-        </div>
-      </>
+      <Breadcrumb locale={locale} items={breadcrumbItems} />
 
-      <>
-        <WorkWithUs />
-      </>
-
-      <>
-        <WhatWeOffer />
-      </>
-    </>
+      <header>
+        <AdvertisersPageClient />
+      </header>
+    </article>
   );
 }

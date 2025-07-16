@@ -8,6 +8,7 @@ export const WhatWeOffer = () => {
 
   return (
     <section className={styles.whatWeOffer}>
+      <h2 className="sr-only">What we offer</h2>
       <div className={styles.mobileDisabled}>
         <HorizontalLine />
       </div>
