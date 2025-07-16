@@ -2,12 +2,15 @@ import { Input } from "@/components/ui/Input";
 import { Controller, Control } from "react-hook-form";
 import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
 import { AdvertiserApplicationFormValues } from "../types";
+import { useTranslations } from "next-intl";
 
 interface StepOneProps {
   control: Control<AdvertiserApplicationFormValues>;
 }
 
 export const StepOne = ({ control }: StepOneProps) => {
+  const t = useTranslations();
+
   return (
     <>
       <div className={styles.row}>
@@ -17,8 +20,8 @@ export const StepOne = ({ control }: StepOneProps) => {
           render={({ field, fieldState }) => (
             <Input
               type="text"
-              label="First name*"
-              placeholder="First name*"
+              label={t("form_first_name")}
+              placeholder={t("form_first_name_placeholder")}
               value={field.value}
               onChange={field.onChange}
               errorMessage={fieldState.error?.message}
@@ -33,8 +36,8 @@ export const StepOne = ({ control }: StepOneProps) => {
           render={({ field, fieldState }) => (
             <Input
               type="text"
-              label="Last name*"
-              placeholder="Last name*"
+              label={t("form_last_name")}
+              placeholder={t("form_last_name_placeholder")}
               value={field.value}
               onChange={field.onChange}
               errorMessage={fieldState.error?.message}
@@ -50,8 +53,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="email"
-            label="Email*"
-            placeholder="Email*"
+            label={t("form_email")}
+            placeholder={t("form_email_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -66,8 +69,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="Company name*"
-            placeholder="Company name*"
+            label={t("advertiser_form_company_name")}
+            placeholder={t("advertiser_form_company_name_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -82,8 +85,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="Which are your target GEOs?*"
-            placeholder="Your target GEOs*"
+            label={t("advertiser_form_target_geos")}
+            placeholder={t("advertiser_form_target_geos_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -98,8 +101,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="Link to your website*"
-            placeholder="Link to your website*"
+            label={t("advertiser_form_website_link")}
+            placeholder={t("advertiser_form_website_link_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -114,8 +117,8 @@ export const StepOne = ({ control }: StepOneProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="Who can provide a reference?*"
-            placeholder="This field helps us confirm your credibility*"
+            label={t("advertiser_form_reference")}
+            placeholder={t("advertiser_form_reference_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}

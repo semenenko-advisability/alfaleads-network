@@ -2,13 +2,16 @@ import { Controller, Control } from "react-hook-form";
 import { Input } from "@/components/ui/Input";
 import { AdvertiserApplicationFormValues } from "../types";
 import { Select } from "@/components/ui/Select";
-import { BOOLEAN } from "@/constants/boolean";
+import { getBoolean } from "@/constants/boolean";
+import { useTranslations } from "next-intl";
 
 interface StepTwoProps {
   control: Control<AdvertiserApplicationFormValues>;
 }
 
 export const StepTwo = ({ control }: StepTwoProps) => {
+  const t = useTranslations();
+
   return (
     <>
       <Controller
@@ -17,8 +20,8 @@ export const StepTwo = ({ control }: StepTwoProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="How did you hear about us?"
-            placeholder="How did you hear about us?"
+            label={t("advertiser_form_how_hear_about_us")}
+            placeholder={t("advertiser_form_how_hear_about_us_placeholder")}
             value={field.value || ""}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -32,8 +35,8 @@ export const StepTwo = ({ control }: StepTwoProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="How do you prefer to stay in touch?*"
-            placeholder="Messenger with username, email, etc.*"
+            label={t("advertiser_form_stay_in_touch")}
+            placeholder={t("advertiser_form_stay_in_touch_placeholder")}
             value={field.value}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -48,8 +51,8 @@ export const StepTwo = ({ control }: StepTwoProps) => {
         render={({ field, fieldState }) => (
           <Input
             type="text"
-            label="Please share any relevant details"
-            placeholder="Budget, payment method, requirements, etc."
+            label={t("advertiser_form_details")}
+            placeholder={t("advertiser_form_details_placeholder")}
             value={field.value || ""}
             onChange={field.onChange}
             errorMessage={fieldState.error?.message}
@@ -63,11 +66,11 @@ export const StepTwo = ({ control }: StepTwoProps) => {
         name="refferedByPartner"
         render={({ field, fieldState }) => (
           <Select
-            label="Reffered by a partner?*"
-            placeholder="A partner recommended your company*"
+            label={t("advertiser_form_referred_by_partner")}
+            placeholder={t("advertiser_form_referred_by_partner_placeholder")}
             value={field.value || ""}
             onChange={field.onChange}
-            options={BOOLEAN}
+            options={getBoolean(t)}
             errorMessage={fieldState.error?.message}
             required
           />

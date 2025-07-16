@@ -108,7 +108,7 @@ export const FormContent = observer(
 
               <div className={styles.linksContainer}>
                 <div className={styles.socialWrapper}>
-                  <SocialMediaButton variant="email" link="" smallIcon />
+                  <SocialMediaButton variant="email"  smallIcon />
 
                   <a
                     className={styles.link}
@@ -120,7 +120,7 @@ export const FormContent = observer(
                 </div>
 
                 <div className={styles.socialWrapper}>
-                  <SocialMediaButton variant="telegram" link="" smallIcon />
+                  <SocialMediaButton variant="telegram" smallIcon />
 
                   <a
                     className={styles.link}
