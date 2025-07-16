@@ -22,15 +22,39 @@ export const FormContent = observer(
 
     return (
       <>
-        <div className={styles.bgVideoContainer}>
-          <video autoPlay muted loop playsInline className={styles.bgVideo}>
+        <div
+          className={`${styles.bgVideoContainer} ${
+            isFormSubmitted ? styles.submitted : ""
+          }`}
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className={`${styles.bgVideo} ${
+              isFormSubmitted ? styles.submitted : ""
+            }`}
+          >
             <source src="/videos/wave_form.webm" type="video/webm" />
             {t("video_not_supported")}
           </video>
         </div>
-        <section className={styles.formContent}>
-          <div className={styles.leftSide}>
-            <div className={styles.formInfoContainer}>
+        <section
+          className={`${styles.formContent} ${
+            isFormSubmitted ? styles.submitted : ""
+          }`}
+        >
+          <div
+            className={`${styles.leftSide} ${
+              isFormSubmitted ? styles.submitted : ""
+            }`}
+          >
+            <div
+              className={`${styles.formInfoContainer} ${
+                isFormSubmitted ? styles.submitted : ""
+              }`}
+            >
               {isFormSubmitted ? (
                 <>
                   <h1 className={styles.formTitle}>
@@ -43,8 +67,8 @@ export const FormContent = observer(
                     className={styles.formDescription}
                     style={{ display: "block" }}
                   >
-                    Be the first to see what we’re up to and learn the latest
-                    iGaming trends.
+                    Be the first to see what we&apos;re up to and learn the
+                    latest iGaming trends.
                   </p>
                 </>
               ) : (
@@ -110,6 +134,40 @@ export const FormContent = observer(
           {!isFormSubmitted && (
             <div className={styles.formStepsContainer}>{children}</div>
           )}
+
+          <div className={styles.mobileFormFooter}>
+            <p className={styles.supportText_Mobile}>
+              <span>Got questions or need a hand with registration?</span>
+              <span style={{ display: "block" }}>{`We're always here
+              to help.`}</span>
+            </p>
+
+            <div className={styles.linksContainer_Mobile}>
+              <div className={styles.socialWrapper}>
+                <SocialMediaButton variant="email" link="" smallIcon />
+
+                <a
+                  className={styles.link}
+                  href="https://t.me/alfaleads_support"
+                  target="_blank"
+                >
+                  support@alfaleads.net
+                </a>
+              </div>
+
+              <div className={styles.socialWrapper}>
+                <SocialMediaButton variant="telegram" link="" smallIcon />
+
+                <a
+                  className={styles.link}
+                  href="https://t.me/alfa_support24"
+                  target="_blank"
+                >
+                  alfa_support24
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
       </>
     );
