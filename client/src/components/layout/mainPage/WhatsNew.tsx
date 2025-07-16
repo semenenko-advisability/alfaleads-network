@@ -3,11 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
+import { useRouter } from "next/navigation";
 
 export const WhatsNew = () => {
+  const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   const {
     data: articles,
     isLoading,
@@ -38,18 +41,21 @@ export const WhatsNew = () => {
     <section className={styles.whatsNew}>
       <ArticlesHeader latest={latest} second={second} />
 
-      <ReadMoreButton text="Read more" />
+      <ReadMoreButton text={t("whats_new_read_more")} />
 
       <div className={styles.layoutWrapper}>
         <div className={styles.actionSectionContainer}>
           <h3 className={styles.actionSectionTitle}>
-            Start earning today<span className={styles.newLine}></span>
+            {t("whats_new_start_earning")} {t("whats_new_today")}
           </h3>
           <div className={styles.actionButtonsContainer}>
-            <ActionButton text="Affiliates" onClick={() => {}} />
             <ActionButton
-              text="Advertisers"
-              onClick={() => {}}
+              text={t("affiliates")}
+              onClick={() => router.push("/affiliates")}
+            />
+            <ActionButton
+              text={t("advertisers")}
+              onClick={() => router.push("/advertisers")}
               secondaryColor
             />
           </div>

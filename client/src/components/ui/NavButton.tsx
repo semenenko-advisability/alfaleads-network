@@ -13,8 +13,21 @@ export const NavButton = ({ text, position, dark, link }: NavButtonProps) => {
   const router = useRouter();
 
   const handleNavigate = () => {
-    router.push(link);
-    
+    // Проверяем, является ли ссылка файлом
+    if (
+      link.includes(".pdf") ||
+      link.includes(".docx") ||
+      link.includes("/documents/")
+    ) {
+      // Для файлов открываем в новой вкладке для скачивания
+      window.open(link, "_blank");
+    } else if (link.startsWith("mailto:") || link.startsWith("http")) {
+      // Для внешних ссылок и email
+      window.open(link, "_blank");
+    } else {
+      // Для внутренних ссылок используем router
+      router.push(link);
+    }
   };
 
   return (

@@ -3,13 +3,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { StatisticBanner } from "@/components/ui/StatisticBanner";
-import styles from "@/styles/sections/mainPage/main.module.scss";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { VerticalLine } from "@/components/ui/VerticalLine";
+import { useRouter } from "next/navigation";
+import styles from "@/styles/sections/mainPage/main.module.scss";
 
 export const Main = () => {
   const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   return (
     <section>
       <div className={styles.bgVideoContainer}>
@@ -30,10 +32,13 @@ export const Main = () => {
       </div>
 
       <div className={styles.actionButtonsContainer}>
-        <ActionButton text={t("affiliates")} onClick={() => {}} />
+        <ActionButton
+          text={t("affiliates")}
+          onClick={() => router.push("/affiliates")}
+        />
         <ActionButton
           text={t("advertisers")}
-          onClick={() => {}}
+          onClick={() => router.push("/advertisers")}
           secondaryColor
         />
       </div>
@@ -77,10 +82,13 @@ export const Main = () => {
 
       {/* MOBILE */}
       <div className={styles.mobile_actionButtonsContainer}>
-        <ActionButton text={t("affiliates")} onClick={() => {}} />
+        <ActionButton
+          text={t("affiliates")}
+          onClick={() => router.push("/affiliates")}
+        />
         <ActionButton
           text={t("advertisers")}
-          onClick={() => {}}
+          onClick={() => router.push("/advertisers")}
           secondaryColor
         />
       </div>
@@ -92,9 +100,9 @@ export const Main = () => {
           {t("on_social_media")}
         </p>
 
-        <SocialMediaButton variant="instagram" link="" opacity="20%" />
+        <SocialMediaButton variant="instagram" />
 
-        <SocialMediaButton variant="linkedIn" link="" opacity="20%" />
+        <SocialMediaButton variant="linkedIn" />
       </div>
 
       <LayoutWrapper>

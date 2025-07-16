@@ -14,7 +14,7 @@ export const NavMenu = ({ closeMenu }: NavMenuProps) => {
   if (!modalRoot) return null;
 
   return createPortal(
-    <nav className={styles.navMenuWrapper} onMouseLeave={() => closeMenu()}>
+    <nav className={styles.navMenuWrapper}>
       <div className={styles.navMenu}>
         <div className={styles.mobile_navMenuHeader}>
           <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
@@ -29,7 +29,7 @@ export const NavMenu = ({ closeMenu }: NavMenuProps) => {
           />
           <NavButton text="FAQ" position="navMenu" link="/faq" />
           <NavButton text="Blog" position="navMenu" link="/blog" />
-          <NavButton text="Careers" position="navMenu" link="/careers" />
+          <NavButton text="Careers" position="navMenu" link="https://alfaleadsgroup.com/career/" />
         </div>
 
         <div className={styles.mobile_navButtonsContainer}>
@@ -42,12 +42,12 @@ export const NavMenu = ({ closeMenu }: NavMenuProps) => {
             link=""
             dark
           />
-          <NavButton text="support@alfaleads.net" position="footer" link="" />
+          <NavButton text="support@alfaleads.net" position="footer" link="mailto:support@alfaleads.net" />
         </div>
 
         <div className={styles.socialButtonsContainer}>
-          <SocialMediaButton variant="instagram" link="" opacity="100%" />
-          <SocialMediaButton variant="telegram" link="" opacity="100%" />
+          <SocialMediaButton variant="instagram" opacity="100%" />
+          <SocialMediaButton variant="telegram" opacity="100%" />
         </div>
 
         <div className={styles.mobile_burgerContainer}>

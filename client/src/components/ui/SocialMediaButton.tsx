@@ -4,11 +4,11 @@ import LinkedIn from "@/assets/icons/linkedin.svg";
 import Telegram from "@/assets/icons/telegram.svg";
 import Email from "@/assets/icons/email.svg";
 import Share from "@/assets/icons/share.svg";
-import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 interface SocialMediaButtonProps {
   variant: "instagram" | "telegram" | "linkedIn" | "email" | "share";
-  link: string;
+  link?: string;
   opacity?: string;
   smallIcon?: boolean;
 }
@@ -18,10 +18,33 @@ export const SocialMediaButton = ({
   link,
   opacity,
 }: SocialMediaButtonProps) => {
-  const router = useRouter();
+  const locale = useLocale();
+  const isEn = locale === "en";
 
   const handleNavigate = () => {
-    router.push(link);
+    let url: string;
+
+    if (variant === "email") {
+      url = "mailto:support@alfaleads.net";
+    } else if (variant === "instagram") {
+      url = isEn
+        ? "https://www.instagram.com/alfaleads_ww?igsh=Y3VmbW4ycXdseWZz"
+        : "https://www.instagram.com/alfaleads_cis?igsh=MXg4emNyMzVlazN5dA==";
+    } else if (variant === "telegram") {
+      url = "https://t.me/alfaleads_updates";
+    } else if (variant === "linkedIn") {
+      url = "https://www.linkedin.com/company/alfaleads/";
+    } else if (variant === "share") {
+      url = link || "";
+    } else {
+      url = link || "";
+    }
+
+    if (variant === "email") {
+      window.location.href = url;
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
   };
 
   const iconVariant = () => {

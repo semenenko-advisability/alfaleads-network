@@ -106,22 +106,6 @@ export const WordFromCEO = () => {
           >
             <SwiperSlide>
               <CEOCard
-                imagePath="/images/RomanManuylov.png"
-                text={
-                  <>
-                    <p>
-                      <span className={styles.translatedText}>
-                        {t("ceo_1_text_1")}
-                      </span>
-                      {t("ceo_1_text_2")}
-                    </p>
-                  </>
-                }
-                who={t("ceo_1_name")}
-              />
-            </SwiperSlide>
-            <SwiperSlide>
-              <CEOCard
                 imagePath="/images/JuliaGerlein.png"
                 text={
                   <>
@@ -137,6 +121,22 @@ export const WordFromCEO = () => {
                   </>
                 }
                 who={t("ceo_2_name")}
+              />
+            </SwiperSlide>
+            <SwiperSlide>
+              <CEOCard
+                imagePath="/images/RomanManuylov.png"
+                text={
+                  <>
+                    <p>
+                      <span className={styles.translatedText}>
+                        {t("ceo_1_text_1")}
+                      </span>
+                      {t("ceo_1_text_2")}
+                    </p>
+                  </>
+                }
+                who={t("ceo_1_name")}
               />
             </SwiperSlide>
           </Swiper>

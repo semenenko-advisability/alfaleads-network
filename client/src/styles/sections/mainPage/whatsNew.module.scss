@@ -36,6 +36,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+  width: 586px;
 }
 
 .newLine {
@@ -62,6 +63,19 @@
 
 @media (max-width: 1200px) {
   //993
+  .layoutWrapper {
+    padding: 0;
+    margin: 0 auto;
+  }
+
+  .actionSectionContainer {
+    gap: 70px;
+  }
+
+  .actionSectionTitle {
+    font-size: 60px;
+    width: 440px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -98,15 +112,18 @@
 
   .actionSectionContainer {
     margin-top: 79px;
+    gap: 32px;
   }
 
   .actionSectionTitle {
+    text-align: center;
     font-size: 42px;
+    font-weight: 600;
+    width: 100%;
   }
 }
 
 @media (max-width: 576px) {
-
   .readMoreButton {
     margin-top: 15px;
   }
@@ -114,6 +131,7 @@
   .actionSectionTitle {
     font-size: 32px;
     text-align: left;
+    justify-content: flex-start;
   }
 
   .actionButtonsContainer {

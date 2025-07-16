@@ -305,5 +305,20 @@
   "what_we_offer_title": "Что мы предлагаем",
   "partners_title": "Наши партнеры",
   "future_events_title": "Будущие события",
-  "media_partners_title": "Медиа-партнеры"
+  "media_partners_title": "Медиа-партнеры",
+  "terms_of_use": "Правила и условия использования",
+  "privacy_policy": "Политика конфиденциальности",
+  "privacy_policy_short": "Политика конфид.",
+  "manage_cookies": "Правила использования файлов cookie",
+  "footer_join_us": "Присоединиться",
+  "footer_navigation": "Навигация",
+  "footer_social": "Соцсети",
+  "footer_general_inquiries": "Задать вопрос",
+  "footer_careers": "Вакансии",
+  "footer_contact_pr": "Связаться с PR",
+  "footer_copyright": "© Alfaleads Network",
+  "footer_blog": "Блог",
+  "whats_new_start_earning": "Начните",
+  "whats_new_today": "зарабатывать",
+  "whats_new_read_more": "Больше новостей"
 }
