@@ -5,13 +5,8 @@ import { Main } from "@/components/layout/faqPage/Main";
 export function FAQPageClient() {
   return (
     <>
-      <>
-        <Main />
-      </>
-
-      <>
-        <FAQSection />
-      </>
+      <Main />
+      <FAQSection />
     </>
   );
 }

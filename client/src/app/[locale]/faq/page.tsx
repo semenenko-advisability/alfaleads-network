@@ -72,7 +72,9 @@ export default async function FAQPage({
 
       <Breadcrumb locale={locale} items={breadcrumbItems} />
 
-      <FAQPageClient />
+      <main>
+        <FAQPageClient />
+      </main>
     </article>
   );
 }

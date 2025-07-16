@@ -14,7 +14,7 @@ export const Main = observer(() => {
   };
 
   return (
-    <main className={styles.main}>
+    <header className={styles.main}>
       <div className={styles.titleContainer}>
         <h1 className={styles.title}>
           {t("faq_page_title")}
@@ -36,6 +36,6 @@ export const Main = observer(() => {
           onChange={handleSearch}
         />
       </label>
-    </main>
+    </header>
   );
 });

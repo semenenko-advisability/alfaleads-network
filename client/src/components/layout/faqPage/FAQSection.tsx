@@ -85,35 +85,32 @@ export const FAQSection = observer(() => {
         </div>
       </div>
 
-      <div className={styles.faqFooter}>
+      <footer className={styles.faqFooter}>
         <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
 
         <div className={styles.linksContainer}>
           <div className={styles.socialWrapper}>
-            <SocialMediaButton variant="email" link="" />
+            <SocialMediaButton variant="email" />
 
-            <a
-              className={styles.link}
-              href="https://t.me/alfaleads_support"
-              target="_blank"
-            >
+            <a className={styles.link} href="mailto:support@alfaleads.net">
               support@alfaleads.net
             </a>
           </div>
 
           <div className={styles.socialWrapper}>
-            <SocialMediaButton variant="telegram" link="" />
+            <SocialMediaButton variant="telegram" />
 
             <a
               className={styles.link}
               href="https://t.me/alfa_support24"
               target="_blank"
+              rel="noopener noreferrer"
             >
               alfa_support24
             </a>
           </div>
         </div>
-      </div>
+      </footer>
     </section>
   );
 });
