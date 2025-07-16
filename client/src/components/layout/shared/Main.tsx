@@ -4,7 +4,7 @@ import ArrowRightSmall from "@/assets/icons/arrow-right-16.svg";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/shared/main.module.scss";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 
 interface MainProps {
@@ -22,6 +22,16 @@ export const Main = ({
 }: MainProps) => {
   const isMobile = useMediaQuery("(max-width: 576px)");
   const router = useRouter();
+  const pathname = usePathname();
+
+  const handleActionClick = () => {
+    if (pathname.includes("/affiliates")) {
+      router.push("/affiliates/form");
+    } else {
+      router.push("/advertisers/form");
+    }
+  };
+
   return (
     <main className={styles.affiliatesPage}>
       <div className={styles.contentContainer}>
@@ -56,7 +66,7 @@ export const Main = ({
               <ActionButton
                 text="Partner up"
                 width="100%"
-                onClick={() => router.push("/affiliates/form")}
+                onClick={handleActionClick}
               />
             </div>
           </>

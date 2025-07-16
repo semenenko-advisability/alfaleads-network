@@ -1,4 +1,6 @@
 import { z } from "zod";
-import { schema } from "./schema";
+import { AffiliateApplicationFormSchema } from "./schema";
 
-export type AffiliateApplicationFormValues = z.infer<typeof schema>;
+export type AffiliateApplicationFormValues = z.infer<
+  typeof AffiliateApplicationFormSchema
+>;

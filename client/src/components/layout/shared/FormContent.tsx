@@ -134,7 +134,7 @@ export const FormContent = observer(
           {!isFormSubmitted && (
             <div className={styles.formStepsContainer}>{children}</div>
           )}
-
+        
           <div className={styles.mobileFormFooter}>
             <p className={styles.supportText_Mobile}>
               <span>Got questions or need a hand with registration?</span>

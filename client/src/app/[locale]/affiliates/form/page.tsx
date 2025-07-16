@@ -1,5 +1,5 @@
 import { FormContent } from "@/components/layout/shared/FormContent";
-import { Form } from "@/features/forms/Form";
+import { Form } from "@/features/forms/AffiliateApplicationForm/Form";
 
 export default function AffiliatesFormPage() {
   return (

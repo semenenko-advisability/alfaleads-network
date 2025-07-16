@@ -1,12 +1,12 @@
 "use client";
 import { useForm } from "react-hook-form";
-import { StepOne } from "./AffiliateApplicationForm/steps/stepOne";
-import { StepTwo } from "./AffiliateApplicationForm/steps/stepTwo";
-import { StepThree } from "./AffiliateApplicationForm/steps/stepThree";
+import { StepOne } from "./steps/stepOne";
+import { StepTwo } from "./steps/stepTwo";
+import { StepThree } from "./steps/stepThree";
 import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
-import { schema } from "./AffiliateApplicationForm/schema";
+import { AffiliateApplicationFormSchema } from "./schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AffiliateApplicationFormValues } from "./AffiliateApplicationForm/types";
+import { AffiliateApplicationFormValues } from "./types";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { observer } from "mobx-react-lite";
 import { stepStore } from "@/store/stepStore";
@@ -29,7 +29,7 @@ export const Form = observer(() => {
     trigger,
     formState: { errors },
   } = useForm<AffiliateApplicationFormValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(AffiliateApplicationFormSchema),
     mode: "onTouched",
     defaultValues: {
       first_name: "",
@@ -164,7 +164,7 @@ export const Form = observer(() => {
           onSubmit={() => handleSubmit(onSubmit)()}
         />
 
-        {currentStep === 3 && (
+        {currentStep === totalSteps && (
           <div>
             <FormCheckbox
               control={control}

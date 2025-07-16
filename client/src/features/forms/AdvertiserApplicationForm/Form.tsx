@@ -1,0 +1,195 @@
+"use client";
+import { useForm } from "react-hook-form";
+import styles from "@/styles/sections/affiliateApplicationFormPage/form.module.scss";
+import { SubmitButton } from "@/components/ui/SubmitButton";
+import { observer } from "mobx-react-lite";
+import { stepStore } from "@/store/stepStore";
+import { useStepValidation } from "@/hooks/useStepValidation";
+import { GoBackButton } from "@/components/ui/GoBackButton";
+import { FormProgressBar } from "@/components/ui/FormProgressBar";
+import { FormStepCounter } from "@/components/ui/FormStepCounter";
+import { FormCheckbox } from "@/components/ui/FormCheckbox";
+import { useLocale } from "next-intl";
+import { StepOne } from "./steps/stepOne";
+import { StepTwo } from "./steps/stepTwo";
+import { AdvertiserApplicationFormValues } from "./types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AdvertiserApplicationFormSchema } from "./schema";
+
+export const Form = observer(() => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
+  const totalSteps = 2;
+
+  const {
+    control,
+    handleSubmit,
+    trigger,
+    formState: { errors },
+  } = useForm<AdvertiserApplicationFormValues>({
+    resolver: zodResolver(AdvertiserApplicationFormSchema),
+    mode: "onTouched",
+    defaultValues: {
+      first_name: "",
+      last_name: "",
+      email: "",
+      companyName: "",
+      targetGEOs: "",
+      websiteLink: "",
+      reference: "",
+      howDidYouHearAboutUs: "",
+      stayInTouch: "",
+      details: "",
+      refferedByPartner: "",
+      subscribeToNewsletter: false,
+      termsAndConditions: false,
+    },
+  });
+
+  const currentStep = stepStore.currentStep;
+
+  const validationConfig = {
+    stepFields: {
+      1: [
+        "first_name",
+        "last_name",
+        "email",
+        "companyName",
+        "targetGEOs",
+        "websiteLink",
+        "reference",
+      ] as (keyof AdvertiserApplicationFormValues)[],
+      2: [
+        "stayInTouch",
+        "refferedByPartner",
+        "termsAndConditions",
+      ] as (keyof AdvertiserApplicationFormValues)[],
+    },
+    requiredSteps: [1, 2],
+    customValidation: {
+      2: (values: AdvertiserApplicationFormValues) => {
+        const hasRefferedByPartner = !!(
+          values.refferedByPartner &&
+          values.refferedByPartner.trim().length > 0 &&
+          (values.refferedByPartner === "Yes" ||
+            values.refferedByPartner === "No")
+        );
+
+        const hasTermsAndConditions = values.termsAndConditions || false;
+
+        return hasRefferedByPartner && hasTermsAndConditions;
+      },
+    },
+  };
+
+  const { isCurrentStepValid } = useStepValidation(
+    control,
+    errors,
+    currentStep,
+    validationConfig
+  );
+
+  const onSubmit = (data: AdvertiserApplicationFormValues) => {
+    console.log("Form submitted:", data);
+    stepStore.setIsFormSubmitted(true);
+  };
+
+  const nextStep = async () => {
+    const currentStepFields =
+      validationConfig.stepFields[
+        currentStep as keyof typeof validationConfig.stepFields
+      ] || [];
+
+    const isValid = await trigger(currentStepFields);
+
+    if (isValid && currentStep < totalSteps) {
+      stepStore.setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 1) {
+      stepStore.setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const renderCurrentStep = () => {
+    switch (currentStep) {
+      case 1:
+        return <StepOne control={control} />;
+      case 2:
+        return <StepTwo control={control} />;
+      default:
+        return <StepOne control={control} />;
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+      {renderCurrentStep()}
+
+      <div className={styles.submitButtonContainer}>
+        <SubmitButton
+          totalSteps={totalSteps}
+          nextStep={nextStep}
+          isCurrentStepValid={isCurrentStepValid}
+          onSubmit={() => handleSubmit(onSubmit)()}
+        />
+
+        {currentStep === totalSteps && (
+          <div>
+            <FormCheckbox
+              control={control}
+              name="subscribeToNewsletter"
+              label="Subscribe to newsletter"
+            />
+
+            <FormCheckbox
+              control={control}
+              name="termsAndConditions"
+              label={
+                <>
+                  I have read and agree to Alfaleads Network{" "}
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf"
+                        : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"
+                    }
+                    download="Alfaleads-Privacy-Policy.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Privacy Policy
+                  </a>
+                  {" & "}
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                        : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                    }
+                    download="Alfaleads-Terms-of-Use.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Terms of Use
+                  </a>
+                  *
+                </>
+              }
+            />
+          </div>
+        )}
+      </div>
+
+      <FormProgressBar currentStep={currentStep} totalSteps={totalSteps} />
+
+      <div className={styles.extraFeaturesContainer}>
+        {currentStep > 1 && <GoBackButton onClick={prevStep} />}
+        <FormStepCounter currentStep={currentStep} totalSteps={totalSteps} />
+      </div>
+    </form>
+  );
+});
