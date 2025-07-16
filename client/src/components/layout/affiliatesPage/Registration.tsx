@@ -1,16 +1,18 @@
 "use client";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { RegistrationCard } from "@/components/ui/RegistrationCard";
-import { STEPS } from "@/constants/registration";
+import { getSTEPS } from "@/constants/registration";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/affiliatesPage/registration.module.scss";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export const Registration = () => {
   const isTablet = useMediaQuery("(max-width: 1200px)");
   const isMobile = useMediaQuery("(max-width: 768px)");
-  
+  const t = useTranslations();
+
   const [activeStep, setActiveStep] = useState(0);
 
   const router = useRouter();
@@ -22,6 +24,8 @@ export const Registration = () => {
   const handlePrev = () => {
     if (activeStep > 0) setActiveStep(activeStep - 1);
   };
+
+  const STEPS = getSTEPS(t);
 
   let inactiveCardWidth = 119;
   if (isMobile) {
@@ -39,12 +43,21 @@ export const Registration = () => {
     <section className={styles.registration}>
       <div className={styles.titleContainer}>
         <h2 className={styles.title}>
-          3 steps to join
-          <br />
-          Alfaleads Network
+          {t("registration_title")
+            .split("\n")
+            .map((line, idx) => (
+              <span key={idx}>
+                {line}
+                {idx === 0 && <br />}
+              </span>
+            ))}
         </h2>
         <div className={styles.buttonContainer}>
-          <ActionButton text="Start earning" width="100%" onClick={() => router.push("/affiliates/form")}/>
+          <ActionButton
+            text={t("registration_button")}
+            width="100%"
+            onClick={() => router.push("/affiliates/form")}
+          />
         </div>
       </div>
 

@@ -7,22 +7,28 @@ export const WorkWithUs = () => {
 
   return (
     <section className={styles.workWithUs}>
-      <h2 className={styles.title}>Let’s talk terms</h2>
+      <h2 className={styles.title}>{t("work_with_us_title")}</h2>
 
       <div className={styles.cardsContainer}>
-        <TermsCard title="Vertical" text="iGaming" />
         <TermsCard
-          title="Payment models"
-          text="CPA, CPL, RevShare, Flat Fee, Hybrid & more on request"
-        />
-        <TermsCard title="GEO" text="175+ countries" />
-        <TermsCard
-          title="Payment methods"
-          text="CAPITALIST, bank cards, WIRE, Wise, PayPal & more on request"
+          title={t("work_with_us_vertical")}
+          text={t("work_with_us_vertical_value")}
         />
         <TermsCard
-          title="Traffic sources"
-          text="SEO, ASO, PPC, UAC, In-App, SMS, Email & more on request"
+          title={t("work_with_us_payment_models")}
+          text={t("work_with_us_payment_models_value")}
+        />
+        <TermsCard
+          title={t("work_with_us_geo")}
+          text={t("work_with_us_geo_value")}
+        />
+        <TermsCard
+          title={t("work_with_us_payment_methods")}
+          text={t("work_with_us_payment_methods_value")}
+        />
+        <TermsCard
+          title={t("work_with_us_traffic_sources")}
+          text={t("work_with_us_traffic_sources_value")}
         />
       </div>
 

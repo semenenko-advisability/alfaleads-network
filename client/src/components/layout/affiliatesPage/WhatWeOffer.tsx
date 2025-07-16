@@ -1,13 +1,22 @@
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { OfferBunner } from "@/components/ui/OfferBunner";
 import styles from "@/styles/sections/affiliatesPage/whatWeOffer.module.scss";
+import { useTranslations } from "next-intl";
 
 export const WhatWeOffer = () => {
+  const t = useTranslations();
+
   return (
     <section className={styles.whatWeOffer}>
       <h2 className={styles.title}>
-        You drive the traffic —<br />
-        we handle the rest
+        {t("what_we_offer_affiliates_title")
+          .split("\n")
+          .map((line, idx) => (
+            <span key={idx}>
+              {line}
+              {idx === 0 && <br />}
+            </span>
+          ))}
       </h2>
 
       <div className={styles.mobileDisabled}>
@@ -17,20 +26,20 @@ export const WhatWeOffer = () => {
       <div className={`${styles.cardsContainer} ${styles.mobileDisabled}`}>
         <OfferBunner
           icon="dollar"
-          title="Fast Payouts"
-          text="The average payout time is 7 days. Our finance support team will quickly respond to any questions you may have"
+          title={t("what_we_offer_fast_payouts")}
+          text={t("what_we_offer_fast_payouts_text")}
         />
 
         <OfferBunner
           icon="layers"
-          title="A dedicated team of affiliate managers with SEO expertise"
-          text="Support in scaling revenue and setting up analytics for any website"
+          title={t("what_we_offer_dedicated_team")}
+          text={t("what_we_offer_dedicated_team_text")}
         />
 
         <OfferBunner
           icon="settings"
-          title="Personalized Approach"
-          text="We increase rates and caps, and handle all approvals with the advertiser ourselve"
+          title={t("what_we_offer_personalized")}
+          text={t("what_we_offer_personalized_text")}
         />
       </div>
 
@@ -41,20 +50,20 @@ export const WhatWeOffer = () => {
       <div className={`${styles.cardsContainer} ${styles.mobileDisabled}`}>
         <OfferBunner
           icon="statistic"
-          title="Statistics & Analytics"
-          text="Your personal manager provides you with all key campaign metrics upon request"
+          title={t("what_we_offer_statistics")}
+          text={t("what_we_offer_statistics_text")}
         />
 
         <OfferBunner
           icon="user"
-          title="Customer Care Team"
-          text="Not just any support — it’s premium service, delivered by Alfaleads Network team"
+          title={t("what_we_offer_customer_care")}
+          text={t("what_we_offer_customer_care_text")}
         />
 
         <OfferBunner
           icon="refresh"
-          title="We match advertisers to specific requests"
-          text="Including those licensed for particular GEOs"
+          title={t("what_we_offer_match_advertisers")}
+          text={t("what_we_offer_match_advertisers_text")}
         />
       </div>
 
@@ -65,38 +74,38 @@ export const WhatWeOffer = () => {
       <div className={styles.mobile_offerBunnersContainer}>
         <OfferBunner
           icon="dollar"
-          title="Fast Payouts"
-          text="The average payout time is 7 days. Our finance support team will quickly respond to any questions you may have"
+          title={t("what_we_offer_fast_payouts")}
+          text={t("what_we_offer_fast_payouts_text")}
         />
 
         <OfferBunner
           icon="layers"
-          title="A dedicated team of affiliate managers with SEO expertise"
-          text="Support in scaling revenue and setting up analytics for any website"
+          title={t("what_we_offer_dedicated_team")}
+          text={t("what_we_offer_dedicated_team_text")}
         />
 
         <OfferBunner
           icon="settings"
-          title="Personalized Approach"
-          text="We increase rates and caps, and handle all approvals with the advertiser ourselve"
+          title={t("what_we_offer_personalized")}
+          text={t("what_we_offer_personalized_text")}
         />
 
         <OfferBunner
           icon="statistic"
-          title="Statistics & Analytics"
-          text="Your personal manager provides you with all key campaign metrics upon request"
+          title={t("what_we_offer_statistics")}
+          text={t("what_we_offer_statistics_text")}
         />
 
         <OfferBunner
           icon="user"
-          title="Customer Care Team"
-          text="Not just any support — it’s premium service, delivered by Alfaleads Network team"
+          title={t("what_we_offer_customer_care")}
+          text={t("what_we_offer_customer_care_text")}
         />
 
         <OfferBunner
           icon="refresh"
-          title="We match advertisers to specific requests"
-          text="Including those licensed for particular GEOs"
+          title={t("what_we_offer_match_advertisers")}
+          text={t("what_we_offer_match_advertisers_text")}
         />
       </div>
     </section>

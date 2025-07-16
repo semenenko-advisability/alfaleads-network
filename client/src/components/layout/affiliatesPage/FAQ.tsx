@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 export const FAQ = () => {
   const t = useTranslations("faq");
+  const tGeneral = useTranslations();
   const sections = t.raw("sections") as FAQSectionType[];
 
   const commonSection = sections[0];
@@ -13,11 +14,10 @@ export const FAQ = () => {
   return (
     <section className={styles.faq}>
       <div className={styles.contentContainer}>
+        <h2 className="visually-hidden">FAQ - Frequently Asked Questions</h2>
+
         <div className={styles.descrContainer}>
-          <p className={styles.descr}>
-            Here’s top-5 most asked questions about working with Alfaleads
-            Network
-          </p>
+          <p className={styles.descr}>{tGeneral("faq_description")}</p>
         </div>
 
         <div>
@@ -33,10 +33,10 @@ export const FAQ = () => {
       </div>
 
       <div className={styles.faqFooter}>
-        <p className={styles.faqFooterText}>Any questions left?</p>
+        <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
 
         <div className={styles.buttonContainer}>
-          <ActionButton text="Learn more" width="100%" />
+          <ActionButton text={tGeneral("faq_footer_button")} width="100%" />
         </div>
       </div>
     </section>

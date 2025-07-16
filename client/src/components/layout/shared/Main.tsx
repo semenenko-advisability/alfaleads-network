@@ -5,6 +5,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/shared/main.module.scss";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import React from "react";
 
 interface MainProps {
@@ -23,6 +24,7 @@ export const Main = ({
   const isMobile = useMediaQuery("(max-width: 576px)");
   const router = useRouter();
   const pathname = usePathname();
+  const t = useTranslations();
 
   const handleActionClick = () => {
     if (pathname.includes("/affiliates")) {
@@ -33,7 +35,7 @@ export const Main = ({
   };
 
   return (
-    <main className={styles.affiliatesPage}>
+    <section className={styles.affiliatesPage}>
       <div className={styles.contentContainer}>
         <h1 className={styles.title}>
           {title.split("\n").map((line, idx) => (
@@ -64,7 +66,7 @@ export const Main = ({
 
             <div className={styles.buttonContainer}>
               <ActionButton
-                text="Partner up"
+                text={t("affiliates_main_button")}
                 width="100%"
                 onClick={handleActionClick}
               />
@@ -72,6 +74,6 @@ export const Main = ({
           </>
         )}
       </div>
-    </main>
+    </section>
   );
 };

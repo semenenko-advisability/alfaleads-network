@@ -1,21 +1,20 @@
-
-export const STEPS = [
+export const getSTEPS = (t: (key: string) => string) => [
   {
-    title: "Register",
+    title: t("registration_step1_title"),
     step: 1,
-    text: "Fill out the form on our website",
+    text: t("registration_step1_text"),
     backgroundColor: "#FF3B8B",
   },
   {
-    title: "Wait for a response from our team",
+    title: t("registration_step2_title"),
     step: 2,
-    text: "Once your application has been reviewed, we’ll get in touch to clarify the details and help you activate your account on our platform",
+    text: t("registration_step2_text"),
     backgroundColor: "#FF5097",
   },
   {
-    title: "Choose an offer and launch your campaign",
+    title: t("registration_step3_title"),
     step: 3,
-    text: "Personal manager will help you pick the best product and funnel for your traffic",
+    text: t("registration_step3_text"),
     backgroundColor: "#FF6BA8",
   },
 ];

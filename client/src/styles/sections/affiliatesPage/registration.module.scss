@@ -44,6 +44,18 @@
   position: relative;
 }
 
+@media (max-width: 1439px) {
+  //1201
+
+  .titleContainer {
+    margin-left: 60px;
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+    align-items: end;
+  }
+}
+
 @media (max-width: 1200px) {
   //993
   .title {

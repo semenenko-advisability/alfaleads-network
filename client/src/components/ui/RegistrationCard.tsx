@@ -1,6 +1,7 @@
 import ArrowRight from "@/assets/icons/arrow-right.svg";
 import ArrowLeft from "@/assets/icons/arrow-left.svg";
 import styles from "@/styles/ui/registrationCard.module.scss";
+import { useTranslations } from "next-intl";
 
 interface RegistrationCardProps {
   step: number;
@@ -30,6 +31,7 @@ export const RegistrationCard = ({
   const splittedText = text.split(" ");
   const firstWord = splittedText.slice(0, 1).join(" ");
   const otherPart = splittedText.slice(1).join(" ");
+  const t = useTranslations();
 
   return (
     <div
@@ -60,7 +62,7 @@ export const RegistrationCard = ({
               : styles.verticalStepLabelInactive)
           }
         >
-          Step {step}
+          {t("registration_step_count")} {step}
         </div>
       )}
       <div className={styles.titleContainer}>
@@ -74,7 +76,7 @@ export const RegistrationCard = ({
             (isActive ? styles.stepActive : styles.stepInactive)
           }
         >
-          Step {step}
+          {t("registration_step_count")} {step}
         </p>
       </div>
       <div className={styles.textContainer}>
