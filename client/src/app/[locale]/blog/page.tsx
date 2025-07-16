@@ -1,20 +1,80 @@
-import { Blog } from "@/components/layout/blogPage/Blog";
-import { Main } from "@/components/layout/shared/Main";
+import { getTranslations } from "next-intl/server";
+import { Metadata } from "next";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
+import { BlogPageClient } from "@/components/layout/blogPage/BlogPageClient";
 
-export default function BlogPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return {
+    title: t("seo_blog_title"),
+    description: t("seo_blog_description"),
+    keywords: t("seo_blog_keywords"),
+    openGraph: {
+      title: t("seo_blog_og_title"),
+      description: t("seo_blog_og_description"),
+      type: "website",
+      locale: locale,
+      siteName: "Alfaleads Network",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("seo_blog_og_title"),
+      description: t("seo_blog_og_description"),
+    },
+    alternates: {
+      canonical: `/${locale}/blog`,
+      languages: {
+        en: "/en/blog",
+        ru: "/ru/blog",
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function BlogPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  const breadcrumbItems = [
+    {
+      name: t("seo_blog_breadcrumb_home"),
+      href: `/${locale}`,
+    },
+    {
+      name: t("seo_blog_breadcrumb_current"),
+      href: `/${locale}/blog`,
+    },
+  ];
+
   return (
-    <>
-      <>
-        <Main
-          title={`Alfaleads Network\nNewsroom`}
-          actionTextHighlight="Inside the market."
-          actionText="With those who drive it"
-        />
-      </>
+    <article itemScope itemType="https://schema.org/Blog">
+      <OrganizationStructuredData
+        locale={locale}
+        pageUrl={`/${locale}/blog`}
+        nameKey="seo_blog_structured_data_name"
+        descriptionKey="seo_blog_structured_data_description"
+      />
 
-      <>
-        <Blog />
-      </>
-    </>
+      <Breadcrumb locale={locale} items={breadcrumbItems} />
+
+      <main>
+        <BlogPageClient />
+      </main>
+    </article>
   );
 }

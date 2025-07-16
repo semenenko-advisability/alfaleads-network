@@ -29,7 +29,7 @@ export const ArticlesHeader = ({
       {/* latest article */}
       <Link href={`/blog/${latest.slug}`} className={styles.link}>
         <ArticleBigImage src={latest.imageUrl} />
-        <h2 className={styles.latestTitle}>{latest.title}</h2>
+        <h3 className={styles.latestTitle}>{latest.title}</h3>
       </Link>
 
       {/* second article | Blog Page */}
@@ -37,7 +37,7 @@ export const ArticlesHeader = ({
         <Link href={`/blog/${second.slug}`} className={styles.link}>
           <div className={styles.secondToTop}>
             <ArticleSmallImage src={second.imageUrl} />
-            <h2 className={styles.secondTitle}>{second.title}</h2>
+            <h3 className={styles.secondTitle}>{second.title}</h3>
           </div>
         </Link>
       )}
@@ -48,7 +48,7 @@ export const ArticlesHeader = ({
           <div className={styles.secondToBottom}>
             <ArticleSmallImage src={second.imageUrl} />
           </div>
-          <h2 className={styles.secondTitle}>{second.title}</h2>
+          <h3 className={styles.secondTitle}>{second.title}</h3>
         </Link>
       )}
     </div>

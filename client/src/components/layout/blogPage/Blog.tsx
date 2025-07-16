@@ -4,10 +4,13 @@ import { ArticleSmallImage } from "@/components/ui/ArticleSmallImage";
 import { fetchArticles } from "@/lib/fetchArticles";
 import styles from "@/styles/sections/blogPage/blog.module.scss";
 import { useQuery } from "@tanstack/react-query";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+
 export const Blog = () => {
   const locale = useLocale();
+  const t = useTranslations();
+
   const {
     data: articles,
     isLoading,
@@ -20,15 +23,15 @@ export const Blog = () => {
   });
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div>{t("blog_loading")}</div>;
   }
 
   if (error) {
-    return <div>Error: {error.message}</div>;
+    return <div>{t("blog_error").replace("{message}", error.message)}</div>;
   }
 
   if (!articles || articles.length === 0) {
-    return <div>You dont have articles to show</div>;
+    return <div>{t("blog_no_articles")}</div>;
   }
 
   const latest = articles[0];
@@ -37,6 +40,7 @@ export const Blog = () => {
 
   return (
     <section className={styles.blog}>
+      <h2 className="sr-only">Blog Articles</h2>
       <ArticlesHeader latest={latest} second={second} secondPositionUp />
 
       <div className={styles.othersContainer}>
@@ -47,7 +51,7 @@ export const Blog = () => {
             className={styles.articleLink}
           >
             <ArticleSmallImage src={article.imageUrl} />
-            <h2 className={styles.secondTitle}>{article.title}</h2>
+            <h3 className={styles.secondTitle}>{article.title}</h3>
           </Link>
         ))}
       </div>
