@@ -13,6 +13,7 @@ interface MainProps {
   actionTextHighlight: string;
   actionText: string;
   readyText?: string;
+  buttonText?: string;
 }
 
 export const Main = ({
@@ -20,6 +21,7 @@ export const Main = ({
   actionTextHighlight,
   actionText,
   readyText,
+  buttonText,
 }: MainProps) => {
   const isMobile = useMediaQuery("(max-width: 576px)");
   const router = useRouter();
@@ -54,7 +56,9 @@ export const Main = ({
               <ArrowRight width={24} height={24} />
             )}
             <span className={styles.opacity100}>{actionTextHighlight}</span>{" "}
-            {actionText}
+            <span style={{ display: "block", width: "100%" }}>
+              {actionText}
+            </span>
           </p>
         </div>
 
@@ -66,7 +70,7 @@ export const Main = ({
 
             <div className={styles.buttonContainer}>
               <ActionButton
-                text={t("affiliates_main_button")}
+                text={buttonText || t("affiliates_main_button")}
                 width="100%"
                 onClick={handleActionClick}
               />

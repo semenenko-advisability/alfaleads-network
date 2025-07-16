@@ -434,5 +434,22 @@
   "step_counter": "Шаг",
   "back_button": "Назад",
   "next_button": "Далее",
-  "submit_button": "Зарегистрироваться"
+  "submit_button": "Зарегистрироваться",
+  "advertisers_title": "Для сильного продукта —\nкачественный трафик",
+  "advertisers_action_highlight": "Вы знаете свой оффер.",
+  "advertisers_action_text": "Мы знаем, как его масштабировать.",
+  "advertisers_ready_text": "Готовы начать?",
+  "advertisers_main_button": "Стать партнером",
+  "advertisers_what_we_offer_premium_title": "Премиум-сервис",
+  "advertisers_what_we_offer_premium_text": "Личный менеджер подскажет по любым вопросам. Интеграторы помогут с техподдержкой, а финотдел — со сверками и инвойсами",
+  "advertisers_what_we_offer_trusted_title": "Проверенные вебмастера",
+  "advertisers_what_we_offer_trusted_text": "У нас сильный пул вебмастеров — многие с нами уже 3–5 лет. Готовы предоставить статистику по проливам по их кампаниям",
+  "advertisers_what_we_offer_marketing_title": "Маркетинговая стратегия",
+  "advertisers_what_we_offer_marketing_text": "Берем на себя медиаплан под ваш запрос. А еще можем предложить альтернативные ГЕО или сорсы, которые сконвертят не хуже",
+  "advertisers_what_we_offer_analytics_title": "Аналитика для запуска",
+  "advertisers_what_we_offer_analytics_text": "9 лет исследуем рынок и работаем с лидерами. Подскажем по платежным решениям, подходам и фидбеку от вебмастеров и игроков для новых офферов и ГЕО",
+  "advertisers_what_we_offer_seo_title": "SEO-прогноз",
+  "advertisers_what_we_offer_seo_text": "60% трафика — SEO. Работаем с сайтами на Швецию, Австралию, Францию и другие профитные ГЕО, знаем EPC и точно прогнозируем бюджет",
+  "advertisers_what_we_offer_brand_title": "Brand safety",
+  "advertisers_what_we_offer_brand_text": "Защитим ваш бренд — приведем весь трафик по бренд ключам вам"
 }

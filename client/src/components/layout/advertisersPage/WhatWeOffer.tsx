@@ -1,8 +1,11 @@
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { OfferBunner } from "@/components/ui/OfferBunner";
 import styles from "@/styles/sections/affiliatesPage/whatWeOffer.module.scss";
+import { useTranslations } from "next-intl";
 
 export const WhatWeOffer = () => {
+  const t = useTranslations();
+
   return (
     <section className={styles.whatWeOffer}>
       <div className={styles.mobileDisabled}>
@@ -12,20 +15,20 @@ export const WhatWeOffer = () => {
       <div className={`${styles.cardsContainer} ${styles.mobileDisabled}`}>
         <OfferBunner
           icon="sparkle"
-          title="Premium Service"
-          text="Your manager will address any questions. Integrators handle tech support, while finance managers take care of reconciliations and invoices"
+          title={t("advertisers_what_we_offer_premium_title")}
+          text={t("advertisers_what_we_offer_premium_text")}
         />
 
         <OfferBunner
           icon="lock"
-          title="Trusted Affiliates"
-          text="We work with a strong pool of affiliates — many of them with us for 3–5 years. Always ready to share traffic stats on their campaigns"
+          title={t("advertisers_what_we_offer_trusted_title")}
+          text={t("advertisers_what_we_offer_trusted_text")}
         />
 
         <OfferBunner
           icon="maximize"
-          title="Marketing Strategy"
-          text="We’ll create a media plan tailored to your request. Plus, we can offer alternative GEOs or sources that convert just as well"
+          title={t("advertisers_what_we_offer_marketing_title")}
+          text={t("advertisers_what_we_offer_marketing_text")}
         />
       </div>
 
@@ -36,20 +39,20 @@ export const WhatWeOffer = () => {
       <div className={`${styles.cardsContainer} ${styles.mobileDisabled}`}>
         <OfferBunner
           icon="statistic"
-          title="Pre-launch Analytics"
-          text="9 years with industry leaders and market research. We’ll guide you on payments, approaches, and feedback from affiliates and players for new offers and GEOs"
+          title={t("advertisers_what_we_offer_analytics_title")}
+          text={t("advertisers_what_we_offer_analytics_text")}
         />
 
         <OfferBunner
           icon="globe"
-          title="SEO Forecast"
-          text="60% of our traffic is SEO-based. We work with websites in Sweden, Australia, France, and other high-profit GEOs, and we can predict your budget based on EPC insights"
+          title={t("advertisers_what_we_offer_seo_title")}
+          text={t("advertisers_what_we_offer_seo_text")}
         />
 
         <OfferBunner
           icon="shield"
-          title="Brand Safety"
-          text="To protect your brand we’ll send 100% of brand keyword traffic your way"
+          title={t("advertisers_what_we_offer_brand_title")}
+          text={t("advertisers_what_we_offer_brand_text")}
         />
       </div>
 
@@ -60,38 +63,38 @@ export const WhatWeOffer = () => {
       <div className={styles.mobile_offerBunnersContainer}>
         <OfferBunner
           icon="sparkle"
-          title="Premium Service"
-          text="Your manager will address any questions. Integrators handle tech support, while finance managers take care of reconciliations and invoices"
+          title={t("advertisers_what_we_offer_premium_title")}
+          text={t("advertisers_what_we_offer_premium_text")}
         />
 
         <OfferBunner
           icon="lock"
-          title="Trusted Affiliates"
-          text="We work with a strong pool of affiliates — many of them with us for 3–5 years. Always ready to share traffic stats on their campaigns"
+          title={t("advertisers_what_we_offer_trusted_title")}
+          text={t("advertisers_what_we_offer_trusted_text")}
         />
 
         <OfferBunner
           icon="maximize"
-          title="Marketing Strategy"
-          text="We’ll create a media plan tailored to your request. Plus, we can offer alternative GEOs or sources that convert just as well"
+          title={t("advertisers_what_we_offer_marketing_title")}
+          text={t("advertisers_what_we_offer_marketing_text")}
         />
 
         <OfferBunner
           icon="statistic"
-          title="Pre-launch Analytics"
-          text="9 years with industry leaders and market research. We’ll guide you on payments, approaches, and feedback from affiliates and players for new offers and GEOs"
+          title={t("advertisers_what_we_offer_analytics_title")}
+          text={t("advertisers_what_we_offer_analytics_text")}
         />
 
         <OfferBunner
           icon="globe"
-          title="SEO Forecast"
-          text="60% of our traffic is SEO-based. We work with websites in Sweden, Australia, France, and other high-profit GEOs, and we can predict your budget based on EPC insights"
+          title={t("advertisers_what_we_offer_seo_title")}
+          text={t("advertisers_what_we_offer_seo_text")}
         />
 
         <OfferBunner
           icon="shield"
-          title="Brand Safety"
-          text="To protect your brand we’ll send 100% of brand keyword traffic your way"
+          title={t("advertisers_what_we_offer_brand_title")}
+          text={t("advertisers_what_we_offer_brand_text")}
         />
       </div>
     </section>
