@@ -1,13 +1,16 @@
+"use client";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { FAQBlock } from "@/components/ui/FAQBlock";
 import styles from "@/styles/sections/affiliatesPage/faq.module.scss";
 import { FAQSectionType } from "@/types/FAQSectionType";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 export const FAQ = () => {
   const t = useTranslations("faq");
   const tGeneral = useTranslations();
   const sections = t.raw("sections") as FAQSectionType[];
+  const router = useRouter();
 
   const commonSection = sections[0];
 
@@ -36,7 +39,11 @@ export const FAQ = () => {
         <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
 
         <div className={styles.buttonContainer}>
-          <ActionButton text={tGeneral("faq_footer_button")} width="100%" />
+          <ActionButton
+            text={tGeneral("faq_footer_button")}
+            onClick={() => router.push("/faq")}
+            width="100%"
+          />
         </div>
       </div>
     </section>
