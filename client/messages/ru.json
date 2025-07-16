@@ -483,5 +483,17 @@
   "advertiser_validation_target_geos_required": "Целевые ГЕО обязательны",
   "advertiser_validation_website_link_required": "Ссылка на сайт обязательна",
   "advertiser_validation_reference_required": "Рекомендация обязательна",
-  "advertiser_validation_stay_in_touch_required": "Способ связи обязателен"
+  "advertiser_validation_stay_in_touch_required": "Способ связи обязателен",
+  "faq_page_title": "Ответы на частые",
+  "faq_page_subtitle": "вопросы",
+  "faq_page_search_placeholder": "Поиск",
+  "seo_faq_title": "FAQ - Часто задаваемые вопросы | Alfaleads Network",
+  "seo_faq_description": "Найдите ответы на часто задаваемые вопросы о Alfaleads Network. Получите помощь с регистрацией, выплатами, офферами и многим другим.",
+  "seo_faq_keywords": "FAQ, часто задаваемые вопросы, помощь Alfaleads Network, поддержка партнерской сети, iGaming вопросы, помощь с регистрацией, вопросы о выплатах, поддержка офферов",
+  "seo_faq_og_title": "FAQ - Получите ответы на ваши вопросы | Alfaleads Network",
+  "seo_faq_og_description": "Найдите ответы на часто задаваемые вопросы о регистрации, выплатах, офферах и многом другом. Получите помощь от команды поддержки Alfaleads Network.",
+  "seo_faq_breadcrumb_home": "Главная",
+  "seo_faq_breadcrumb_current": "FAQ",
+  "seo_faq_structured_data_name": "FAQ Alfaleads Network",
+  "seo_faq_structured_data_description": "Часто задаваемые вопросы и ответы о партнерской программе Alfaleads Network с подробной информацией о поддержке."
 }

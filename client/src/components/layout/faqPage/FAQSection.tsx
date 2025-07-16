@@ -12,6 +12,7 @@ export const FAQSection = observer(() => {
   const [activeSection, setActiveSection] = useState(0);
 
   const t = useTranslations("faq");
+  const tGeneral = useTranslations();
   const sections = t.raw("sections") as FAQSectionType[];
 
   const handleSection = (idx: number) => {
@@ -38,6 +39,7 @@ export const FAQSection = observer(() => {
 
   return (
     <section className={styles.faqSection}>
+      <h2 className="sr-only">FAQ Questions</h2>
       <div className={styles.questionsContainer}>
         <div className={styles.titlesContainer}>
           {filteredSections.map((section, idx) => (
@@ -84,7 +86,7 @@ export const FAQSection = observer(() => {
       </div>
 
       <div className={styles.faqFooter}>
-        <p className={styles.faqFooterText}>Any questions left?</p>
+        <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
 
         <div className={styles.linksContainer}>
           <div className={styles.socialWrapper}>

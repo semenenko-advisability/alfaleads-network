@@ -3,8 +3,11 @@ import SearchIcon from "@/assets/icons/search.svg";
 import { observer } from "mobx-react-lite";
 import styles from "@/styles/sections/faqPage/main.module.scss";
 import { faqSearchStore } from "@/store/faqSearchStore";
+import { useTranslations } from "next-intl";
 
 export const Main = observer(() => {
+  const t = useTranslations();
+
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     faqSearchStore.setSearchValue(value);
@@ -14,9 +17,9 @@ export const Main = observer(() => {
     <main className={styles.main}>
       <div className={styles.titleContainer}>
         <h1 className={styles.title}>
-          Got questions?
+          {t("faq_page_title")}
           <br />
-          We will help you
+          {t("faq_page_subtitle")}
         </h1>
       </div>
 
@@ -25,7 +28,7 @@ export const Main = observer(() => {
         <input
           id="search"
           name="search"
-          placeholder="Search"
+          placeholder={t("faq_page_search_placeholder")}
           type="text"
           autoComplete="off"
           className={styles.input}

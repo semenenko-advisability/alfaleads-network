@@ -482,5 +482,17 @@
   "advertiser_validation_target_geos_required": "Target GEOs is required",
   "advertiser_validation_website_link_required": "Website link is required",
   "advertiser_validation_reference_required": "Reference is required",
-  "advertiser_validation_stay_in_touch_required": "Stay in touch is required"
+  "advertiser_validation_stay_in_touch_required": "Stay in touch is required",
+  "faq_page_title": "Got questions?",
+  "faq_page_subtitle": "We will help you",
+  "faq_page_search_placeholder": "Search",
+  "seo_faq_title": "FAQ - Frequently Asked Questions | Alfaleads Network",
+  "seo_faq_description": "Find answers to frequently asked questions about Alfaleads Network. Get help with registration, payments, offers, and more from our iGaming affiliate network.",
+  "seo_faq_keywords": "FAQ, frequently asked questions, Alfaleads Network help, affiliate network support, iGaming questions, registration help, payment questions, offers support",
+  "seo_faq_og_title": "FAQ - Get Answers to Your Questions | Alfaleads Network",
+  "seo_faq_og_description": "Find answers to frequently asked questions about registration, payments, offers, and more. Get help from Alfaleads Network support team.",
+  "seo_faq_breadcrumb_home": "Home",
+  "seo_faq_breadcrumb_current": "FAQ",
+  "seo_faq_structured_data_name": "Alfaleads Network FAQ",
+  "seo_faq_structured_data_description": "Frequently asked questions and answers about Alfaleads Network affiliate program with comprehensive support information."
 }

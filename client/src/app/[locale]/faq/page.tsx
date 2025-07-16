@@ -1,16 +1,78 @@
-import { FAQSection } from "@/components/layout/faqPage/FAQSection";
-import { Main } from "@/components/layout/faqPage/Main";
+import { getTranslations } from "next-intl/server";
+import { Metadata } from "next";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
+import { FAQPageClient } from "@/components/layout/faqPage/FAQPageClient";
 
-export default function FAQPage() {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  return {
+    title: t("seo_faq_title"),
+    description: t("seo_faq_description"),
+    keywords: t("seo_faq_keywords"),
+    openGraph: {
+      title: t("seo_faq_og_title"),
+      description: t("seo_faq_og_description"),
+      type: "website",
+      locale: locale,
+      siteName: "Alfaleads Network",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("seo_faq_og_title"),
+      description: t("seo_faq_og_description"),
+    },
+    alternates: {
+      canonical: `/${locale}/faq`,
+      languages: {
+        en: "/en/faq",
+        ru: "/ru/faq",
+      },
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
+export default async function FAQPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale });
+
+  const breadcrumbItems = [
+    {
+      name: t("seo_faq_breadcrumb_home"),
+      href: `/${locale}`,
+    },
+    {
+      name: t("seo_faq_breadcrumb_current"),
+      href: `/${locale}/faq`,
+    },
+  ];
+
   return (
-    <>
-      <>
-        <Main />
-      </>
+    <article itemScope itemType="https://schema.org/FAQPage">
+      <OrganizationStructuredData
+        locale={locale}
+        pageUrl={`/${locale}/faq`}
+        nameKey="seo_faq_structured_data_name"
+        descriptionKey="seo_faq_structured_data_description"
+      />
 
-      <>
-        <FAQSection />
-      </>
-    </>
+      <Breadcrumb locale={locale} items={breadcrumbItems} />
+
+      <FAQPageClient />
+    </article>
   );
 }
