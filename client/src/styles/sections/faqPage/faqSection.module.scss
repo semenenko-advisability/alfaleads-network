@@ -35,11 +35,16 @@
   font-weight: 400;
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
+  width: fit-content;
   color: #7e7e7e;
   text-align: left;
   background-color: transparent;
   border: none;
   cursor: pointer;
+  transition: all 0.3s ease-out;
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .activeButton {

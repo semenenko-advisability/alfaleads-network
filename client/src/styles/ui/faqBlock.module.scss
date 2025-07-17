@@ -7,6 +7,7 @@
 
 .titleAndIconButton {
   padding: 24px 17px 32px 17px;
+  position: relative;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -49,20 +50,18 @@
   line-height: 130%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+  transition: all 0.3s ease-out;
 }
 
 .link {
-  color: $color-text;
-  text-decoration: underline;
   cursor: pointer;
-  transition: all 0.3s ease-out;
   &:hover {
-    color: #7e7e7e;
+    text-decoration: underline;
   }
 }
 
 .highlighted {
-  background-color: #ffe0ec; // нежно-розовый
+  text-decoration: underline;
   color: inherit;
   font-weight: 500;
 }
@@ -70,6 +69,13 @@
 .horizontalLine {
   width: 100%;
   box-sizing: border-box;
+}
+
+.plusIcon {
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transition: all 0.3s ease-out;
 }
 
 @media (max-width: 1439px) {

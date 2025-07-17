@@ -41,7 +41,10 @@ export const FAQBlock = ({
     if (!searchValue) return input;
 
     const regex = new RegExp(`(${searchValue})`, "gi");
-    return input.replace(regex, '<mark class="highlighted">$1</mark>');
+    return input.replace(
+      regex,
+      `<span class="${styles.highlighted}">$1</span>`
+    );
   };
 
   const options: HTMLReactParserOptions = {
@@ -76,6 +79,7 @@ export const FAQBlock = ({
         </div>
         <motion.span
           className={styles.plusIcon}
+          style={{ y: "-50%" }}
           animate={{ rotate: isOpen ? 45 : 0 }}
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
         >
