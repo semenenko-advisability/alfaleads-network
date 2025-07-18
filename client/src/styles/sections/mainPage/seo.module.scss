@@ -20,10 +20,11 @@
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, auto);
   row-gap: 36px;
+  column-gap: 90px;
 }
 
 .actionContainer {
-  margin-top: 175px;
+  margin-top: 67px;
   display: flex;
   flex-direction: row;
   gap: 90px;
@@ -70,6 +71,9 @@
 
 @media (max-width: 1439px) {
   //1201
+  .actionText {
+    font-size: 67px;
+  }
 }
 
 @media (max-width: 1200px) {
@@ -97,9 +101,13 @@
     column-gap: 40px;
   }
 
-  .actionContainer {
-    margin-top: 125px;
+  .actionText {
+    font-size: 70px;
   }
+
+  // .actionContainer {
+  //   margin-top: 125px;
+  // }
 }
 
 @media (max-width: 992px) {
@@ -116,7 +124,7 @@
   .video {
     position: relative;
     top: 0;
-    left: 0;
+    left: 20%;
   }
 
   .contentContainer {
@@ -135,14 +143,11 @@
 
   .cardsContainer {
     margin-top: 47px;
-  }
-
-  .actionContainer {
-    margin-top: 75px;
+    justify-content: space-between;
   }
 
   .actionText {
-    font-size: 46px;
+    font-size: 45px;
   }
 }
 
@@ -155,7 +160,7 @@
   .video {
     position: relative;
     top: 0;
-    left: 0;
+    left: 20%;
     width: 550px;
     height: 100%;
   }
@@ -165,10 +170,11 @@
   }
 
   .cardsContainer {
-    margin: 0 auto;
+    margin: 0;
     margin-top: 47px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 32px;
   }
 
@@ -198,7 +204,7 @@
   .videoContainer {
     position: relative;
     top: 0;
-    right: 0;
+    left: -52px;
     width: 100%;
     height: 257px;
     display: flex;
@@ -212,15 +218,20 @@
   }
 
   .seoTitle {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .actionContainer {
     align-items: left;
+    width: 100%;
   }
 
   .actionText {
     align-self: start;
     font-size: 32px;
+  }
+
+  .actionButtonContainer {
+    width: 100%;
   }
 }

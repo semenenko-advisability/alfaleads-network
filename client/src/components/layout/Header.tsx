@@ -1,34 +1,86 @@
 "use client";
+import { useState, useEffect, useCallback } from "react";
 import styles from "@/styles/sections/header.module.scss";
 import { AuthButton } from "../ui/AuthButton";
 import { Burger } from "../ui/Burger";
 import Image from "next/image";
-import { useState } from "react";
 import { NavMenu } from "./NavMenu";
-import { usePathname, useRouter } from "next/navigation";
-import Cookies from "js-cookie";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { observer } from "mobx-react-lite";
+import { navMenuStore } from "@/store/navMenuStore";
+import { useTranslations } from "next-intl";
+import { AnimatePresence } from "framer-motion";
+import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 
-export const Header = () => {
-  const [hover, setHover] = useState(false);
-  const [navMenuOpen, setNavMenuOpen] = useState(false);
+export const Header = observer(() => {
+  const t = useTranslations("");
   const pathname = usePathname();
-  const router = useRouter();
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  const isNavMenuOpen = navMenuStore.isOpen;
 
   // Extract current locale from pathname
   const currentLocale = pathname.split("/")[1] || "en";
   const nextLocale = currentLocale === "en" ? "ru" : "en";
 
-  const handleLanguageSwitch = () => {
-    // Set cookie for middleware
-    Cookies.set("NEXT_LOCALE", nextLocale, { path: "/" });
-    // Replace locale in path
-    const newPath = pathname.replace(/^\/(en|ru)/, `/${nextLocale}`);
-    router.push(newPath);
-  };
+  const handleScroll = useCallback(() => {
+    if (isNavMenuOpen) {
+      setIsVisible(true);
+      return;
+    }
+
+    const currentScrollY = window.scrollY;
+    const isMobile = window.innerWidth <= 768;
+    const scrollThreshold = isMobile ? 80 : 100;
+
+    if (currentScrollY < 10) {
+      setIsVisible(true);
+    } else if (
+      currentScrollY > lastScrollY &&
+      currentScrollY > scrollThreshold
+    ) {
+      setIsVisible(false);
+    } else if (currentScrollY < lastScrollY) {
+      setIsVisible(true);
+    }
+
+    setLastScrollY(currentScrollY);
+  }, [lastScrollY, isNavMenuOpen]);
+
+  useEffect(() => {
+    if (isNavMenuOpen) {
+      setIsVisible(true);
+    }
+  }, [isNavMenuOpen]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const throttledHandleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", throttledHandleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", throttledHandleScroll);
+    };
+  }, [handleScroll]);
 
   return (
-    <header className={styles.header}>
+    <header
+      className={`${styles.header} ${
+        isVisible ? styles.visible : styles.hidden
+      }`}
+    >
       <Link href={`/${currentLocale}`} className={styles.logoContainer}>
         <Image
           src="/icons/logo.svg"
@@ -41,47 +93,25 @@ export const Header = () => {
       <nav className={styles.buttonsContainer}>
         {!pathname.includes("/form") && (
           <div className={styles.authContainer}>
-            <AuthButton text="Login" />
-            <AuthButton text="Register" />
+            <button className={styles.loginButton}>
+              {t("nav_menu_login")}
+            </button>
+            <AuthButton text={t("nav_menu_register")} />
           </div>
         )}
         <div className={styles.actionButtonsContainer}>
-          <button
-            className={styles.languageButton}
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            onClick={handleLanguageSwitch}
-            aria-label={`Switch to ${nextLocale} language`}
-          >
-            <div className={styles.languageIcon}>
-              <Image
-                src="/icons/globe-icon.svg"
-                alt=""
-                width={24}
-                height={24}
-                priority
-                className={`${styles.icon} ${
-                  !hover ? styles.visible : styles.hidden
-                }`}
-              />
-              <Image
-                src="/icons/globe-icon-hover.svg"
-                alt=""
-                width={24}
-                height={24}
-                priority
-                className={`${styles.icon} ${
-                  hover ? styles.visible : styles.hidden
-                }`}
-              />
-            </div>
-          </button>
+          <LanguageSwitcher nextLocale={nextLocale} />
 
-          <Burger isActive={false} onClick={() => setNavMenuOpen(true)} />
+          <Burger
+            isActive={isNavMenuOpen}
+            onClick={() => navMenuStore.toggleMenu(!isNavMenuOpen)}
+          />
         </div>
       </nav>
 
-      {navMenuOpen && <NavMenu closeMenu={() => setNavMenuOpen(false)} />}
+      <AnimatePresence mode="wait">
+        {isNavMenuOpen && <NavMenu />}
+      </AnimatePresence>
     </header>
   );
-};
+});

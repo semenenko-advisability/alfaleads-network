@@ -6,17 +6,31 @@ import Sparkle from "@/assets/icons/sparkle.svg";
 import Zap from "@/assets/icons/whitezap.svg";
 import ArrowUp from "@/assets/icons/arrow-up32.svg";
 import Dollar from "@/assets/icons/dollar-sign.svg";
-import Layers from '@/assets/icons/layers.svg';
-import Statistic from '@/assets/icons/chart-line.svg'
-import User from '@/assets/icons/user-round.svg'
-import Refresh from '@/assets/icons/refresh-ccw.svg'
-import Maximize from '@/assets/icons/maximize-2.svg'
-import Shield from '@/assets/icons/shield-check.svg'
-import Globe from '@/assets/icons/globe-icon.svg'
+import Layers from "@/assets/icons/layers.svg";
+import Statistic from "@/assets/icons/chart-line.svg";
+import User from "@/assets/icons/user-round.svg";
+import Refresh from "@/assets/icons/refresh-ccw.svg";
+import Maximize from "@/assets/icons/maximize-2.svg";
+import Shield from "@/assets/icons/shield-check.svg";
+import Globe from "@/assets/icons/globe.svg";
 import styles from "@/styles/ui/offerBunner.module.scss";
 
 interface OfferBunnerProps {
-  icon: "colums" | "lock" | "settings" | "sparkle" | "zap" | "arraowUp" | "dollar" | "layers" | "statistic" | "user" | "refresh" | "maximize" | "shield" | "globe";
+  icon:
+    | "colums"
+    | "lock"
+    | "settings"
+    | "sparkle"
+    | "zap"
+    | "arraowUp"
+    | "dollar"
+    | "layers"
+    | "statistic"
+    | "user"
+    | "refresh"
+    | "maximize"
+    | "shield"
+    | "globe";
   title: string;
   text: string;
 }

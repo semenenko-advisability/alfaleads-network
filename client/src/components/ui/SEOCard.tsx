@@ -10,14 +10,7 @@ export const SEOCard = ({ text }: SEOCardProps) => {
     <div className={styles.seoCard}>
       <span className={styles.dot} />
 
-      <h3 className={styles.text}>
-        {text.split("\n").map((line, idx) => (
-          <React.Fragment key={idx}>
-            {line}
-            <br />
-          </React.Fragment>
-        ))}
-      </h3>
+      <h3 className={styles.text}>{text}</h3>
     </div>
   );
 };

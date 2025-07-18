@@ -2,12 +2,19 @@ import styles from "@/styles/ui/socialMediaButton.module.scss";
 import Instagram from "@/assets/icons/instagram.svg";
 import LinkedIn from "@/assets/icons/linkedin.svg";
 import Telegram from "@/assets/icons/telegram.svg";
+import Telegram36 from "@/assets/icons/telegram36.svg";
 import Email from "@/assets/icons/email.svg";
 import Share from "@/assets/icons/share.svg";
 import { useLocale } from "next-intl";
 
 interface SocialMediaButtonProps {
-  variant: "instagram" | "telegram" | "linkedIn" | "email" | "share";
+  variant:
+    | "instagram"
+    | "telegram"
+    | "linkedIn"
+    | "email"
+    | "share"
+    | "telegram36";
   link?: string;
   opacity?: string;
   smallIcon?: boolean;
@@ -30,7 +37,7 @@ export const SocialMediaButton = ({
       url = isEn
         ? "https://www.instagram.com/alfaleads_ww?igsh=Y3VmbW4ycXdseWZz"
         : "https://www.instagram.com/alfaleads_cis?igsh=MXg4emNyMzVlazN5dA==";
-    } else if (variant === "telegram") {
+    } else if (variant === "telegram" || variant === "telegram36") {
       url = "https://t.me/alfaleads_updates";
     } else if (variant === "linkedIn") {
       url = "https://www.linkedin.com/company/alfaleads/";
@@ -57,6 +64,8 @@ export const SocialMediaButton = ({
             className={`${styles.socialMediaIcon} ${styles.telegram}`}
           />
         );
+      case "telegram36":
+        return <Telegram36 className={`${styles.socialMediaIcon}`} />;
       case "linkedIn":
         return <LinkedIn className={styles.socialMediaIcon} />;
       case "email":

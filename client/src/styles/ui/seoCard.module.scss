@@ -1,13 +1,12 @@
 @use "@/styles/variables" as *;
 
 .seoCard {
-  display: flex;
-  flex-direction: row;
+  width: 243px;
 }
 
 .dot {
   position: relative;
-  top: 7px;
+  top: 13px;
   display: block;
   width: 6px;
   height: 6px;
@@ -24,7 +23,21 @@
   color: $color-text;
 }
 
+@media (max-width: 768px) {
+  //577
+  .seoCard {
+    width: 259px;
+  }
+  .text {
+    width: 100%;
+  }
+}
+
 @media (max-width: 576px) {
+  .seoCard {
+    width: 259px;
+  }
+
   .text {
     font-size: 16px;
   }

@@ -16,3 +16,10 @@
 .active {
   background-color: #ffffff;
 }
+
+@media (max-width: 768px) {
+  //577
+  .progressDots {
+    margin-top: 21px
+  }
+}

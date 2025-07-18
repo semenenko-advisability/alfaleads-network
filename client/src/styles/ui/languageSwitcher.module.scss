@@ -1,0 +1,73 @@
+@use "@/styles/variables" as *;
+
+.buttonContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.languageButton {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px; /* добавлю padding для лучшей области наведения */
+}
+
+.languageIcon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% - 2px); /* убираю gap между кнопкой и меню */
+  left: 0;
+  min-width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  padding: 10px 0;
+  z-index: 1000; /* изменяю с -1 на 1000 для корректной работы */
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dropdownButton {
+  display: flex;
+  justify-content: center;
+  padding: 0 5px;
+  background-color: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  font-family: "RFDewi", sans-serif;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+
+  &:hover {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  &.active {
+    color: rgba(255, 255, 255, 1);
+    font-weight: 600;
+  }
+}

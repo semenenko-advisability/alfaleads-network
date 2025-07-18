@@ -13,7 +13,7 @@
 }
 
 .textContainer {
-  padding: 34px 0;
+  padding: 34px 205px 34px 0;
 }
 
 .text {
@@ -44,10 +44,22 @@
 
 @media (max-width: 1439px) {
   //1201
+
+  .textContainer {
+    padding: 34px 107px 34px 0;
+  }
 }
 
 @media (max-width: 1200px) {
   //993
+
+  .textContainer {
+    padding: 34px 0 34px 0;
+  }
+
+  .ceoCard {
+    gap: 80px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -82,7 +94,7 @@
   }
 
   .textContainer {
-    padding: 47px 20px 0 20px;
+    padding: 47px 50px 0 50px;
   }
 }
 
@@ -90,10 +102,6 @@
   .whoContainer {
     margin-top: 23px;
     margin-left: 34px;
-  }
-
-  .textContainer {
-    padding: 47px 34px 0 34px;
   }
 
   .text {

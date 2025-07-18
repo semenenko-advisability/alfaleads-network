@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .faq {
-  margin: 203px 76px 0 76px;
+  margin: 203px 16px 0 16px;
 }
 
 .contentContainer {
@@ -46,12 +46,14 @@
   //1201
 
   .faqFooter {
-    margin: 90px 0 0 60px;
+    justify-content: center;
+    margin: 90px 0 0 0;
   }
 }
 
 @media (max-width: 1200px) {
   //993
+
   .faqFooter {
     margin: 90px 0 0 0;
     gap: 84px;
@@ -60,31 +62,42 @@
 
 @media (max-width: 992px) {
   //769
+
+  .faqFooterText {
+    width: 450px;
+    font-size: 63px;
+  }
+
+  .faqFooter {
+    margin: 90px 0 0 0;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
   .contentContainer {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 20px;
   }
 
   .faqFooter {
     flex-direction: column;
-    align-items: end;
+    align-items: start;
     gap: 30px;
   }
 
   .faqFooterText {
     align-self: start;
   }
-}
 
-@media (max-width: 768px) {
-  //577
   .faq {
     margin: 147px 16px 0 16px;
   }
 
   .faqFooterText {
-    font-size: 32px;
+    font-size: 46px;
     font-weight: 600;
   }
 
@@ -97,5 +110,10 @@
 @media (max-width: 576px) {
   .faqFooter {
     margin: 60px 0 0 0;
+  }
+
+  .faqFooterText {
+    font-size: 32px;
+    font-weight: 600;
   }
 }

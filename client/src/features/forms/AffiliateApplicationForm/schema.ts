@@ -14,14 +14,15 @@ export const createAffiliateApplicationFormSchema = (
     password: z
       .string()
       .min(6, { message: t("validation_password_min_length") }),
-    country: z.string().min(1, { message: t("validation_country_required") }),
     messengers: z
-      .array(z.string())
-      .min(1, { message: t("validation_messenger_required") }),
+      .string()
+      .min(1, { message: t("validation_messenger_required") })
+      .regex(/^[^,;\/\|\+\-\(\)\[\]]+$/, {
+        message: t("validation_messenger_single_only"),
+      }),
     username: z
-      .array(
-        z.string().regex(/^@.+/, { message: t("validation_username_format") })
-      )
+      .string()
+      .regex(/^@.+/, { message: t("validation_username_format") })
       .min(1, { message: t("validation_username_required") }),
     experience: z.string().optional(),
     cannotAccessStats: z.boolean().optional(),

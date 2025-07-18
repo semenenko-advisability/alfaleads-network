@@ -1,14 +1,14 @@
 @use "@/styles/variables" as *;
 
 .affiliatesPage {
-  margin: 220px 208px 0 138px;
+  margin: 220px 16px 0 138px;
 }
 
 .contentContainer {
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
-  column-gap: 140px;
+  column-gap: 4px;
   row-gap: 47px;
 }
 
@@ -18,6 +18,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+  min-width: 809px;
 }
 
 .actionTextContainer {
@@ -63,15 +64,15 @@
   //1201
 
   .contentContainer {
-    column-gap: 100px;
+    column-gap: 4px;
   }
 
   .affiliatesPage {
-    margin: 220px 105px 0 105px;
+    margin: 220px 16px 0 105px;
   }
 
   .title {
-    font-size: 70px;
+    font-size: 67px;
   }
 
   .readyText {
@@ -82,21 +83,9 @@
 @media (max-width: 1200px) {
   //993
 
-  .contentContainer {
-    column-gap: 39px;
-  }
-
   .affiliatesPage {
-    margin: 220px 65px 0 65px;
+    margin: 180px 16px 0 65px;
   }
-
-  .title {
-    font-size: 63px;
-  }
-}
-
-@media (max-width: 992px) {
-  //769
 
   .contentContainer {
     display: flex;
@@ -118,13 +107,30 @@
   .buttonContainer {
     margin-top: 30px;
   }
+
+  .title {
+    font-size: 63px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .affiliatesPage {
+    margin: 160px 16px 0 65px;
+  }
+
+  .title {
+    width: fit-content;
+    font-size: 55px;
+  }
 }
 
 @media (max-width: 768px) {
   //577
 
   .affiliatesPage {
-    margin: 160px 16px 0 16px;
+    margin: 125px 16px 0 16px;
   }
 
   .title {
@@ -133,10 +139,6 @@
 }
 
 @media (max-width: 576px) {
-  .affiliatesPage {
-    margin: 125px 16px 0 16px;
-  }
-
   .title {
     font-size: 28px;
   }

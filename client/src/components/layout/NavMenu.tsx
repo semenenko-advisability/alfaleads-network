@@ -1,60 +1,141 @@
+"use client";
 import { createPortal } from "react-dom";
 import { NavButton } from "../ui/NavButton";
+import { RegisterNavButton } from "../ui/RegisterNavButton";
 import { SocialMediaButton } from "../ui/SocialMediaButton";
 import Image from "next/image";
 import styles from "@/styles/navMenu.module.scss";
 import { Burger } from "../ui/Burger";
+import { observer } from "mobx-react-lite";
+import { navMenuStore } from "@/store/navMenuStore";
+import { useTranslations } from "next-intl";
+import { motion } from "framer-motion";
+import { useEffect } from "react";
 
-interface NavMenuProps {
-  closeMenu: () => void;
-}
-
-export const NavMenu = ({ closeMenu }: NavMenuProps) => {
+export const NavMenu = observer(() => {
+  const t = useTranslations("");
   const modalRoot = document.getElementById("modal");
   if (!modalRoot) return null;
 
+  const isNavMenuOpen = navMenuStore.isOpen;
+
+  useEffect(() => {
+    if (isNavMenuOpen) {
+      const scrollY = window.scrollY;
+
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = "100%";
+
+      return () => {
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.width = "";
+
+        window.scrollTo(0, scrollY);
+      };
+    }
+  }, [isNavMenuOpen]);
+
+  const handleCloseMenu = () => {
+    navMenuStore.toggleMenu(false);
+  };
+
   return createPortal(
-    <nav className={styles.navMenuWrapper}>
-      <div className={styles.navMenu}>
-        <div className={styles.mobile_navMenuHeader}>
-          <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
-        </div>
+    <motion.div
+      key="nav-menu"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        zIndex: 9999,
+      }}
+    >
+      <div className={styles.overlay} onClick={handleCloseMenu} />
 
-        <div className={styles.navButtons}>
-          <NavButton text="Affiliates" position="navMenu" link="/affiliates" />
-          <NavButton
-            text="Advertisers"
-            position="navMenu"
-            link="/advertisers"
-          />
-          <NavButton text="FAQ" position="navMenu" link="/faq" />
-          <NavButton text="Blog" position="navMenu" link="/blog" />
-          <NavButton text="Careers" position="navMenu" link="https://alfaleadsgroup.com/career/" />
-        </div>
+      <motion.nav
+        className={styles.navMenuWrapper}
+        initial={{ opacity: 0, y: -20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -20, scale: 0.95 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+      >
+        <div className={styles.navMenu}>
+          <div className={styles.mobile_navMenuHeader}>
+            <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
+          </div>
 
-        <div className={styles.mobile_navButtonsContainer}>
-          <NavButton text="Log in" position="footer" link="" />
-          <NavButton text="Register" position="footer" link="" />
+          <div className={styles.navButtons}>
+            <NavButton
+              text={t("nav_menu_affiliates")}
+              position="navMenu"
+              link="/affiliates"
+            />
+            <NavButton
+              text={t("nav_menu_advertisers")}
+              position="navMenu"
+              link="/advertisers"
+            />
+            <NavButton
+              text={t("nav_menu_faq")}
+              position="navMenu"
+              link="/faq"
+            />
+            <NavButton
+              text={t("nav_menu_blog")}
+              position="navMenu"
+              link="/blog"
+            />
+            <NavButton
+              text={t("nav_menu_careers")}
+              position="navMenu"
+              link="https://alfaleadsgroup.com/career/"
+            />
+          </div>
 
-          <NavButton
-            text="[ General inquiries ]"
-            position="footer"
-            link=""
-            dark
-          />
-          <NavButton text="support@alfaleads.net" position="footer" link="mailto:support@alfaleads.net" />
-        </div>
+          <div className={styles.mobile_navButtonsContainer}>
+            <NavButton text={t("nav_menu_login")} position="footer" link="" />
 
-        <div className={styles.socialButtonsContainer}>
-          <SocialMediaButton variant="instagram" opacity="100%" />
-          <SocialMediaButton variant="telegram" opacity="100%" />
-        </div>
+            <RegisterNavButton
+              text={t("nav_menu_register")}
+              position="footer"
+            />
 
-        <div className={styles.mobile_burgerContainer}>
-          <Burger isActive={true} onClick={() => {}} />
+            <NavButton
+              text={`[ ${t("nav_menu_general_inquiries")} ]`}
+              position="footer"
+              link="#"
+              dark
+            />
+            <NavButton
+              text="support@alfaleads.net"
+              position="footer"
+              link="mailto:support@alfaleads.net"
+            />
+          </div>
+
+          <div className={styles.socialButtonsContainer}>
+            <SocialMediaButton variant="instagram" opacity="100%" />
+            <SocialMediaButton variant="linkedIn" opacity="100%" />
+            <SocialMediaButton variant="telegram36" opacity="100%" />
+          </div>
+
+          <div className={styles.mobile_burgerContainer}>
+            <Burger isActive={isNavMenuOpen} onClick={handleCloseMenu} />
+          </div>
         </div>
-      </div>
-    </nav>,
+      </motion.nav>
+    </motion.div>,
     modalRoot
   );
-};
+});

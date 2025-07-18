@@ -1,12 +1,22 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #03030350;
+  z-index: 9999;
+}
+
 .navMenuWrapper {
   position: fixed;
-  top: 62px;
-  right: 0;
-  width: 740px;
-  height: 590px;
-  padding: 21px 20px;
+  top: 43px;
+  right: 15px;
+  width: 700px;
+  height: 550px;
+  padding: 0;
   background-color: transparent;
-  z-index: 1000;
+  z-index: 10000;
 }
 
 .navMenu {
@@ -15,10 +25,10 @@
   box-sizing: border-box;
   background-color: #030303;
   border-radius: 5px;
-  padding: 15px 144px 20px 20px;
-  z-index: 1000;
+  padding: 15px 144px 36px 23px;
+  z-index: 10000;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: space-between;
 }
 
@@ -47,7 +57,11 @@
 }
 
 .mobile_burgerContainer {
-  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10001;
+  display: block;
 }
 
 @media (max-width: 992px) {
@@ -69,15 +83,27 @@
     padding: 15px 17px 20px 17px;
     display: flex;
     flex-direction: column;
-    justify-content: inherit;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .mobile_navMenuHeader {
     display: block;
+    flex-shrink: 0;
+    margin-bottom: 20px;
   }
 
   .navButtons {
     margin-top: 53px;
+    flex-shrink: 0;
   }
 
   .mobile_navButtonsContainer {
@@ -88,17 +114,46 @@
     column-gap: 20px;
     row-gap: 13px;
     justify-items: start;
+    flex-shrink: 0;
   }
 
   .socialButtonsContainer {
     margin-top: 39px;
+    flex-shrink: 0;
+    margin-bottom: 40px;
   }
 
   .mobile_burgerContainer {
     display: block;
     position: absolute;
-    top: 18px;
+    top: 32px;
     right: 16px;
-    z-index: 1000;
+    z-index: 10001;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .navMenu {
+    padding: 15px 20px 30px 20px;
+  }
+
+  .navButtons {
+    margin-top: 40px;
+  }
+
+  .mobile_navButtonsContainer {
+    margin-top: 40px;
+  }
+
+  .socialButtonsContainer {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  .mobile_navButtonsContainer {
+    column-gap: 4px;
   }
 }

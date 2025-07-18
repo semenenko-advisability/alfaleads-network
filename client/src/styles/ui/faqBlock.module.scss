@@ -6,7 +6,7 @@
 }
 
 .titleAndIconButton {
-  padding: 24px 17px 32px 17px;
+  padding: 24px 0 32px 0;
   position: relative;
   display: flex;
   flex-direction: row;
@@ -20,14 +20,18 @@
   user-select: none;
   -webkit-user-select: none;
   -ms-user-select: none;
+  transition: padding 0.3s ease-out;
 }
 
 .open {
+  transition: padding 0.3s ease-out;
+  padding: 24px 17px 32px 17px;
   background-color: $color-pink;
 }
 
 .title {
-  padding-left: 20px;
+  // padding-left: 20px;
+  padding-right: 70px;
   text-align: left;
   font-size: 24px;
   font-weight: 400;
@@ -101,10 +105,17 @@
   //577
 
   .titleAndIconButton {
-    padding: 20px 16px 25px 0;
+    padding: 20px 0 25px 0;
+  }
+
+  .open {
+    transition: padding 0.3s ease-out;
+    padding: 20px 17px 25px 17px;
+    background-color: $color-pink;
   }
 
   .title {
+    padding-right: 40px;
     font-size: 21px;
     line-height: 120%;
   }
@@ -123,7 +134,6 @@
   }
 
   .title {
-    width: 269px;
     font-size: 18px;
     line-height: 100%;
   }

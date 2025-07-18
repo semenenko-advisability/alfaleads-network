@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
-  column-gap: 180px;
+  column-gap: 190px;
 }
 
 .title {
@@ -20,9 +20,9 @@
   margin-top: 72px;
   padding-bottom: 167px;
   display: grid;
-  grid-template-columns: repeat(2, 404px);
+  grid-template-columns: repeat(2, 383px);
   grid-template-rows: repeat(3, auto);
-  column-gap: 70px;
+  column-gap: 178px;
   row-gap: 38px;
   grid-column: 1/2;
 }
@@ -48,16 +48,16 @@
 @media (max-width: 1439px) {
   //1201
   .workWithUs {
-    column-gap: 90px;
+    column-gap: 130px;
   }
 
   .cardsContainer {
     margin-top: 72px;
     padding-bottom: 167px;
     display: grid;
-    grid-template-columns: repeat(2, 304px);
+    grid-template-columns: repeat(2, 383px);
     grid-template-rows: repeat(3, auto);
-    column-gap: 50px;
+    column-gap: 80px;
     row-gap: 38px;
     grid-column: 1/2;
   }
@@ -74,7 +74,7 @@
     margin-top: 72px;
     padding-bottom: 167px;
     display: grid;
-    grid-template-columns: repeat(2, 234px);
+    grid-template-columns: repeat(2, 292px);
     grid-template-rows: repeat(3, auto);
     column-gap: 50px;
     row-gap: 38px;

@@ -1,5 +1,5 @@
-import { getCountryOptions } from "@/constants/countries";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { getMessengers } from "@/constants/messengers";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
@@ -12,10 +12,14 @@ interface StepOneProps {
 }
 
 export const StepOne = ({ control }: StepOneProps) => {
-  const locale = useLocale();
   const t = useTranslations();
-  const countryOptions = getCountryOptions(locale);
+  const [isCustomMessenger, setIsCustomMessenger] = useState(false);
+
   const messengers = getMessengers(t);
+  const messengersWithCustomOption = [
+    ...messengers,
+    { value: "__add_custom__", label: t("messenger_add_custom") },
+  ];
 
   return (
     <>
@@ -88,34 +92,38 @@ export const StepOne = ({ control }: StepOneProps) => {
 
       <Controller
         control={control}
-        name="country"
-        render={({ field, fieldState }) => (
-          <Select
-            label={t("form_country")}
-            placeholder={t("form_country_placeholder")}
-            value={field.value}
-            onChange={field.onChange}
-            options={countryOptions}
-            errorMessage={fieldState.error?.message}
-            required
-          />
-        )}
-      />
-
-      <Controller
-        control={control}
         name="messengers"
         render={({ field, fieldState }) => (
-          <Select
-            label={t("form_messengers")}
-            placeholder={t("form_messengers_placeholder")}
-            value={field.value}
-            onChange={field.onChange}
-            options={messengers}
-            errorMessage={fieldState.error?.message}
-            isMultiple
-            required
-          />
+          <>
+            {!isCustomMessenger ? (
+              <Select
+                label={t("form_messengers")}
+                placeholder={t("form_messengers_placeholder")}
+                value={field.value}
+                onChange={(value) => {
+                  if (value === "__add_custom__") {
+                    setIsCustomMessenger(true);
+                    field.onChange("");
+                  } else {
+                    field.onChange(value);
+                  }
+                }}
+                options={messengersWithCustomOption}
+                errorMessage={fieldState.error?.message}
+                required
+              />
+            ) : (
+              <Input
+                type="text"
+                label={t("form_messengers")}
+                placeholder={t("form_messengers_custom_placeholder")}
+                value={field.value}
+                onChange={field.onChange}
+                errorMessage={fieldState.error?.message}
+                required
+              />
+            )}
+          </>
         )}
       />
 
@@ -123,19 +131,13 @@ export const StepOne = ({ control }: StepOneProps) => {
         control={control}
         name="username"
         render={({ field, fieldState }) => (
-          <Select
+          <Input
+            type="text"
             label={t("form_username")}
             placeholder={t("form_username_placeholder")}
             value={field.value}
             onChange={field.onChange}
-            options={[]}
             errorMessage={fieldState.error?.message}
-            isMultiple
-            allowCustomInput
-            customInputValidator={(value) =>
-              value.startsWith("@") && value.length > 1
-            }
-            showTagsBelow
             required
           />
         )}

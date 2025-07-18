@@ -1,6 +1,4 @@
 "use client";
-import styles from "@/styles/page.module.scss";
-
 import { GoUpButton } from "@/components/ui/GoUpButton";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { About } from "@/components/layout/mainPage/About";
@@ -17,6 +15,7 @@ import { FutureEvents } from "@/components/layout/mainPage/FutureEvents";
 import { MediaPartners } from "@/components/layout/mainPage/MediaPartners";
 import { WhatsNew } from "@/components/layout/mainPage/WhatsNew";
 import { Main } from "@/components/layout/mainPage/Main";
+import styles from "@/styles/page.module.scss";
 
 export default function Home() {
   return (

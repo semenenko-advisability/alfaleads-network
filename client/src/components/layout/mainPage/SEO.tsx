@@ -2,9 +2,11 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { SEOCard } from "@/components/ui/SEOCard";
 import styles from "@/styles/sections/mainPage/seo.module.scss";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 export const SEO = () => {
   const t = useTranslations();
+  const router = useRouter();
 
   return (
     <section className={styles.seo}>
@@ -42,8 +44,10 @@ export const SEO = () => {
         <div className={styles.actionButtonContainer}>
           <ActionButton
             text={t("affiliates")}
-            onClick={() => {}}
-            width="328px"
+            onClick={() => {
+              router.push("/affiliates");
+            }}
+            width="100%"
           />
         </div>
       </div>

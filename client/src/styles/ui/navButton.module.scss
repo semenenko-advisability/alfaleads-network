@@ -33,3 +33,11 @@
     border-bottom: 1px solid #7e7e7e;
   }
 }
+
+@media (max-width: 576px) {
+  .navButton {
+    &_navMenu {
+      font-size: 45px;
+    }
+  }
+}

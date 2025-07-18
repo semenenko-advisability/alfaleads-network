@@ -1,6 +1,9 @@
 @use "@/styles/variables" as *;
 
 .burger {
+  position: relative;
+  top: 4px;
+  right: 0;
   width: 24px;
   height: 24px;
   display: flex;
@@ -11,11 +14,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  z-index: 2000;
 }
 
 .burger span {
   display: block;
-  height: 2px;
+  height: 1px;
   width: 18px;
   background: $color-text;
   border-radius: 2px;
@@ -29,7 +33,7 @@
 }
 
 .burger.active span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 
 .burger.active span:nth-child(2) {

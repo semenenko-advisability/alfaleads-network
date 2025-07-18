@@ -39,12 +39,12 @@ export const WordFromCEO = () => {
           >
             <SwiperSlide>
               <CEOCardImage imagePath="/images/JuliaGerlein.png" />
-              <CEOCardName text={t("ceo_2_name")} />
+              <CEOCardName text={t("ceo_2_name")} position="CEO Alfaleads Network" />
             </SwiperSlide>
 
             <SwiperSlide>
               <CEOCardImage imagePath="/images/RomanManuylov.png" />
-              <CEOCardName text={t("ceo_1_name")} />
+              <CEOCardName text={t("ceo_1_name")} position="CEO Alfaleads Group" />
             </SwiperSlide>
           </Swiper>
 
@@ -121,6 +121,7 @@ export const WordFromCEO = () => {
                   </>
                 }
                 who={t("ceo_2_name")}
+                position="CEO Alfaleads Network"
               />
             </SwiperSlide>
             <SwiperSlide>
@@ -137,6 +138,7 @@ export const WordFromCEO = () => {
                   </>
                 }
                 who={t("ceo_1_name")}
+                position="CEO Alfaleads Group"
               />
             </SwiperSlide>
           </Swiper>

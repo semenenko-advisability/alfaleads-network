@@ -6,9 +6,10 @@ interface CEOCardProps {
   imagePath: string;
   text: React.ReactNode;
   who: string;
+  position: string;
 }
 
-export const CEOCard = ({ imagePath, text, who }: CEOCardProps) => {
+export const CEOCard = ({ imagePath, text, who, position }: CEOCardProps) => {
   return (
     <div className={styles.ceoCard}>
       <div className={styles.imageContainer}>
@@ -20,7 +21,7 @@ export const CEOCard = ({ imagePath, text, who }: CEOCardProps) => {
 
         <div className={styles.whoContainer}>
           <p className={styles.who}>{who}</p>
-          <p className={styles.position}>CEO Alfaleads Network</p>
+          <p className={styles.position}>{position}</p>
         </div>
       </div>
     </div>
@@ -35,11 +36,11 @@ export const CEOCardImage = ({ imagePath }: { imagePath: string }) => {
   );
 };
 
-export const CEOCardName = ({ text }: { text: React.ReactNode }) => {
+export const CEOCardName = ({ text, position }: { text: React.ReactNode, position: string }) => {
   return (
     <div className={styles.whoContainer}>
       <p className={styles.who}>{text}</p>
-      <p className={styles.position}>CEO Alfaleads Network</p>
+      <p className={styles.position}>{position}</p>
     </div>
   );
 };

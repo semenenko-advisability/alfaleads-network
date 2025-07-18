@@ -119,9 +119,9 @@ export const Main = () => {
 
           <StatisticBanner count="5000+" text={t("offers_worldwide")} />
 
-          <StatisticBanner count="220%" text={t("average_growth")} />
+          <StatisticBanner count="220" text={t("average_growth")} percentage />
 
-          <StatisticBanner count="60%" text={t("traffic_from_seo")} />
+          <StatisticBanner count="60" text={t("traffic_from_seo")} percentage />
         </div>
 
         <div

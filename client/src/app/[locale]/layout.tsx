@@ -2,10 +2,10 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CookieCard } from "@/components/ui/CookieCard";
 import { ReactQueryProvider } from "../providers/ReactQueryProvider";
-import {routing} from '@/i18n/routing';
+import { routing } from "@/i18n/routing";
 import "@/styles/global.scss";
-
 
 export default async function RootLayout({
   children,
@@ -28,6 +28,7 @@ export default async function RootLayout({
             <Header />
             {children}
             <Footer />
+            <CookieCard />
           </ReactQueryProvider>
         </NextIntlClientProvider>
         <div id="modal" />
