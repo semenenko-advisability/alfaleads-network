@@ -12,7 +12,9 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "export-data": "node scripts/export-data.js",
+    "import-data": "node scripts/import-data.js"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.17.0",
