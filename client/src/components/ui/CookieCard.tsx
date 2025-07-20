@@ -5,11 +5,13 @@ import { useTranslations, useLocale } from "next-intl";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCookieConsent } from "@/hooks/useCookieConsent";
+import { cookiesModalStore } from "@/store/cookiesModal";
+import { observer } from "mobx-react-lite";
 
-export const CookieCard = () => {
+export const CookieCard = observer(() => {
   const t = useTranslations("");
   const locale = useLocale();
-  const [showCard, setShowCard] = useState(false);
+  const { isOpen, toggleModal } = cookiesModalStore;
   const [mounted, setMounted] = useState(false);
   const { hasChoice, acceptCookies, declineCookies } = useCookieConsent();
 
@@ -18,14 +20,14 @@ export const CookieCard = () => {
 
     if (!hasChoice) {
       setTimeout(() => {
-        setShowCard(true);
+        toggleModal(true);
       }, 1000);
     }
   }, [hasChoice]);
 
   const handleAccept = () => {
     acceptCookies();
-    setShowCard(false);
+    toggleModal(false);
 
     // Можно добавить логику для включения аналитики
     // Example: gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -34,7 +36,7 @@ export const CookieCard = () => {
 
   const handleDecline = () => {
     declineCookies();
-    setShowCard(false);
+    toggleModal(false);
 
     // Логика для отключения аналитики
     // Example: gtag('consent', 'update', { analytics_storage: 'denied' });
@@ -58,7 +60,7 @@ export const CookieCard = () => {
 
   return createPortal(
     <AnimatePresence>
-      {showCard && (
+      {isOpen && (
         <motion.div
           className={styles.cookieCard}
           initial={{ y: 100, opacity: 0 }}
@@ -94,4 +96,4 @@ export const CookieCard = () => {
     </AnimatePresence>,
     modalRoot
   );
-};
+})

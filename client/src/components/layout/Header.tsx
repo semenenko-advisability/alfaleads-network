@@ -105,6 +105,7 @@ export const Header = observer(() => {
           <Burger
             isActive={isNavMenuOpen}
             onClick={() => navMenuStore.toggleMenu(!isNavMenuOpen)}
+            
           />
         </div>
       </nav>

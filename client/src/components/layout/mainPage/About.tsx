@@ -2,13 +2,19 @@ import ZAP from "@/assets/icons/zap.svg";
 import { ActionButton } from "@/components/ui/ActionButton";
 import styles from "@/styles/sections/mainPage/about.module.scss";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import React from "react";
 
 export const About = () => {
   const t = useTranslations();
   return (
     <section className={styles.about}>
-      <button className={styles.poweredByButton}>
+      <button
+        className={styles.poweredByButton}
+        onClick={() => {
+          window.open("https://alfaleadsgroup.com", "_blank");
+        }}
+      >
         <ZAP />
         {t("about_powered_by")}
       </button>
@@ -20,12 +26,12 @@ export const About = () => {
 
       <div className={styles.aboutContainer}>
         <div className={styles.actionButtonsContainer}>
-          <ActionButton text={t("affiliates")} onClick={() => {}} />
-          <ActionButton
-            text={t("advertisers")}
-            onClick={() => {}}
-            secondaryColor
-          />
+          <Link href="/affiliates" passHref>
+            <ActionButton text={t("affiliates")} />
+          </Link>
+          <Link href="/advertisers" passHref>
+            <ActionButton text={t("advertisers")} secondaryColor />
+          </Link>
         </div>
 
         <span className={styles.aboutSourcesContainer}>
@@ -34,12 +40,12 @@ export const About = () => {
         </span>
 
         <div className={styles.mobile_actionButtonsContainer}>
-          <ActionButton text={t("affiliates")} onClick={() => {}} />
-          <ActionButton
-            text={t("advertisers")}
-            onClick={() => {}}
-            secondaryColor
-          />
+          <Link href="/affiliates" passHref>
+            <ActionButton text={t("affiliates")} />
+          </Link>
+          <Link href="/advertisers" passHref>
+            <ActionButton text={t("advertisers")} secondaryColor />
+          </Link>
         </div>
       </div>
     </section>

@@ -5,8 +5,8 @@ import { getSTEPS } from "@/constants/registration";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/affiliatesPage/registration.module.scss";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Link from "next/link";
 
 export const Registration = () => {
   const isTablet = useMediaQuery("(max-width: 1200px)");
@@ -14,8 +14,6 @@ export const Registration = () => {
   const t = useTranslations();
 
   const [activeStep, setActiveStep] = useState(0);
-
-  const router = useRouter();
 
   const handleNext = () => {
     if (activeStep < 2) setActiveStep(activeStep + 1);
@@ -53,11 +51,9 @@ export const Registration = () => {
             ))}
         </h2>
         <div className={styles.buttonContainer}>
-          <ActionButton
-            text={t("registration_button")}
-            width="100%"
-            onClick={() => router.push("/affiliates/form")}
-          />
+          <Link href="/affiliates/form" passHref>
+            <ActionButton text={t("registration_button")} width="100%" />
+          </Link>
         </div>
       </div>
 

@@ -210,11 +210,13 @@ export const Form = observer(() => {
         )}
       </div>
 
-      <FormProgressBar currentStep={currentStep} totalSteps={totalSteps} />
+      <div className={styles.progressBarContainer}>
+        <FormProgressBar currentStep={currentStep} totalSteps={totalSteps} />
 
-      <div className={styles.extraFeaturesContainer}>
-        {currentStep > 1 && <GoBackButton onClick={prevStep} />}
-        <FormStepCounter currentStep={currentStep} totalSteps={totalSteps} />
+        <div className={styles.extraFeaturesContainer}>
+          {currentStep > 1 && <GoBackButton onClick={prevStep} />}
+          <FormStepCounter currentStep={currentStep} totalSteps={totalSteps} />
+        </div>
       </div>
     </form>
   );

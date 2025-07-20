@@ -5,13 +5,12 @@ import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
-import { useRouter } from "next/navigation";
 import { SkeletonBlogPage } from "../blogPage/SkeletonBlogPage";
+import Link from "next/link";
 
 export const WhatsNew = () => {
   const t = useTranslations();
   const locale = useLocale();
-  const router = useRouter();
   const {
     data: articles,
     isLoading,
@@ -50,15 +49,12 @@ export const WhatsNew = () => {
             {t("whats_new_start_earning")} {t("whats_new_today")}
           </h3>
           <div className={styles.actionButtonsContainer}>
-            <ActionButton
-              text={t("affiliates")}
-              onClick={() => router.push("/affiliates")}
-            />
-            <ActionButton
-              text={t("advertisers")}
-              onClick={() => router.push("/advertisers")}
-              secondaryColor
-            />
+            <Link href="/affiliates" passHref>
+              <ActionButton text={t("affiliates")} />
+            </Link>
+            <Link href="/advertisers" passHref>
+              <ActionButton text={t("advertisers")} secondaryColor />
+            </Link>
           </div>
         </div>
       </div>

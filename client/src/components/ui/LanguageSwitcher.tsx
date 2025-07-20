@@ -2,8 +2,10 @@
 import Image from "next/image";
 import styles from "@/styles/ui/languageSwitcher.module.scss";
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Cookies from "js-cookie";
+import Link from "next/link";
+import { useLocale } from "next-intl";
 
 interface LanguageSwitcherProps {
   nextLocale: string;
@@ -13,18 +15,16 @@ export const LanguageSwitcher = ({ nextLocale }: LanguageSwitcherProps) => {
   const [hover, setHover] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
+  const currentLocale = useLocale();
 
-  // Определяем текущий locale
-  const currentLocale = pathname.split("/")[1] || "en";
+  const getLocalizedPath = (locale: string) => {
+    return pathname.startsWith(`/${currentLocale}`)
+      ? `/${locale}${pathname.substring(`/${currentLocale}`.length)}`
+      : `/${locale}${pathname}`;
+  };
 
-  const switchToLanguage = (locale: string) => {
-    // Устанавливаем cookie для middleware
+  const handleLanguageChange = (locale: string) => {
     Cookies.set("NEXT_LOCALE", locale, { path: "/" });
-    // Заменяем locale в пути
-    const newPath = pathname.replace(/^\/(en|ru)/, `/${locale}`);
-    router.push(newPath);
-    // Закрываем меню
     setIsMenuOpen(false);
     setHover(false);
   };
@@ -70,22 +70,26 @@ export const LanguageSwitcher = ({ nextLocale }: LanguageSwitcherProps) => {
       </button>
       {isMenuOpen && (
         <div className={styles.dropdownMenu}>
-          <button
-            className={`${styles.dropdownButton} ${
-              currentLocale === "en" ? styles.active : ""
-            }`}
-            onClick={() => switchToLanguage("en")}
-          >
-            EN
-          </button>
-          <button
-            className={`${styles.dropdownButton} ${
-              currentLocale === "ru" ? styles.active : ""
-            }`}
-            onClick={() => switchToLanguage("ru")}
-          >
-            RU
-          </button>
+          <Link href={getLocalizedPath("en")}>
+            <button
+              className={`${styles.dropdownButton} ${
+                currentLocale === "en" ? styles.active : ""
+              }`}
+              onClick={() => handleLanguageChange("en")}
+            >
+              EN
+            </button>
+          </Link>
+          <Link href={getLocalizedPath("ru")}>
+            <button
+              className={`${styles.dropdownButton} ${
+                currentLocale === "ru" ? styles.active : ""
+              }`}
+              onClick={() => handleLanguageChange("ru")}
+            >
+              RU
+            </button>
+          </Link>
         </div>
       )}
     </div>

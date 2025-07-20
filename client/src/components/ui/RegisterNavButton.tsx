@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import styles from "@/styles/ui/registerNavButton.module.scss";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
+import Link from "next/link";
 
 interface RegisterNavButtonProps {
   text: string;
@@ -16,17 +16,10 @@ export const RegisterNavButton = observer(
   ({ text, position, dark }: RegisterNavButtonProps) => {
     const t = useTranslations("");
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const router = useRouter();
 
     const isNavMenuOpen = navMenuStore.isOpen;
 
-    const handleAffiliatesForm = () => {
-      router.push("/affiliates/form");
-      navMenuStore.toggleMenu(!isNavMenuOpen);
-    };
-
-    const handleAdvertisersForm = () => {
-      router.push("/advertisers/form");
+    const handleLinkClick = () => {
       navMenuStore.toggleMenu(!isNavMenuOpen);
     };
 
@@ -46,18 +39,22 @@ export const RegisterNavButton = observer(
 
         {isMenuOpen && (
           <div className={styles.dropdownMenu}>
-            <button
-              className={styles.dropdownButton}
-              onClick={handleAffiliatesForm}
-            >
-              {t("nav_menu_affiliates")}
-            </button>
-            <button
-              className={styles.dropdownButton}
-              onClick={handleAdvertisersForm}
-            >
-              {t("nav_menu_advertisers")}
-            </button>
+            <Link href="/affiliates/form">
+              <button
+                className={styles.dropdownButton}
+                onClick={handleLinkClick}
+              >
+                {t("nav_menu_affiliates")}
+              </button>
+            </Link>
+            <Link href="/advertisers/form">
+              <button
+                className={styles.dropdownButton}
+                onClick={handleLinkClick}
+              >
+                {t("nav_menu_advertisers")}
+              </button>
+            </Link>
           </div>
         )}
       </div>

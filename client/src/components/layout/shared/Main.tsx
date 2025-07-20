@@ -4,9 +4,10 @@ import ArrowRightSmall from "@/assets/icons/arrow-right-16.svg";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/shared/main.module.scss";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import React from "react";
+import Link from "next/link";
 
 interface MainProps {
   title: string;
@@ -24,17 +25,12 @@ export const Main = ({
   buttonText,
 }: MainProps) => {
   const isMobile = useMediaQuery("(max-width: 576px)");
-  const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations();
 
-  const handleActionClick = () => {
-    if (pathname.includes("/affiliates")) {
-      router.push("/affiliates/form");
-    } else {
-      router.push("/advertisers/form");
-    }
-  };
+  const formLink = pathname.includes("/affiliates")
+    ? "/affiliates/form"
+    : "/advertisers/form";
 
   return (
     <section className={styles.affiliatesPage}>
@@ -69,11 +65,12 @@ export const Main = ({
             </div>
 
             <div className={styles.buttonContainer}>
-              <ActionButton
-                text={buttonText || t("affiliates_main_button")}
-                width="100%"
-                onClick={handleActionClick}
-              />
+              <Link href={formLink} passHref>
+                <ActionButton
+                  text={buttonText || t("affiliates_main_button")}
+                  width="100%"
+                />
+              </Link>
             </div>
           </>
         )}

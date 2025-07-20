@@ -155,6 +155,7 @@ export const Footer = () => {
                       position="footer"
                       link={getDocumentLink("cookies")}
                       dark
+                      manageCookies
                     />
                   </li>
                   <li>
@@ -290,6 +291,7 @@ export const Footer = () => {
                         position="footer"
                         link={getDocumentLink("cookies")}
                         dark
+                        manageCookies
                       />
                     </li>
                   </ul>
