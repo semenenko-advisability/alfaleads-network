@@ -33,6 +33,7 @@ export const SEO = () => {
           <div className={styles.videoContainer}>
             <video autoPlay muted loop playsInline className={styles.video}>
               <source src="/videos/loop.webm" type="video/webm" />
+              <source src="/videos/loop.mp4" type="video/mp4" />
               {t("video_not_supported")}
             </video>
           </div>

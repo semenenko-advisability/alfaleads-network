@@ -35,6 +35,7 @@ export const WorkWithUs = () => {
       <div className={styles.videoContainer}>
         <video autoPlay muted loop playsInline className={styles.video}>
           <source src="/videos/waves.webm" type="video/webm" />
+          <source src="/videos/waves.mp4" type="video/mp4" />
           {t("video_not_supported")}
         </video>
       </div>

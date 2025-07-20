@@ -17,6 +17,7 @@ export const Main = () => {
       <div className={styles.bgVideoContainer}>
         <video autoPlay muted loop playsInline className={styles.bgVideo}>
           <source src="/videos/waves.webm" type="video/webm" />
+          <source src="/videos/waves.mp4" type="video/mp4" />
           {t("video_not_supported")}
         </video>
       </div>
