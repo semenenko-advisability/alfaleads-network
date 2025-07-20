@@ -34,7 +34,13 @@ export const Testimonials = () => {
   const rightProgress = (activeIndex + 1) * step;
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className={styles.testimonialsLoading}>
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div key={index} className={styles.testimonialsLoading_item} />
+        ))}
+      </div>
+    );
   }
 
   if (error) {

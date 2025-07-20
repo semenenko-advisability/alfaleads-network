@@ -22,11 +22,11 @@ export const Partners = () => {
   });
 
   if (isLoading) {
-    return <div className={styles.partners}>Loading...</div>;
+    return <div className={styles.partnersLoading} />;
   }
 
   if (error) {
-    return <div className={styles.partners}>Error: {error.message}</div>;
+    return null;
   }
 
   if (!partners || partners.length === 0) {

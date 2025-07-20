@@ -1,9 +1,21 @@
-.mediaPartners {
+@import "../../animations.scss";
+
+.mediaPartners,
+.mediaPartnersLoading {
   margin-top: 192px;
 }
 
 @media (max-width: 576px) {
-  .mediaPartners {
+  .mediaPartners,
+  .mediaPartnersLoading {
     margin-top: 189px;
   }
+}
+
+.mediaPartnersLoading {
+  width: 100%;
+  height: 120px;
+  background-color: #2a2a2a;
+  border-radius: 5px;
+  @include skeleton;
 }

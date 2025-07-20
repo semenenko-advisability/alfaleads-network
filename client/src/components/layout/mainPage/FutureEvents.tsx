@@ -27,7 +27,13 @@ export const FutureEvents = () => {
   });
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return (
+      <div className={styles.futureEventsLoading}>
+        {Array.from({ length: 3 }).map((_, index) => (
+          <div key={index} className={styles.futureEventsLoading_item} />
+        ))}
+      </div>
+    );
   }
 
   if (error) {

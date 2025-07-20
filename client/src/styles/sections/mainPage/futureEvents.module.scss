@@ -1,20 +1,38 @@
-.futureEvents {
+@use "../../animations.scss" as *;
+
+.futureEvents,
+.futureEventsLoading {
   margin: 245px 20px 0 20px;
 }
 
-.swiperSlide {
+.swiperSlide,
+.futureEventsLoading_item {
   width: 454px;
   height: 205px;
 }
 
 @media (max-width: 576px) {
-  .futureEvents {
+  .futureEvents,
+  .futureEventsLoading {
     margin: 179px 0 0 0;
     padding: 0 16px;
   }
 
-  .swiperSlide {
+  .swiperSlide,
+  .futureEventsLoading_item {
     width: 100%;
     height: 164px;
   }
+}
+
+.futureEventsLoading {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.futureEventsLoading_item {
+  background-color: #2a2a2a;
+  @include skeleton;
 }

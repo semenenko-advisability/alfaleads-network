@@ -1,0 +1,65 @@
+@mixin shimmer {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150px;
+    height: 100%;
+    width: 150px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@mixin skeleton($background-color: #2a2a2a, $border-radius: 5px) {
+  background-color: $background-color;
+  border-radius: $border-radius;
+  @include shimmer;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@mixin custom-shimmer($width: 150px, $opacity: 0.15, $duration: 1.5s) {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -$width;
+    height: 100%;
+    width: $width;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, $opacity),
+      transparent
+    );
+    animation: custom-shimmer $duration infinite;
+  }
+}
+
+@keyframes custom-shimmer {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: 100%;
+  }
+}

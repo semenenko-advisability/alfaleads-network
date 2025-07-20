@@ -1,7 +1,7 @@
 "use client";
 import { AwardCard } from "@/components/ui/AwardCard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Swiper as SwiperClass } from "swiper";
 import { useQuery } from "@tanstack/react-query";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
@@ -14,8 +14,9 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const OurAwards = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(6);
+  const [progress, setProgress] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -43,21 +44,29 @@ export const OurAwards = () => {
     return () => removeEventListener("resize", updateSlidesPerView);
   }, []);
 
-  const total = awards?.length || 0;
-  const numericSlidesPerView =
-    typeof slidesPerView === "number" ? slidesPerView : 6;
+  const computeProgress = useCallback(
+    (swiperProgress: number) => {
+      if (!awards) return 0;
 
-  let progress =
-    total > numericSlidesPerView
-      ? ((activeIndex + numericSlidesPerView + 1) / total) * 100
-      : 100;
+      const total = awards.length;
+      const visibleCount =
+        typeof slidesPerView === "number" ? slidesPerView : 1;
+      const baseProgress = Math.min(visibleCount + 1, total) / total;
 
-  progress = Math.min(Math.max(progress, 0), 100);
+      const overallProgress =
+        baseProgress + (1 - baseProgress) * swiperProgress;
 
-  if (progress > 100) progress = 100;
+      return Math.min(Math.max(overallProgress * 100, 0), 100);
+    },
+    [awards, slidesPerView]
+  );
 
   if (isLoading) {
-    return <div className={styles.ourAwards}>Awards Loading...</div>;
+    return (
+      <div className={styles.ourAwardsLoading}>
+        <div className={styles.ourAwardsLoading_item} />
+      </div>
+    );
   }
 
   if (error) {
@@ -99,15 +108,21 @@ export const OurAwards = () => {
           slidesPerView={"auto"}
           spaceBetween={isMobile ? 35 : 67}
           loop={false}
+          onProgress={(_, p) => {
+            setProgress(computeProgress(p));
+          }}
           onSlideChange={(swiper) => {
             setActiveIndex(swiper.activeIndex);
             setSlidesPerView(swiper.params.slidesPerView as number);
-          }}
-          onResize={(swiper) => {
-            setSlidesPerView(swiper.params.slidesPerView as number);
+            setProgress(computeProgress(swiper.progress));
           }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
+            if ((swiper as SwiperClass & { isLocked: boolean }).isLocked) {
+              setProgress(100);
+            } else {
+              setProgress(computeProgress(swiper.progress));
+            }
           }}
         >
           {awards.map((award, index) => (
@@ -130,7 +145,6 @@ export const OurAwards = () => {
         <HorizontalLine />
       </div>
 
-      {/* TODO */}
       <div className={styles.progressBarContainer}>
         <ProgressBar progress={progress} />
       </div>

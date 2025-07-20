@@ -6,6 +6,7 @@ import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import { useLocale, useTranslations } from "next-intl";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
 import { useRouter } from "next/navigation";
+import { SkeletonBlogPage } from "../blogPage/SkeletonBlogPage";
 
 export const WhatsNew = () => {
   const t = useTranslations();
@@ -23,7 +24,7 @@ export const WhatsNew = () => {
   });
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <SkeletonBlogPage />;
   }
 
   if (error) {

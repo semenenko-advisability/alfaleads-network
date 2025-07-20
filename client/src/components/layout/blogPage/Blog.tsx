@@ -4,12 +4,12 @@ import { ArticleSmallImage } from "@/components/ui/ArticleSmallImage";
 import { fetchArticles } from "@/lib/fetchArticles";
 import styles from "@/styles/sections/blogPage/blog.module.scss";
 import { useQuery } from "@tanstack/react-query";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import Link from "next/link";
+import { SkeletonBlogPage } from "./SkeletonBlogPage";
 
 export const Blog = () => {
   const locale = useLocale();
-  const t = useTranslations();
 
   const {
     data: articles,
@@ -23,15 +23,15 @@ export const Blog = () => {
   });
 
   if (isLoading) {
-    return <div>{t("blog_loading")}</div>;
+    return <SkeletonBlogPage />;
   }
 
   if (error) {
-    return <div>{t("blog_error").replace("{message}", error.message)}</div>;
+    return <SkeletonBlogPage />;
   }
 
   if (!articles || articles.length === 0) {
-    return <div>{t("blog_no_articles")}</div>;
+    return <SkeletonBlogPage />;
   }
 
   const latest = articles[0];

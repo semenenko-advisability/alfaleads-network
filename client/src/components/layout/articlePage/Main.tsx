@@ -8,6 +8,7 @@ import { useLocale } from "next-intl";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useDateFormat } from "@/hooks/useDateFormat";
 import NotFound from "@/app/[locale]/not-found";
+import { SkeletonArticlePage } from "./SkeletonArticlePage";
 
 export const Main = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -33,11 +34,11 @@ export const Main = () => {
   }
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <SkeletonArticlePage />;
   }
 
   if (error) {
-    return <div>Error: {error.message}</div>;
+    return <SkeletonArticlePage />;
   }
 
   if (!article) {

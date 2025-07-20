@@ -22,11 +22,11 @@ export const MediaPartners = () => {
   });
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div className={styles.mediaPartnersLoading} />;
   }
 
   if (error) {
-    return <div>Error: {error.message}</div>;
+    return null;
   }
 
   if (!mediaPartners || mediaPartners.length === 0) {
