@@ -4,6 +4,7 @@ import { navMenuStore } from "@/store/navMenuStore";
 import styles from "@/styles/ui/navButton.module.scss";
 import { observer } from "mobx-react-lite";
 import Link from "next/link";
+import React from "react";
 
 interface NavButtonProps {
   text: string;
@@ -15,19 +16,28 @@ interface NavButtonProps {
 
 export const NavButton = observer(
   ({ text, position, dark, link, manageCookies }: NavButtonProps) => {
-    const handleExternalLink = () => {
-      if (manageCookies) {
-        return cookiesModalStore.toggleModal(true);
+    const isNavMenuOpen = navMenuStore.isOpen;
+
+    const handleLinkClick = () => {
+      if (isNavMenuOpen) {
+        navMenuStore.toggleMenu(false);
       }
-      window.open(link, "_blank");
-      navMenuStore.toggleMenu(false);
     };
 
-    const handleInternalLink = () => {
-      navMenuStore.toggleMenu(false);
+    const handleExternalLink = (
+      e: React.MouseEvent<HTMLButtonElement, MouseEvent>
+    ) => {
+      e.preventDefault();
+      if (manageCookies) {
+        cookiesModalStore.toggleModal(true);
+      } else {
+        window.open(link, "_blank");
+      }
+      handleLinkClick();
     };
 
     if (
+      manageCookies ||
       link.includes(".pdf") ||
       link.includes(".docx") ||
       link.includes("/documents/") ||
@@ -47,15 +57,14 @@ export const NavButton = observer(
     }
 
     return (
-      <Link href={link}>
-        <button
-          className={`${styles.navButton} ${styles[`navButton_${position}`]} ${
-            dark ? styles.DarkButton : ""
-          }`}
-          onClick={handleInternalLink}
-        >
-          {text}
-        </button>
+      <Link
+        href={link}
+        className={`${styles.navButton} ${styles[`navButton_${position}`]} ${
+          dark ? styles.DarkButton : ""
+        }`}
+        onClick={handleLinkClick}
+      >
+        {text}
       </Link>
     );
   }

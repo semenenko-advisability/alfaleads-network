@@ -1,10 +1,10 @@
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
 import { OfferBunner } from "@/components/ui/OfferBunner";
+import { getTranslations } from "next-intl/server";
 import styles from "@/styles/sections/mainPage/whatWeOffer.module.scss";
-import { useTranslations } from "next-intl";
 
-export const WhatWeOffer = () => {
-  const t = useTranslations();
+export const WhatWeOffer = async () => {
+  const t = await getTranslations();
   return (
     <section className={styles.whatWeOffer}>
       <h2 className="visually-hidden">{t("what_we_offer_title")}</h2>

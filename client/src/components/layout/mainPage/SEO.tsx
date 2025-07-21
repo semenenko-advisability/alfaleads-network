@@ -1,11 +1,10 @@
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SEOCard } from "@/components/ui/SEOCard";
 import styles from "@/styles/sections/mainPage/seo.module.scss";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
-export const SEO = () => {
-  const t = useTranslations();
+export const SEO = async () => {
+  const t = await getTranslations();
 
   return (
     <section className={styles.seo}>
@@ -42,9 +41,7 @@ export const SEO = () => {
       <div className={styles.actionContainer}>
         <h3 className={styles.actionText}>{t("seo_action_text")}</h3>
         <div className={styles.actionButtonContainer}>
-          <Link href="/affiliates" passHref>
-            <ActionButton text={t("affiliates")} width="100%" />
-          </Link>
+          <ActionButton href="/affiliates" text={t("affiliates")} width="100%" />
         </div>
       </div>
     </section>

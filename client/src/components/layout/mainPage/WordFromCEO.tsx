@@ -1,12 +1,10 @@
 "use client";
-
 import {
   CEOCard,
   CEOCardImage,
   CEOCardName,
   CEOCardText,
 } from "@/components/ui/CEOCard";
-import styles from "@/styles/sections/mainPage/wordFromCEO.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { ProgressDots } from "@/components/ui/ProgressDots";
@@ -15,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Controller } from "swiper/modules";
 import { Swiper as SwiperType } from "swiper/types";
+import styles from "@/styles/sections/mainPage/wordFromCEO.module.scss";
 
 export const WordFromCEO = () => {
   const [activeIndex, setActiveIndex] = useState(0);

@@ -4,7 +4,6 @@ import { FAQBlock } from "@/components/ui/FAQBlock";
 import styles from "@/styles/sections/affiliatesPage/faq.module.scss";
 import { FAQSectionType } from "@/types/FAQSectionType";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 
 export const FAQ = () => {
   const t = useTranslations("faq");
@@ -38,9 +37,11 @@ export const FAQ = () => {
         <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
 
         <div className={styles.buttonContainer}>
-          <Link href="/faq" passHref>
-            <ActionButton text={tGeneral("faq_footer_button")} width="100%" />
-          </Link>
+          <ActionButton
+            href="/faq"
+            text={tGeneral("faq_footer_button")}
+            width="100%"
+          />
         </div>
       </div>
     </section>

@@ -1,14 +1,19 @@
-import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
+"use client";
 import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import { useLocale, useTranslations } from "next-intl";
+import { ArticleTypes } from "@/types/ArticleTypes";
+import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
+import { SkeletonBlogPage } from "@/components/layout/blogPage/SkeletonBlogPage";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
-import { SkeletonBlogPage } from "../blogPage/SkeletonBlogPage";
-import Link from "next/link";
 
-export const WhatsNew = () => {
+interface WhatsNewClientProps {
+  initialArticles: ArticleTypes[];
+}
+
+export const WhatsNewClient = ({ initialArticles }: WhatsNewClientProps) => {
   const t = useTranslations();
   const locale = useLocale();
   const {
@@ -18,8 +23,9 @@ export const WhatsNew = () => {
   } = useQuery({
     queryKey: ["whatsNew", locale],
     queryFn: () => fetchTwoLatestArticles(locale),
-    staleTime: 15 * 60 * 1000, // 15 minutes
-    gcTime: 60 * 60 * 1000, // 1 hour
+    initialData: initialArticles,
+    staleTime: 15 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
   });
 
   if (isLoading) {
@@ -49,12 +55,12 @@ export const WhatsNew = () => {
             {t("whats_new_start_earning")} {t("whats_new_today")}
           </h3>
           <div className={styles.actionButtonsContainer}>
-            <Link href="/affiliates" passHref>
-              <ActionButton text={t("affiliates")} />
-            </Link>
-            <Link href="/advertisers" passHref>
-              <ActionButton text={t("advertisers")} secondaryColor />
-            </Link>
+            <ActionButton href="/affiliates" text={t("affiliates")} />
+            <ActionButton
+              href="/advertisers"
+              text={t("advertisers")}
+              secondaryColor
+            />
           </div>
         </div>
       </div>

@@ -6,7 +6,6 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "@/styles/sections/affiliatesPage/registration.module.scss";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import Link from "next/link";
 
 export const Registration = () => {
   const isTablet = useMediaQuery("(max-width: 1200px)");
@@ -51,9 +50,11 @@ export const Registration = () => {
             ))}
         </h2>
         <div className={styles.buttonContainer}>
-          <Link href="/affiliates/form" passHref>
-            <ActionButton text={t("registration_button")} width="100%" />
-          </Link>
+          <ActionButton
+            href="/affiliates/form"
+            text={t("registration_button")}
+            width="100%"
+          />
         </div>
       </div>
 

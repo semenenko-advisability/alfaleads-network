@@ -10,8 +10,15 @@ import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
 import React, { useRef, useState } from "react";
 import { CircleProgressBar } from "@/components/ui/CircleProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { TestimonialTypes } from "@/types/TestimonialTypes";
 
-export const Testimonials = () => {
+interface TestimonialsClientProps {
+  initialTestimonials: TestimonialTypes[];
+}
+
+export const TestimonialsClient = ({
+  initialTestimonials,
+}: TestimonialsClientProps) => {
   const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
   const {
@@ -21,8 +28,9 @@ export const Testimonials = () => {
   } = useQuery({
     queryKey: ["testimonials", locale],
     queryFn: () => fetchTestimonials(locale),
-    staleTime: 15 * 60 * 1000, // 15 minutes
-    gcTime: 60 * 60 * 1000, // 1 hour
+    initialData: initialTestimonials,
+    staleTime: 15 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
   });
 
   const swiperRef = useRef<SwiperClass | null>(null);

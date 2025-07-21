@@ -1,16 +1,15 @@
 import ArrowRight from "@/assets/icons/arrow-right.svg";
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { StatisticBanner } from "@/components/ui/StatisticBanner";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import styles from "@/styles/sections/mainPage/main.module.scss";
-import Link from "next/link";
 
-export const Main = () => {
-  const t = useTranslations();
-  const locale = useLocale();
+export const Main = async () => {
+  const t = await getTranslations();
+  const locale = await getLocale();
   return (
     <section>
       <div className={styles.bgVideoContainer}>
@@ -32,12 +31,8 @@ export const Main = () => {
       </div>
 
       <div className={styles.actionButtonsContainer}>
-        <Link href="/affiliates" passHref>
-          <ActionButton text={t("affiliates")} />
-        </Link>
-        <Link href="/advertisers" passHref>
-          <ActionButton text={t("advertisers")} secondaryColor />
-        </Link>
+        <ActionButton href="/affiliates" text={t("affiliates")} />
+        <ActionButton href="/advertisers" text={t("advertisers")} secondaryColor />
       </div>
 
       <h1 className={styles.logosContainer}>
@@ -79,12 +74,8 @@ export const Main = () => {
 
       {/* MOBILE */}
       <div className={styles.mobile_actionButtonsContainer}>
-        <Link href="/affiliates" passHref>
-          <ActionButton text={t("affiliates")} />
-        </Link>
-        <Link href="/advertisers" passHref>
-          <ActionButton text={t("advertisers")} secondaryColor />
-        </Link>
+        <ActionButton href="/affiliates" text={t("affiliates")} />
+        <ActionButton href="/advertisers" text={t("advertisers")} secondaryColor />
       </div>
 
       <div className={styles.followUsContainer}>

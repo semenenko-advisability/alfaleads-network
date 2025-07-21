@@ -1,23 +1,14 @@
-import ZAP from "@/assets/icons/zap.svg";
 import { ActionButton } from "@/components/ui/ActionButton";
-import styles from "@/styles/sections/mainPage/about.module.scss";
-import { useTranslations } from "next-intl";
-import Link from "next/link";
 import React from "react";
+import { PoweredByButton } from "../../ui/PoweredByButton";
+import { getTranslations } from "next-intl/server";
+import styles from "@/styles/sections/mainPage/about.module.scss";
 
-export const About = () => {
-  const t = useTranslations();
+export const About = async () => {
+  const t = await getTranslations();
   return (
     <section className={styles.about}>
-      <button
-        className={styles.poweredByButton}
-        onClick={() => {
-          window.open("https://alfaleadsgroup.com", "_blank");
-        }}
-      >
-        <ZAP />
-        {t("about_powered_by")}
-      </button>
+      <PoweredByButton />
 
       <h2 className={styles.aboutText}>
         <span className={styles.translatedText}>{t("about_title")}</span>{" "}
@@ -26,12 +17,12 @@ export const About = () => {
 
       <div className={styles.aboutContainer}>
         <div className={styles.actionButtonsContainer}>
-          <Link href="/affiliates" passHref>
-            <ActionButton text={t("affiliates")} />
-          </Link>
-          <Link href="/advertisers" passHref>
-            <ActionButton text={t("advertisers")} secondaryColor />
-          </Link>
+          <ActionButton href="/affiliates" text={t("affiliates")} />
+          <ActionButton
+            href="/advertisers"
+            text={t("advertisers")}
+            secondaryColor
+          />
         </div>
 
         <span className={styles.aboutSourcesContainer}>
@@ -40,12 +31,12 @@ export const About = () => {
         </span>
 
         <div className={styles.mobile_actionButtonsContainer}>
-          <Link href="/affiliates" passHref>
-            <ActionButton text={t("affiliates")} />
-          </Link>
-          <Link href="/advertisers" passHref>
-            <ActionButton text={t("advertisers")} secondaryColor />
-          </Link>
+          <ActionButton href="/affiliates" text={t("affiliates")} />
+          <ActionButton
+            href="/advertisers"
+            text={t("advertisers")}
+            secondaryColor
+          />
         </div>
       </div>
     </section>

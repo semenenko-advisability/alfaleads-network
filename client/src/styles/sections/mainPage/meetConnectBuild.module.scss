@@ -3,8 +3,8 @@
 }
 
 .swiperSlide {
-  width: 648px;
-  height: 324px;
+  width: 648px !important;
+  height: 324px !important;
 }
 
 @media (max-width: 1439px) {
@@ -23,16 +23,16 @@
   }
 
   .swiperSlide {
-    width: 100%;
+    width: 100% !important;
     box-sizing: border-box;
-    height: 324px;
+    height: 324px !important;
   }
 }
 
 @media (max-width: 576px) {
   .swiperSlide {
-    width: 100%;
+    width: 100% !important;
     box-sizing: border-box;
-    height: 164px;
+    height: 164px !important;
   }
 }

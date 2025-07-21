@@ -1,3 +1,4 @@
+"use client";
 import styles from "@/styles/ui/socialMediaButton.module.scss";
 import Instagram from "@/assets/icons/instagram.svg";
 import LinkedIn from "@/assets/icons/linkedin.svg";

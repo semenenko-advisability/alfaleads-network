@@ -11,22 +11,29 @@ import { fetchAwards } from "@/lib/fetchAwards";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useLocale } from "next-intl";
 
-export const OurAwards = () => {
+interface OurAwardsClientProps {
+  initialAwards: AwardsTypes[];
+}
+
+export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(6);
   const [progress, setProgress] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperClass | null>(null);
+  const locale = useLocale();
 
   const {
     data: awards,
     isLoading,
     error,
   } = useQuery<AwardsTypes[]>({
-    queryKey: ["awards"],
+    queryKey: ["awards", locale],
     queryFn: fetchAwards,
+    initialData: initialAwards,
     staleTime: 15 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
   });

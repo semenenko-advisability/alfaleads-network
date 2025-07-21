@@ -1,3 +1,4 @@
+"use client";
 import ArrowUp from "@/assets/icons/arrow-up.svg";
 import styles from "@/styles/ui/goUpButton.module.scss";
 import { useEffect, useState } from "react";

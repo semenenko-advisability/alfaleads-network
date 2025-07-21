@@ -1,6 +1,10 @@
 @use "@/styles/variables" as *;
 
 .actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   height: 43px;
   padding: 0 38px;
   background-color: $color-pink;

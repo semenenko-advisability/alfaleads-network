@@ -7,8 +7,9 @@
 
 .swiperSlide,
 .futureEventsLoading_item {
-  width: 454px;
-  height: 205px;
+  width: 454px !important;
+  height: 205px !important;
+  flex-shrink: 0;
 }
 
 @media (max-width: 576px) {
@@ -20,8 +21,8 @@
 
   .swiperSlide,
   .futureEventsLoading_item {
-    width: 100%;
-    height: 164px;
+    width: 100% !important;
+    height: 164px !important;
   }
 }
 

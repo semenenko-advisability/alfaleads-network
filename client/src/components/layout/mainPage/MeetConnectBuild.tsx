@@ -1,3 +1,4 @@
+"use client";
 import styles from "@/styles/sections/mainPage/meetConnectBuild.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import Image from "next/image";

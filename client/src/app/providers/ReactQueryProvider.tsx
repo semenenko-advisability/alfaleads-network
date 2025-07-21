@@ -6,11 +6,11 @@ import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persi
 import { useState, useEffect } from "react";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
-type Props = {
+export type ReactQueryProviderProps = {
   children: React.ReactNode;
 };
 
-export function ReactQueryProvider({ children }: Props) {
+export function ReactQueryProvider({ children }: ReactQueryProviderProps) {
   const [queryClient] = useState(() => new QueryClient());
 
   useEffect(() => {

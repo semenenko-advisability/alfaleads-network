@@ -1,29 +1,31 @@
+"use client";
 import styles from "@/styles/ui/actionButton.module.scss";
 import clsx from "clsx";
+import Link from "next/link";
 
 interface ActionButtonProps {
   text: string;
-  onClick?: () => void;
   secondaryColor?: boolean;
   width?: string;
+  href: string;
 }
 
 export const ActionButton = ({
   text,
-  onClick,
   secondaryColor,
   width,
+  href,
 }: ActionButtonProps) => {
   return (
-    <button
+    <Link
+    href={href}
       className={clsx(
         styles.actionButton,
         secondaryColor && styles.actionButton_secondaryColor
       )}
-      onClick={onClick}
       style={{ width: `${width}` }}
     >
       {text}
-    </button>
+    </Link>
   );
 };

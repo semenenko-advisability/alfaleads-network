@@ -1,3 +1,4 @@
+"use client";
 import { Marquee } from "@/components/ui/Marquee";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchPartners } from "@/lib/fetchPartners";
@@ -5,8 +6,13 @@ import styles from "@/styles/sections/mainPage/partners.module.scss";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { PartnerTypes } from "@/types/PartnerTypes";
 
-export const Partners = () => {
+interface PartnersClientProps {
+  initialPartners: PartnerTypes[];
+}
+
+export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
   const t = useTranslations();
   const isMobile = useMediaQuery("(max-width: 576px)");
 
@@ -17,8 +23,9 @@ export const Partners = () => {
   } = useQuery({
     queryKey: ["partners"],
     queryFn: fetchPartners,
-    staleTime: 30 * 60 * 1000, // 30 minutes
-    gcTime: 60 * 60 * 1000, // 1 hour
+    initialData: initialPartners,
+    staleTime: 30 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
   });
 
   if (isLoading) {

@@ -7,7 +7,6 @@ import styles from "@/styles/sections/shared/main.module.scss";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import React from "react";
-import Link from "next/link";
 
 interface MainProps {
   title: string;
@@ -65,12 +64,11 @@ export const Main = ({
             </div>
 
             <div className={styles.buttonContainer}>
-              <Link href={formLink} passHref>
-                <ActionButton
-                  text={buttonText || t("affiliates_main_button")}
-                  width="100%"
-                />
-              </Link>
+              <ActionButton
+                href={formLink}
+                text={buttonText || t("affiliates_main_button")}
+                width="100%"
+              />
             </div>
           </>
         )}
