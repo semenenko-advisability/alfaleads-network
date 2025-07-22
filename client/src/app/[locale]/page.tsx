@@ -39,7 +39,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "/images/logo.png",
+          url: "https://alfaleads.net/an_preview.png",
           width: 1200,
           height: 630,
           alt: t("seo_home_structured_data_name"),
@@ -50,7 +50,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_home_og_title"),
       description: t("seo_home_og_description"),
-      images: ["/images/logo.png"],
+      images: ["https://alfaleads.net/an_preview.png"],
     },
     alternates: {
       canonical: `/${locale}`,

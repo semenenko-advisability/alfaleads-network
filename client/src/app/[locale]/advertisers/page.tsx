@@ -22,11 +22,20 @@ export async function generateMetadata({
       type: "website",
       locale: locale,
       siteName: "Alfaleads Network",
+      images: [
+        {
+          url: "https://alfaleads.net/an_preview.png",
+          width: 1200,
+          height: 630,
+          alt: "Alfaleads Network Advertisers",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: t("seo_advertisers_og_title"),
       description: t("seo_advertisers_og_description"),
+      images: ["https://alfaleads.net/an_preview.png"],
     },
     alternates: {
       canonical: `/${locale}/advertisers`,

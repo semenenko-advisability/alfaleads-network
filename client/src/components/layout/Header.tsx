@@ -93,9 +93,13 @@ export const Header = observer(() => {
       <nav className={styles.buttonsContainer}>
         {!pathname.includes("/form") && (
           <div className={styles.authContainer}>
-            <button className={styles.loginButton}>
+            <Link
+              href="https://my.alfaleads.net/signin"
+              target="_blank"
+              className={styles.loginButton}
+            >
               {t("nav_menu_login")}
-            </button>
+            </Link>
             <AuthButton text={t("nav_menu_register")} />
           </div>
         )}
@@ -105,7 +109,6 @@ export const Header = observer(() => {
           <Burger
             isActive={isNavMenuOpen}
             onClick={() => navMenuStore.toggleMenu(!isNavMenuOpen)}
-            
           />
         </div>
       </nav>

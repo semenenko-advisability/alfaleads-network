@@ -93,7 +93,11 @@ export const FormContent = observer(
 
               {!isFormSubmitted && pathname.includes("/affiliates/form") && (
                 <p className={styles.loginText}>
-                  <a href="login" className={styles.loginLink}>
+                  <a
+                    href="https://my.alfaleads.net/signin"
+                    target="_blank"
+                    className={styles.loginLink}
+                  >
                     {t("form_login_link")} {""}
                   </a>
                   {t("form_login_text")}
@@ -109,7 +113,7 @@ export const FormContent = observer(
 
               <div className={styles.linksContainer}>
                 <div className={styles.socialWrapper}>
-                  <SocialMediaButton variant="email"  smallIcon />
+                  <SocialMediaButton variant="email" smallIcon />
 
                   <a
                     className={styles.link}

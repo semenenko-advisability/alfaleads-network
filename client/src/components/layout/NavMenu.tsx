@@ -104,7 +104,11 @@ export const NavMenu = observer(() => {
           </div>
 
           <div className={styles.mobile_navButtonsContainer}>
-            <NavButton text={t("nav_menu_login")} position="footer" link="" />
+            <NavButton
+              text={t("nav_menu_login")}
+              position="footer"
+              link="https://my.alfaleads.net/signin"
+            />
 
             <RegisterNavButton
               text={t("nav_menu_register")}

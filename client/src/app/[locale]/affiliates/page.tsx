@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
+import { GoUpButton } from "@/components/ui/GoUpButton";
 
 export async function generateMetadata({
   params,
@@ -31,7 +32,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "/images/logo.png",
+          url: "https://alfaleads.net/an_preview.png",
           width: 1200,
           height: 630,
           alt: t("seo_affiliates_structured_data_name"),
@@ -42,7 +43,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_affiliates_og_title"),
       description: t("seo_affiliates_og_description"),
-      images: ["/images/logo.png"],
+      images: ["https://alfaleads.net/an_preview.png"],
     },
     alternates: {
       canonical: `/${locale}/affiliates`,
@@ -93,6 +94,8 @@ function AffiliatesPageContent() {
       <Registration />
 
       <FAQ />
+
+      <GoUpButton />
     </article>
   );
 }

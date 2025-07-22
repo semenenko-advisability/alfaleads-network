@@ -8,21 +8,25 @@ import { routing } from "@/i18n/routing";
 import "@/styles/global.scss";
 import { ClientProviders } from "../providers/ClientProviders";
 
-export default async function RootLayout({
-  children,
-  params,
-}: {
+export default async function RootLayout(props: {
   children: React.ReactNode;
   params: { locale: string };
 }) {
-  const { locale } = params;
+  const { children } = props;
+  const { locale } = await props.params;
 
   if (!routing.locales.includes(locale as "en" | "ru")) notFound();
 
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale}>
+      <head>
+        <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+        <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
+        <link rel="manifest" href="/favicons/site.webmanifest" />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ClientProviders>
@@ -37,3 +41,4 @@ export default async function RootLayout({
     </html>
   );
 }
+

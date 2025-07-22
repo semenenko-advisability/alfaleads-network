@@ -2,6 +2,7 @@
 import { WhatWeOffer } from "@/components/layout/advertisersPage/WhatWeOffer";
 import { Main } from "@/components/layout/shared/Main";
 import { WorkWithUs } from "@/components/layout/shared/WorkWithUs";
+import { GoUpButton } from "@/components/ui/GoUpButton";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import styles from "@/styles/sections/advertisersPage/page.module.scss";
 import { useTranslations } from "next-intl";
@@ -32,13 +33,11 @@ export function AdvertisersPageClient() {
         </div>
       </>
 
-      <>
-        <WorkWithUs />
-      </>
+      <WorkWithUs />
 
-      <>
-        <WhatWeOffer />
-      </>
+      <WhatWeOffer />
+
+      <GoUpButton />
     </>
   );
 }
