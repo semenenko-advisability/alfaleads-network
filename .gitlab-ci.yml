@@ -21,6 +21,8 @@ default:
 
 deploy_preview:
   stage: deploy
+  tags:
+    - infra-k8s-yandexgitlab
   except:
     - main
   script:
