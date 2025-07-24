@@ -20,8 +20,14 @@ export const SubmitButton = observer(
     const currentStep = stepStore.currentStep;
     const isLastStep = currentStep === totalSteps;
     const t = useTranslations();
-    
-    const handleClick = () => {
+
+    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+
+      if (!isCurrentStepValid) {
+        return;
+      }
+
       if (isLastStep) {
         onSubmit?.();
       } else {

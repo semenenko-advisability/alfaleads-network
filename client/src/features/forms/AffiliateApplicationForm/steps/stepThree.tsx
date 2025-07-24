@@ -1,3 +1,4 @@
+"use client";
 import { Control, Controller } from "react-hook-form";
 import { AffiliateApplicationFormValues } from "../types";
 import { getVerticals } from "@/constants/verticals";
@@ -6,6 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { getCountryOptions } from "@/constants/countries";
 import { Input } from "@/components/ui/Input";
 import { getBoolean } from "@/constants/boolean";
+// import { fetchCountries } from "@/lib/fetchCountries";
+// import { useEffect } from "react";
 
 interface StepThreeProps {
   control: Control<AffiliateApplicationFormValues>;
@@ -17,6 +20,11 @@ export const StepThree = ({ control }: StepThreeProps) => {
   const countryOptions = getCountryOptions(locale);
   const verticals = getVerticals(t);
   const booleanOptions = getBoolean(t);
+
+  // useEffect(() => {
+  //   const countries = fetchCountries();
+  //   console.log(countries);
+  // }, []);
 
   return (
     <>

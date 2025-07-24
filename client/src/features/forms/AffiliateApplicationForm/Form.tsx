@@ -16,6 +16,7 @@ import { FormProgressBar } from "@/components/ui/FormProgressBar";
 import { FormStepCounter } from "@/components/ui/FormStepCounter";
 import { FormCheckbox } from "@/components/ui/FormCheckbox";
 import { useLocale, useTranslations } from "next-intl";
+import { postAffiliateApplicationFormData } from "@/lib/postAffiliateApplicationFormData";
 
 export const Form = observer(() => {
   const locale = useLocale();
@@ -31,7 +32,7 @@ export const Form = observer(() => {
     formState: { errors },
   } = useForm<AffiliateApplicationFormValues>({
     resolver: zodResolver(createAffiliateApplicationFormSchema(t)),
-    mode: "onTouched",
+    mode: "onChange",
     defaultValues: {
       first_name: "",
       last_name: "",
@@ -100,7 +101,8 @@ export const Form = observer(() => {
           (values.refferedByPartner === "Yes" ||
             values.refferedByPartner === "No")
         );
-        const hasTermsAndConditions = values.termsAndConditions || false;
+
+        const hasTermsAndConditions = values.termsAndConditions === true;
 
         return hasVerticals && hasRefferedByPartner && hasTermsAndConditions;
       },
@@ -116,6 +118,7 @@ export const Form = observer(() => {
 
   const onSubmit = (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);
+    postAffiliateApplicationFormData(data, locale);
     stepStore.setIsFormSubmitted(true);
   };
 
@@ -125,9 +128,9 @@ export const Form = observer(() => {
         currentStep as keyof typeof validationConfig.stepFields
       ] || [];
 
-    const isValid = await trigger(currentStepFields);
+    await trigger(currentStepFields);
 
-    if (isValid && currentStep < totalSteps) {
+    if (isCurrentStepValid && currentStep < totalSteps) {
       stepStore.setCurrentStep(currentStep + 1);
     }
   };

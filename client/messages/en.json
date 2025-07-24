@@ -393,7 +393,7 @@
   "form_messengers": "Preferred messengers*",
   "form_messengers_placeholder": "Choose messenger*",
   "form_username": "Username*",
-  "form_username_placeholder": "@username",
+  "form_username_placeholder": "username*",
   "form_experience": "Your past experience",
   "form_experience_placeholder": "Tell us about your past experience",
   "form_documents": "Upload statistics*",

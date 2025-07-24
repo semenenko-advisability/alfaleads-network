@@ -50,8 +50,8 @@ export const StepTwo = ({ control }: StepTwoProps) => {
               label={t("form_documents")}
               value={field.value || []}
               onChange={field.onChange}
-              accept=".pdf,.doc,.docx"
-              multiple={true}
+              accept=".png,.jpg,.jpeg"
+              multiple={false}
               maxFiles={3}
               maxSize={5 * 1024 * 1024} // 5MB
               required={!cannotAccessStats}

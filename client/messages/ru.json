@@ -394,7 +394,7 @@
   "form_messengers": "Мессенджер для связи*",
   "form_messengers_placeholder": "Выберите мессенджер*",
   "form_username": "Имя пользователя в мессенджере*",
-  "form_username_placeholder": "@username*",
+  "form_username_placeholder": "username*",
   "form_experience": "Опишите свой опыт",
   "form_experience_placeholder": "Опишите свой опыт",
   "form_documents": "Прикрепите статистику*",

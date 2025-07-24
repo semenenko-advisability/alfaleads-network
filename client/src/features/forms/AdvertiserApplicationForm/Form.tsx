@@ -15,6 +15,7 @@ import { StepTwo } from "./steps/stepTwo";
 import { AdvertiserApplicationFormValues } from "./types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createAdvertiserApplicationFormSchema } from "./schema";
+import { postAdvertiserApplicationFormData } from "@/lib/postAdvertiserApplicationFormData";
 
 export const Form = observer(() => {
   const locale = useLocale();
@@ -30,7 +31,7 @@ export const Form = observer(() => {
     formState: { errors },
   } = useForm<AdvertiserApplicationFormValues>({
     resolver: zodResolver(createAdvertiserApplicationFormSchema(t)),
-    mode: "onTouched",
+    mode: "onChange",
     defaultValues: {
       first_name: "",
       last_name: "",
@@ -91,8 +92,13 @@ export const Form = observer(() => {
     validationConfig
   );
 
+  const formId = isEn
+    ? `${process.env.NEXT_PUBLIC_HS_FORM_ID_EN}`
+    : `${process.env.NEXT_PUBLIC_HS_FORM_ID_RU}`;
+
   const onSubmit = (data: AdvertiserApplicationFormValues) => {
     console.log("Form submitted:", data);
+    postAdvertiserApplicationFormData(data, formId);
     stepStore.setIsFormSubmitted(true);
   };
 

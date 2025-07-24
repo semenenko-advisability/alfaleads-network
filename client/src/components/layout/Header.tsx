@@ -21,7 +21,6 @@ export const Header = observer(() => {
 
   const isNavMenuOpen = navMenuStore.isOpen;
 
-  // Extract current locale from pathname
   const currentLocale = pathname.split("/")[1] || "en";
   const nextLocale = currentLocale === "en" ? "ru" : "en";
 

@@ -30,16 +30,12 @@ export const AuthButton = ({ text }: AuthButtonProps) => {
 
       {isMenuOpen && (
         <div className={styles.dropdownMenu}>
-          <Link href="/affiliates/form">
-            <button className={styles.dropdownButton}>
-              {t("nav_menu_affiliates")}
-            </button>
+          <Link href="/affiliates/form" className={styles.dropdownButton}>
+            {t("nav_menu_affiliates")}
           </Link>
 
-          <Link href="/advertisers/form">
-            <button className={styles.dropdownButton}>
-              {t("nav_menu_advertisers")}
-            </button>
+          <Link href="/advertisers/form" className={styles.dropdownButton}>
+            {t("nav_menu_advertisers")}
           </Link>
         </div>
       )}

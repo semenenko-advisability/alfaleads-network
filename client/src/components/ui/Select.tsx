@@ -139,9 +139,9 @@ export const Select = ({
   }, []);
 
   const getPlaceholder = () => {
-    if (isMultiple && selectedOptions.length > 0 && !showTagsBelow) {
-      return `${selectedOptions.length} selected`;
-    }
+    // if (isMultiple && selectedOptions.length > 0 && !showTagsBelow) {
+    //   return `${selectedOptions.length} selected`;
+    // }
     if (!isMultiple && selectedOptions.length > 0) {
       return selectedOptions[0].label;
     }

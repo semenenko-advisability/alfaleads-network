@@ -86,8 +86,9 @@ export const FormContent = observer(
 
               {isFormSubmitted && (
                 <div className={styles.socialMediaButtonsContainer}>
-                  <SocialMediaButton variant="instagram" link="" smallIcon />
-                  <SocialMediaButton variant="linkedIn" link="" smallIcon />
+                  <SocialMediaButton variant="instagram" />
+                  <SocialMediaButton variant="linkedIn" />
+                  <SocialMediaButton variant="telegram36" />
                 </div>
               )}
 
@@ -113,7 +114,7 @@ export const FormContent = observer(
 
               <div className={styles.linksContainer}>
                 <div className={styles.socialWrapper}>
-                  <SocialMediaButton variant="email" smallIcon />
+                  <SocialMediaButton variant="email24" />
 
                   <a
                     className={styles.link}
@@ -125,7 +126,7 @@ export const FormContent = observer(
                 </div>
 
                 <div className={styles.socialWrapper}>
-                  <SocialMediaButton variant="telegram" smallIcon />
+                  <SocialMediaButton variant="telegram24" />
 
                   <a
                     className={styles.link}
@@ -150,7 +151,7 @@ export const FormContent = observer(
 
             <div className={styles.linksContainer_Mobile}>
               <div className={styles.socialWrapper}>
-                <SocialMediaButton variant="email" link="" smallIcon />
+                <SocialMediaButton variant="email" />
 
                 <a
                   className={styles.link}
@@ -162,7 +163,7 @@ export const FormContent = observer(
               </div>
 
               <div className={styles.socialWrapper}>
-                <SocialMediaButton variant="telegram" link="" smallIcon />
+                <SocialMediaButton variant="telegram" />
 
                 <a
                   className={styles.link}

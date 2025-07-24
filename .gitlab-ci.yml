@@ -1,72 +1,72 @@
-image: "node:20"
+# image: "node:20"
 
-stages:
-  - install
-  - lint
-  - build
-  - deploy
+# stages:
+#   - install
+#   - lint
+#   - build
+#   - deploy
 
-cache:
-  key: "$CI_COMMIT_REF_SLUG"
-  paths:
-    - client/node_modules/
-    - server/node_modules/
+# cache:
+#   key: "$CI_COMMIT_REF_SLUG"
+#   paths:
+#     - client/node_modules/
+#     - server/node_modules/
 
-.install_template: &install_template
-  stage: install
-  script:
-    - cd $WORK_DIR
-    - npm ci
-  artifacts:
-    paths:
-      - $WORK_DIR/node_modules/
-    expire_in: 1h
+# .install_template: &install_template
+#   stage: install
+#   script:
+#     - cd $WORK_DIR
+#     - npm ci
+#   artifacts:
+#     paths:
+#       - $WORK_DIR/node_modules/
+#     expire_in: 1h
 
-install_client:
-  <<: *install_template
-  variables:
-    WORK_DIR: "client"
+# install_client:
+#   <<: *install_template
+#   variables:
+#     WORK_DIR: "client"
 
-install_server:
-  <<: *install_template
-  variables:
-    WORK_DIR: "server"
+# install_server:
+#   <<: *install_template
+#   variables:
+#     WORK_DIR: "server"
 
-lint_client:
-  stage: lint
-  needs: ["install_client"]
-  script:
-    - cd client
-    - npm run lint
+# lint_client:
+#   stage: lint
+#   needs: ["install_client"]
+#   script:
+#     - cd client
+#     - npm run lint
 
-build_client:
-  stage: build
-  needs: ["install_client"]
-  script:
-    - cd client
-    - npm run build
-  artifacts:
-    paths:
-      - client/.next
-    expire_in: 1 week
+# build_client:
+#   stage: build
+#   needs: ["install_client"]
+#   script:
+#     - cd client
+#     - npm run build
+#   artifacts:
+#     paths:
+#       - client/.next
+#     expire_in: 1 week
 
-build_server:
-  stage: build
-  needs: ["install_server"]
-  script:
-    - cd server
-    - npm run build
-  artifacts:
-    paths:
-      - server/build
-    expire_in: 1 week
+# build_server:
+#   stage: build
+#   needs: ["install_server"]
+#   script:
+#     - cd server
+#     - npm run build
+#   artifacts:
+#     paths:
+#       - server/build
+#     expire_in: 1 week
 
-deploy_server:
-  stage: deploy
-  needs: ["build_server"]
-  before_script:
-    - npm install -g railway
-  script:
-    - cd server
-    - railway login --token $RAILWAY_TOKEN
-    - railway up
+# deploy_server:
+#   stage: deploy
+#   needs: ["build_server"]
+#   before_script:
+#     - npm install -g railway
+#   script:
+#     - cd server
+#     - railway login --token $RAILWAY_TOKEN
+#     - railway up

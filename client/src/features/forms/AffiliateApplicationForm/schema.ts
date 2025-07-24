@@ -22,7 +22,7 @@ export const createAffiliateApplicationFormSchema = (
       }),
     username: z
       .string()
-      .regex(/^@.+/, { message: t("validation_username_format") })
+      // .regex(/^@.+/, { message: t("validation_username_format") })
       .min(1, { message: t("validation_username_required") }),
     experience: z.string().optional(),
     cannotAccessStats: z.boolean().optional(),
