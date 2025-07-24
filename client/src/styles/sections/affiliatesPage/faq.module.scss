@@ -28,7 +28,7 @@
   margin: 90px 0 0 138px;
   display: flex;
   flex-direction: row;
-  align-items: end;
+  align-items: flex-end;
   gap: 184px;
 }
 
@@ -84,7 +84,7 @@
 
   .faqFooter {
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
     gap: 30px;
   }
 

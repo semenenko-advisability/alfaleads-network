@@ -28,7 +28,7 @@
   display: flex;
   flex-direction: row;
   gap: 90px;
-  align-items: end;
+  align-items: flex-end;
 }
 
 .actionText {
@@ -222,7 +222,7 @@
   }
 
   .actionContainer {
-    align-items: left;
+    align-items: flex-start;
     width: 100%;
   }
 
