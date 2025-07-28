@@ -33,7 +33,15 @@ export const WorkWithUs = () => {
       </div>
 
       <div className={styles.videoContainer}>
-        <video autoPlay muted loop playsInline className={styles.video}>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className={styles.video}
+          preload="auto"
+          poster="/images/mainVideo.png"
+        >
           <source src="/videos/waves.webm" type="video/webm" />
           <source src="/videos/waves.mp4" type="video/mp4" />
           {t("video_not_supported")}

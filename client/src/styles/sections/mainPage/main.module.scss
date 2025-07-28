@@ -94,7 +94,7 @@
 
 .logo_network {
   padding-right: 20px;
-  align-self: end;
+  align-self: flex-end;
 }
 
 .igamingAffiliateContainer_ru {
@@ -106,7 +106,7 @@
   flex-direction: row;
   gap: 20px;
   padding-right: 20px;
-  align-self: end;
+  align-self: flex-end;
 }
 
 .followUsContainer {
@@ -404,7 +404,7 @@
 
   .logo_network {
     padding-right: 16px;
-    align-self: end;
+    align-self: flex-end;
   }
 
   .igamingAffiliateContainer {

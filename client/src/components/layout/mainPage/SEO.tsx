@@ -29,7 +29,15 @@ export const SEO = async () => {
 
         <>
           <div className={styles.videoContainer}>
-            <video autoPlay muted loop playsInline className={styles.video}>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className={styles.video}
+              preload="auto"
+              poster="/images/stubChain.png"
+            >
               <source src="/videos/loop.webm" type="video/webm" />
               <source src="/videos/loop.mp4" type="video/mp4" />
               {t("video_not_supported")}
@@ -41,7 +49,11 @@ export const SEO = async () => {
       <div className={styles.actionContainer}>
         <h3 className={styles.actionText}>{t("seo_action_text")}</h3>
         <div className={styles.actionButtonContainer}>
-          <ActionButton href="/affiliates" text={t("affiliates")} width="100%" />
+          <ActionButton
+            href="/affiliates"
+            text={t("affiliates")}
+            width="100%"
+          />
         </div>
       </div>
     </section>

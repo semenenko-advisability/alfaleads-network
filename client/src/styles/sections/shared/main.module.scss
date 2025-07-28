@@ -27,13 +27,13 @@
   gap: 3px;
   align-items: center;
   width: 100%;
-  align-self: end;
+  align-self: flex-end;
   grid-column: 1/2;
   grid-row: 2/3;
 }
 
 .readyTextContainer {
-  align-self: end;
+  align-self: flex-end;
 }
 
 .actionText {
@@ -96,12 +96,12 @@
 
   .actionTextContainer {
     margin-top: 32px;
-    align-self: start;
+    align-self: flex-start;
   }
 
   .readyTextContainer {
     margin-top: 65px;
-    align-self: start;
+    align-self: flex-start;
   }
 
   .buttonContainer {

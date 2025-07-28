@@ -17,7 +17,7 @@ export const FAQSection = observer(() => {
 
   const handleSection = (idx: number) => {
     setActiveSection(idx);
-    faqSearchStore.searchValue = "";
+    faqSearchStore.setSearchValue("");
   };
 
   const searchValue = faqSearchStore.searchValue.toLowerCase();

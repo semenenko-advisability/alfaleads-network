@@ -96,7 +96,7 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                 loop
                 playsInline
                 className={styles.video}
-                preload="none"
+                preload="auto"
               >
                 <source src={awards[0].mediaUrl!} type="video/webm" />
                 Your browser does not support the video tag.

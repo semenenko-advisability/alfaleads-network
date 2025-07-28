@@ -13,7 +13,15 @@ export const Main = async () => {
   return (
     <section>
       <div className={styles.bgVideoContainer}>
-        <video autoPlay muted loop playsInline className={styles.bgVideo}>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className={styles.bgVideo}
+          preload="auto"
+          poster="/images/mainVideo.png"
+        >
           <source src="/videos/waves.webm" type="video/webm" />
           <source src="/videos/waves.mp4" type="video/mp4" />
           {t("video_not_supported")}
@@ -32,7 +40,11 @@ export const Main = async () => {
 
       <div className={styles.actionButtonsContainer}>
         <ActionButton href="/affiliates" text={t("affiliates")} />
-        <ActionButton href="/advertisers" text={t("advertisers")} secondaryColor />
+        <ActionButton
+          href="/advertisers"
+          text={t("advertisers")}
+          secondaryColor
+        />
       </div>
 
       <h1 className={styles.logosContainer}>
@@ -75,7 +87,11 @@ export const Main = async () => {
       {/* MOBILE */}
       <div className={styles.mobile_actionButtonsContainer}>
         <ActionButton href="/affiliates" text={t("affiliates")} />
-        <ActionButton href="/advertisers" text={t("advertisers")} secondaryColor />
+        <ActionButton
+          href="/advertisers"
+          text={t("advertisers")}
+          secondaryColor
+        />
       </div>
 
       <div className={styles.followUsContainer}>

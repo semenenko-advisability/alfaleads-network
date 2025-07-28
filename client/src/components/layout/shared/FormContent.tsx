@@ -35,6 +35,8 @@ export const FormContent = observer(
             className={`${styles.bgVideo} ${
               isFormSubmitted ? styles.submitted : ""
             }`}
+            preload="auto"
+            poster="/images/mainVideo.png"
           >
             <source src="/videos/wave_form.webm" type="video/webm" />
             <source src="/videos/wave_form.mp4" type="video/mp4" />
