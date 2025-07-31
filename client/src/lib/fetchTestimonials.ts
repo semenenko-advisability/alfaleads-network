@@ -15,7 +15,7 @@ export const fetchTestimonials = async (
   }
 
   const response = await axios.get(
-    `${BASE_URL}/api/testimonials?populate=organization_icon&locale=${locale}`,
+    `${BASE_URL}/api/testimonials?populate=organization_icon&sort=id:asc&locale=${locale}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
