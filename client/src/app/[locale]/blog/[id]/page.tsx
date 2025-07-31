@@ -7,6 +7,7 @@ import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
+import removeMarkdown from "remove-markdown";
 
 export async function generateMetadata({
   params,
@@ -19,9 +20,13 @@ export async function generateMetadata({
 
   const titleSuffix = "Alfaleads Network";
   const defaultImage = "https://alfaleads.net/an_preview.png";
-  const description =
-    article?.contentBlocks?.[0]?.description ||
+  const rawDescription =
+    article?.contentDescription ||
     "Latest article from Alfaleads Network Blog.";
+  const description = removeMarkdown(rawDescription)
+    .replace(/\n+/g, " ")
+    .trim()
+    .slice(0, 160);
 
   return {
     title: article ? `${article.title} | ${titleSuffix}` : titleSuffix,
