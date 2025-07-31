@@ -1,11 +1,11 @@
 "use client";
 import styles from "@/styles/ui/socialMediaButton.module.scss";
 import Instagram from "@/assets/icons/instagram.svg";
-import LinkedIn from "@/assets/icons/linkedin.svg";
+import LinkedIn from "@/assets/icons/linkedIn.svg";
 import Telegram from "@/assets/icons/telegram.svg";
 import Telegram36 from "@/assets/icons/telegram36.svg";
-import Telegram24 from '@/assets/icons/telegram24.svg'
-import Email24 from '@/assets/icons/email24.svg'
+import Telegram24 from "@/assets/icons/telegram24.svg";
+import Email24 from "@/assets/icons/email24.svg";
 import Email from "@/assets/icons/email.svg";
 import Share from "@/assets/icons/share.svg";
 import { useLocale } from "next-intl";
@@ -41,7 +41,11 @@ export const SocialMediaButton = ({
       url = isEn
         ? "https://www.instagram.com/alfaleads_ww?igsh=Y3VmbW4ycXdseWZz"
         : "https://www.instagram.com/alfaleads_cis?igsh=MXg4emNyMzVlazN5dA==";
-    } else if (variant === "telegram" || variant === "telegram36" || variant === "telegram24") {
+    } else if (
+      variant === "telegram" ||
+      variant === "telegram36" ||
+      variant === "telegram24"
+    ) {
       url = "https://t.me/alfaleads_updates";
     } else if (variant === "linkedIn") {
       url = "https://www.linkedin.com/company/alfaleads/";
