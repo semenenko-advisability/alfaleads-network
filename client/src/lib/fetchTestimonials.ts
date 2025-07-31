@@ -22,20 +22,24 @@ export const fetchTestimonials = async (
     }
   );
 
-  const testimonials = response.data.data.map(
-    (items: FetchingTestimonialTypes) => {
-      const logoUrl = items.organization_icon.url
-        ? `${BASE_URL}${items.organization_icon.url}`
-        : null;
+  const isAbsoluteUrl = (url: string) => /^https?:\/\//.test(url);
 
-      return {
-        id: items.id,
-        text: items.text,
-        organization_name: items.organization_name,
-        logoUrl,
-      };
-    }
-  );
+  const testimonials = response.data.data.map((item: FetchingTestimonialTypes) => {
+    const iconUrl = item.organization_icon?.url;
+  
+    const logoUrl = iconUrl
+      ? isAbsoluteUrl(iconUrl)
+        ? iconUrl
+        : `${BASE_URL}${iconUrl}`
+      : null;
+  
+    return {
+      id: item.id,
+      text: item.text,
+      organization_name: item.organization_name,
+      logoUrl,
+    };
+  });
 
   return testimonials;
 };
