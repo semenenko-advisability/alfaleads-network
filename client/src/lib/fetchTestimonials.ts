@@ -3,6 +3,7 @@ import {
   TestimonialTypes,
 } from "@/types/TestimonialTypes";
 import axios from "axios";
+import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
@@ -22,24 +23,20 @@ export const fetchTestimonials = async (
     }
   );
 
-  const isAbsoluteUrl = (url: string) => /^https?:\/\//.test(url);
+  const testimonials = response.data.data.map(
+    (item: FetchingTestimonialTypes) => {
+      const iconUrl = item.organization_icon?.url;
 
-  const testimonials = response.data.data.map((item: FetchingTestimonialTypes) => {
-    const iconUrl = item.organization_icon?.url;
-  
-    const logoUrl = iconUrl
-      ? isAbsoluteUrl(iconUrl)
-        ? iconUrl
-        : `${BASE_URL}${iconUrl}`
-      : null;
-  
-    return {
-      id: item.id,
-      text: item.text,
-      organization_name: item.organization_name,
-      logoUrl,
-    };
-  });
+      const logoUrl = getStrapiMediaUrl(iconUrl) ?? "";
+
+      return {
+        id: item.id,
+        text: item.text,
+        organization_name: item.organization_name,
+        logoUrl,
+      };
+    }
+  );
 
   return testimonials;
 };

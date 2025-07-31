@@ -1,5 +1,3 @@
-
-
 export type FetchingPartnerTypes = {
   id: number;
   name: string;

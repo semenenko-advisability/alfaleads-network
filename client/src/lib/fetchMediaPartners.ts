@@ -3,12 +3,12 @@ import {
   MediaPartnerTypes,
 } from "@/types/MediaPartnerTypes";
 import axios from "axios";
+import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
 
-export const fetchMediaPartners = async (
-): Promise<MediaPartnerTypes[]> => {
+export const fetchMediaPartners = async (): Promise<MediaPartnerTypes[]> => {
   if (!token) {
     throw new Error("STRAPI API token is not set in environment variables");
   }
@@ -24,9 +24,8 @@ export const fetchMediaPartners = async (
 
   const mediaPartners = response.data.data.map(
     (items: FetchingMediaPartnerTypes) => {
-      const logoUrl = items.media_partner_logo_icon.url
-        ? `${BASE_URL}${items.media_partner_logo_icon.url}`
-        : null;
+      const logoUrl =
+        getStrapiMediaUrl(items.media_partner_logo_icon.url) ?? "";
 
       return {
         id: items.id,

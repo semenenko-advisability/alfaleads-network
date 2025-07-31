@@ -3,6 +3,7 @@ import {
   FutureEventTypes,
 } from "@/types/FutureEventTypes";
 import axios from "axios";
+import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
@@ -27,9 +28,7 @@ export const fetchFutureEvents = async (
 
   const futureEvents = response.data.data.map(
     (item: FetchingFutureEventTypes) => {
-      const bgPhotoUrl = item.bg_photo?.url
-        ? `${BASE_URL}${item.bg_photo.url}`
-        : null;
+      const bgPhotoUrl = getStrapiMediaUrl(item.bg_photo?.url) ?? "";
 
       return {
         id: item.id,
