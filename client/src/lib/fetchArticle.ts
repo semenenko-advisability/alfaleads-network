@@ -1,5 +1,6 @@
 import { ArticleTypes, FetchingArticleType } from "@/types/ArticleTypes";
 import axios from "axios";
+import { getStrapiMediaUrl } from "./getStrapiMediaUrl";
 
 const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
@@ -28,9 +29,7 @@ export const fetchArticleBySlug = async (
 
     if (!item) return null;
 
-    const imageUrl = item.preview_image?.url
-      ? `${BASE_URL}${item.preview_image.url}`
-      : "";
+    const imageUrl = getStrapiMediaUrl(item.preview_image?.url) ?? "";
 
     const article: ArticleTypes = {
       slug,
