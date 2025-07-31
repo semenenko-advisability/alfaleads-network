@@ -16,7 +16,7 @@ export const fetchArticleBySlug = async (
     const documentId = slug.split("-").pop();
 
     const response = await axios.get(
-      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&populate[content_blocks]=true&locale=${locale}`,
+      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&locale=${locale}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -38,7 +38,7 @@ export const fetchArticleBySlug = async (
       title: item.main_title,
       imageUrl,
       createdAt: item.createdAt ?? "",
-      contentBlocks: item.content_blocks ?? [],
+      contentDescription: item.content_description,
     };
 
     return article;

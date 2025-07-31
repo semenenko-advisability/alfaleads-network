@@ -37,10 +37,14 @@
         "images"
       ]
     },
-    "content_blocks": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::content-block.content-block"
+    "content_description": {
+      "type": "richtext",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
     }
   }
 }

@@ -9,7 +9,9 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useDateFormat } from "@/hooks/useDateFormat";
 import { useLocale } from "next-intl";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
+import { marked } from "marked";
 import NotFound from "@/app/[locale]/not-found";
+import { SkeletonArticlePage } from "./SkeletonArticlePage";
 
 export const Article = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -32,7 +34,7 @@ export const Article = () => {
   const { en, ru } = useDateFormat(article?.createdAt as string);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <SkeletonArticlePage />;
   }
 
   if (error) {
@@ -64,12 +66,12 @@ export const Article = () => {
       )}
 
       <div className={styles.contentContainer}>
-        {article.contentBlocks.map((block) => (
-          <div key={block.id}>
-            <h2 className={styles.contentTitle}>{block.title}</h2>
-            <p className={styles.contentDescription}>{block.description}</p>
-          </div>
-        ))}
+        <div
+          className={styles.contentDescription}
+          dangerouslySetInnerHTML={{
+            __html: marked(article.contentDescription),
+          }}
+        />
       </div>
 
       <div className={styles.moreNewsbuttonContainer}>

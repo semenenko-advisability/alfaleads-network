@@ -9,7 +9,7 @@
 }
 
 .imageContainer {
-  margin-bottom: 80px;
+  margin-bottom: 48px;
   position: relative;
   width: 927px;
   height: 424px;
@@ -30,28 +30,52 @@
   grid-column: 1/2;
 }
 
-.contentTitle {
-  margin-left: 65px;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 160%;
-  font-family: "RFDewi", sans-serif;
-  color: $color-text;
-}
-
-.contentDescription {
-  margin-top: 8px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 160%;
-  font-family: "RFDewi", sans-serif;
-  color: $color-text;
-}
-
 .moreNewsbuttonContainer {
   justify-self: start;
   margin-top: 122px;
   grid-column: 1/2;
+}
+
+.contentDescription {
+  h2 {
+    margin-top: 32px;
+    margin-left: 65px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 160%;
+    font-family: "RFDewi", sans-serif;
+    color: $color-text;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 160%;
+    font-family: "RFDewi", sans-serif;
+    color: $color-text;
+  }
+
+  strong {
+    font-weight: bold;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  a {
+    color: $color-text;
+    text-decoration: underline;
+  }
+
+  p {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 160%;
+    font-family: "RFDewi", sans-serif;
+    color: $color-text;
+  }
 }
 
 @media (max-width: 1439px) {
@@ -131,12 +155,18 @@
     color: #393939;
   }
 
-  .contentTitle {
-    margin-left: 0;
-  }
-
   .contentDescription {
-    margin-top: 20px;
+    h2 {
+      margin-left: 0;
+    }
+
+    h3 {
+      margin-left: 0;
+    }
+
+    p {
+      margin-top: 20px;
+    }
   }
 
   .moreNewsbuttonContainer {
@@ -156,9 +186,25 @@
     margin-top: 36px;
   }
 
-  .contentTitle {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 120%;
+  .contentDescription {
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 120%;
+    }
+
+    h2:first-child {
+      margin-top: 12px;
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 120%;
+    }
+
+    p {
+      margin-top: 20px;
+    }
   }
 }

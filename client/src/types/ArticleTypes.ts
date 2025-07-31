@@ -1,9 +1,3 @@
-type ContentBlockTypes = {
-  id: number;
-  title: string;
-  description: string;
-};
-
 export type FetchingArticleType = {
   id: number;
   documentId: string;
@@ -12,7 +6,7 @@ export type FetchingArticleType = {
     url: string;
   };
   createdAt?: string;
-  content_blocks?: ContentBlockTypes[];
+  content_description: string;
 };
 
 export type ArticleTypes = {
@@ -21,5 +15,5 @@ export type ArticleTypes = {
   title: string;
   imageUrl: string;
   createdAt: string;
-  contentBlocks: ContentBlockTypes[];
+  contentDescription: string;
 };
