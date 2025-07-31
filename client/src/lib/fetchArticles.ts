@@ -34,9 +34,7 @@ export const fetchTwoLatestArticles = async (
   );
 
   const articles = response.data.data.map((item: SlimArticle) => {
-    const imageUrl = item.preview_image?.url
-      ? `${BASE_URL}${item.preview_image.url}`
-      : "";
+    const imageUrl = getStrapiMediaUrl(item.preview_image?.url) ?? "";
 
     const slug = `${toSlug(item.main_title)}-${item.documentId}`;
 
