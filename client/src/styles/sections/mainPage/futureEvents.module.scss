@@ -1,4 +1,8 @@
-@use "../../animations.scss" as *;
+@use "@/styles/animations.scss" as *;
+
+.text {
+  @include skeleton;
+}
 
 .futureEvents,
 .futureEventsLoading {

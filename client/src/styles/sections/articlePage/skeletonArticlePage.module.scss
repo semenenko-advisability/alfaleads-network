@@ -1,4 +1,8 @@
-@import "../../animations.scss";
+@use "@/styles/animations.scss" as *;
+
+.text {
+  @include skeleton;
+}
 
 .skeletonArticlePage {
   margin: 220px 118px 0 118px;

@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const BASE_URL = process.env.STRAPI_API_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -11,7 +11,7 @@ const toSlug = (str: string) =>
     .replace(/\s+/g, "-");
 
 export async function GET(
-  _request: NextRequest,
+  request: Request,
   { params }: { params: { id: string } }
 ) {
   try {
@@ -23,7 +23,7 @@ export async function GET(
     }
 
     const { id } = params;
-    const localeParam = _request.nextUrl.searchParams.get("locale") ?? "en";
+    const localeParam = new URL(request.url).searchParams.get("locale") ?? "en";
 
     const url = `${BASE_URL}/api/articles/${id}?populate[preview_image]=true&locale=${localeParam}`;
 

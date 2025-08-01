@@ -1,4 +1,8 @@
-@import "../../animations.scss";
+@use "@/styles/animations.scss" as *;
+
+.text {
+  @include skeleton;
+}
 
 .partners,
 .partnersLoading {
