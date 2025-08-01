@@ -93,6 +93,7 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
           <div className={styles.mobile_awardsHeader}>
             <div className={styles.videoContainer}>
               <video
+                controls
                 autoPlay
                 muted
                 loop
