@@ -5,13 +5,6 @@ export const postAffiliateApplicationFormData = async (
   data: AffiliateApplicationFormSchema,
   locale: string
 ) => {
-  const url = process.env.AFFISE_URL;
-  const token = process.env.AFFISE_TOKEN;
-
-  if (!url || !token) {
-    throw new Error("Missing env variables");
-  }
-
   //stats
   let statsUrls: string[] = [];
 
@@ -87,19 +80,15 @@ export const postAffiliateApplicationFormData = async (
   };
 
   try {
-    const response = await axios.post(
-      `${url}/api/alfaleads/affiliate/register`,
-      payload,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    const response = await axios.post("/api/affiliate/register", payload, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
     return response;
   } catch (error) {
     console.error("Error posting data:", error);
+    throw new Error("Failed to send form.");
   }
 };
