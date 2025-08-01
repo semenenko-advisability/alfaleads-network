@@ -16,7 +16,7 @@ export const FooterDesktop = () => {
   return (
     <>
       <div>
-        <Link href="/">
+        <Link href={`/${locale}`}>
           <Image
             src="/icons/logo.svg"
             alt="Alfaleads Network"

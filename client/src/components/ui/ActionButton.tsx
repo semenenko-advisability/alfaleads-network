@@ -2,6 +2,7 @@
 import styles from "@/styles/ui/actionButton.module.scss";
 import clsx from "clsx";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 interface ActionButtonProps {
   text: string;
@@ -16,9 +17,16 @@ export const ActionButton = ({
   width,
   href,
 }: ActionButtonProps) => {
+  const locale = useLocale();
+
+  const localizedHref =
+    href.startsWith("/") && !href.startsWith(`/${locale}`)
+      ? `/${locale}${href}`
+      : href;
+
   return (
     <Link
-    href={href}
+      href={localizedHref}
       className={clsx(
         styles.actionButton,
         secondaryColor && styles.actionButton_secondaryColor

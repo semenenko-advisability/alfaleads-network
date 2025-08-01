@@ -5,6 +5,7 @@ import styles from "@/styles/ui/navButton.module.scss";
 import { observer } from "mobx-react-lite";
 import Link from "next/link";
 import React from "react";
+import { useLocale } from "next-intl";
 
 interface NavButtonProps {
   text: string;
@@ -17,6 +18,24 @@ interface NavButtonProps {
 export const NavButton = observer(
   ({ text, position, dark, link, manageCookies }: NavButtonProps) => {
     const isNavMenuOpen = navMenuStore.isOpen;
+
+    const locale = useLocale();
+
+    const getLocalizedHref = (href: string) => {
+      if (
+        href.startsWith("http") ||
+        href.startsWith("mailto:") ||
+        href.includes(".pdf") ||
+        href.includes(".docx") ||
+        href.includes("/documents/") ||
+        href.startsWith(`/${locale}`)
+      ) {
+        return href;
+      }
+
+      const normalizedHref = href.startsWith("/") ? href : `/${href}`;
+      return `/${locale}${normalizedHref}`;
+    };
 
     const handleLinkClick = () => {
       if (isNavMenuOpen) {
@@ -58,7 +77,7 @@ export const NavButton = observer(
 
     return (
       <Link
-        href={link}
+        href={getLocalizedHref(link)}
         className={`${styles.navButton} ${styles[`navButton_${position}`]} ${
           dark ? styles.DarkButton : ""
         }`}

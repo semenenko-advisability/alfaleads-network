@@ -1,7 +1,9 @@
+"use client";
 import { useState } from "react";
 import styles from "@/styles/ui/authButton.module.scss";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 interface AuthButtonProps {
   text: string;
@@ -10,6 +12,10 @@ interface AuthButtonProps {
 export const AuthButton = ({ text }: AuthButtonProps) => {
   const t = useTranslations("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const locale = useLocale();
+
+  const getHref = (path: string) => `/${locale}${path}`;
 
   return (
     <div
@@ -30,11 +36,17 @@ export const AuthButton = ({ text }: AuthButtonProps) => {
 
       {isMenuOpen && (
         <div className={styles.dropdownMenu}>
-          <Link href="/affiliates/form" className={styles.dropdownButton}>
+          <Link
+            href={getHref("/affiliates/form")}
+            className={styles.dropdownButton}
+          >
             {t("nav_menu_affiliates")}
           </Link>
 
-          <Link href="/advertisers/form" className={styles.dropdownButton}>
+          <Link
+            href={getHref("/advertisers/form")}
+            className={styles.dropdownButton}
+          >
             {t("nav_menu_advertisers")}
           </Link>
         </div>
