@@ -12,7 +12,7 @@ const toSlug = (str: string) =>
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } }
 ) {
   try {
     if (!BASE_URL || !TOKEN) {
@@ -22,8 +22,10 @@ export async function GET(
       );
     }
 
+    const { params } = context;
     const { id } = params;
-    const localeParam = request.nextUrl.searchParams.get("locale") ?? "en";
+
+    const localeParam = new URL(request.url).searchParams.get("locale") ?? "en";
 
     const url = `${BASE_URL}/api/articles/${id}?populate[preview_image]=true&locale=${localeParam}`;
 
