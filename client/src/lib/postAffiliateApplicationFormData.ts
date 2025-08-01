@@ -12,12 +12,11 @@ export const postAffiliateApplicationFormData = async (
   if (data.documents && data.documents.length > 0) {
     for (const doc of data.documents) {
       const formData = new FormData();
-      formData.append("type", "image");
       formData.append("file", doc);
 
       try {
         const docConvertResponse = await axios.post(
-          "https://staff.alfaleads.tech/upload/file/heap/",
+          "/api/affiliate/upload",
           formData,
           {
             headers: {
@@ -27,11 +26,9 @@ export const postAffiliateApplicationFormData = async (
         );
         console.log("docConvertResponse.data:", docConvertResponse.data);
 
-        const path = docConvertResponse.data?.url;
-        if (path) {
-          statsUrls.push(
-            path.replace("%host%", "https://staff.alfaleads.tech/storage")
-          );
+        const url = docConvertResponse.data?.url as string | undefined;
+        if (url) {
+          statsUrls.push(url);
         }
       } catch (error) {
         console.error("Error uploading documents:", error);
@@ -69,6 +66,7 @@ export const postAffiliateApplicationFormData = async (
     networks: data.CPA || "",
     traffic_sources: data.trafficSources || "",
     messengers: messengers.length > 0 ? messengers : undefined,
+    location: data.targetRegions || "",
     ref,
     stats: statsUrls,
     categories: Array.isArray(data.verticals) ? data.verticals : [],

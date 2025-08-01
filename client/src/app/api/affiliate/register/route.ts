@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
         { status: 500 }
       );
     }
+    console.log("Outgoing payload to Alfaleads:", payload);
 
     const { data: responseData, status } = await axios.post(
       `${url}/api/alfaleads/affiliate/register`,
