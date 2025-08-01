@@ -17,11 +17,23 @@ type SlimArticle = Pick<
   "documentId" | "main_title" | "preview_image"
 >;
 
+const isServer = typeof window === "undefined";
+
 export const fetchTwoLatestArticles = async (
   locale: string = "en"
 ): Promise<ArticleTypes[]> => {
-  if (!token) {
-    throw new Error("STRAPI API token is not set in environment variables");
+  if (!isServer) {
+    // On the client, call the secure proxy API route (no token needed on client)
+    const { data } = await axios.get<ArticleTypes[]>(
+      `/api/strapi/articles?locale=${locale}&limit=2`
+    );
+    return data;
+  }
+
+  if (!token || !BASE_URL) {
+    throw new Error(
+      "STRAPI API credentials are not set in environment variables"
+    );
   }
 
   const response = await axios.get(
@@ -52,8 +64,17 @@ export const fetchTwoLatestArticles = async (
 export const fetchArticles = async (
   locale: string = "en"
 ): Promise<ArticleTypes[]> => {
-  if (!token) {
-    throw new Error("STRAPI API token is not set in environment variables");
+  if (!isServer) {
+    const { data } = await axios.get<ArticleTypes[]>(
+      `/api/strapi/articles?locale=${locale}`
+    );
+    return data;
+  }
+
+  if (!token || !BASE_URL) {
+    throw new Error(
+      "STRAPI API credentials are not set in environment variables"
+    );
   }
 
   const response = await axios.get(
@@ -64,8 +85,6 @@ export const fetchArticles = async (
       },
     }
   );
-
-  console.log("response", response);
 
   const articles = response.data.data.map((item: SlimArticle) => {
     const imageUrl = getStrapiMediaUrl(item.preview_image?.url) ?? "";

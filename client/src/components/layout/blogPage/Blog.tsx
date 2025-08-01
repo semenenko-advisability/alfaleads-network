@@ -47,7 +47,7 @@ export const Blog = () => {
         {others.map((article) => (
           <Link
             key={article.slug}
-            href={`/blog/${article.slug}`}
+            href={`/${locale}/blog/${article.slug}`}
             className={styles.articleLink}
           >
             <ArticleSmallImage src={article.imageUrl} />
