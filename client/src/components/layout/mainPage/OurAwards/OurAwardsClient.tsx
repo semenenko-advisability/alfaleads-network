@@ -93,7 +93,6 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
           <div className={styles.mobile_awardsHeader}>
             <div className={styles.videoContainer}>
               <video
-                controls
                 autoPlay
                 muted
                 loop
@@ -101,7 +100,20 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                 className={styles.video}
                 preload="auto"
               >
-                <source src={videoUrl} type="video/webm" />
+                {videoUrl.endsWith(".webm") ? (
+                  <>
+                    <source src={videoUrl} type="video/webm" />
+                    <source
+                      src={videoUrl.replace(/\.webm$/, ".mp4")}
+                      type="video/mp4"
+                    />
+                  </>
+                ) : (
+                  <source
+                    src={videoUrl}
+                    type={`video/${videoUrl.split(".").pop()}`}
+                  />
+                )}
               </video>
             </div>
           </div>
