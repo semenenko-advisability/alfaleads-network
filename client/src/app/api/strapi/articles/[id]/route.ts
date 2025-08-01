@@ -12,7 +12,7 @@ const toSlug = (str: string) =>
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     if (!BASE_URL || !TOKEN) {
@@ -22,7 +22,7 @@ export async function GET(
       );
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     const localeParam = new URL(request.url).searchParams.get("locale") ?? "en";
 
