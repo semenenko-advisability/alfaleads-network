@@ -3,32 +3,32 @@ import { Control, Controller } from "react-hook-form";
 import { AffiliateApplicationFormValues } from "../types";
 import { getVerticals } from "@/constants/verticals";
 import { Select } from "@/components/ui/Select";
-import { useTranslations } from "next-intl";
-// import { getCountryOptions } from "@/constants/countries";
+import { useLocale, useTranslations } from "next-intl";
 import { Input } from "@/components/ui/Input";
 import { getBoolean } from "@/constants/boolean";
-import { fetchCountries } from "@/lib/fetchCountries";
-import { useEffect, useState } from "react";
+// import { fetchCountries } from "@/lib/fetchCountries";
+// import { useEffect, useState } from "react";
+import { getCountryOptions } from "@/constants/countries";
 
 interface StepThreeProps {
   control: Control<AffiliateApplicationFormValues>;
 }
 
 export const StepThree = ({ control }: StepThreeProps) => {
-  const [countries, setCountries] = useState([]);
-  // const locale = useLocale();
+  // const [countries, setCountries] = useState([]);
+  const locale = useLocale();
   const t = useTranslations();
-  // const countryOptions = getCountryOptions(locale);
+  const countryOptions = getCountryOptions(locale);
   const verticals = getVerticals(t);
   const booleanOptions = getBoolean(t);
 
-  useEffect(() => {
-    const fetchCountriesData = async () => {
-      const countries = await fetchCountries();
-      setCountries(countries);
-    };
-    fetchCountriesData();
-  }, []);
+  // useEffect(() => {
+  //   const fetchCountriesData = async () => {
+  //     const countries = await fetchCountries();
+  //     setCountries(countries);
+  //   };
+  //   fetchCountriesData();
+  // }, []);
 
   return (
     <>
@@ -58,7 +58,7 @@ export const StepThree = ({ control }: StepThreeProps) => {
             placeholder={t("form_target_regions_placeholder")}
             value={field.value || []}
             onChange={field.onChange}
-            options={countries}
+            options={countryOptions}
             errorMessage={fieldState.error?.message}
             isMultiple
           />

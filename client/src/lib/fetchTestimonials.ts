@@ -5,8 +5,8 @@ import {
 import axios from "axios";
 import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
-const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
-const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL;
+const token = process.env.STRAPI_API_TOKEN;
+const BASE_URL = process.env.STRAPI_API_URL;
 export const fetchTestimonials = async (
   locale: string = "en"
 ): Promise<TestimonialTypes[]> => {

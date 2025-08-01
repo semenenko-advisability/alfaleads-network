@@ -93,8 +93,8 @@ export const Form = observer(() => {
   );
 
   const formId = isEn
-    ? `${process.env.NEXT_PUBLIC_HS_FORM_ID_EN}`
-    : `${process.env.NEXT_PUBLIC_HS_FORM_ID_RU}`;
+    ? `${process.env.HS_FORM_ID_EN}`
+    : `${process.env.HS_FORM_ID_RU}`;
 
   const onSubmit = (data: AdvertiserApplicationFormValues) => {
     console.log("Form submitted:", data);

@@ -5,8 +5,12 @@ export const postAffiliateApplicationFormData = async (
   data: AffiliateApplicationFormSchema,
   locale: string
 ) => {
-  const url = process.env.NEXT_PUBLIC_AFFISE_URL;
-  const token = process.env.NEXT_PUBLIC_AFFISE_API_KEY;
+  const url = process.env.AFFISE_URL;
+  const token = process.env.AFFISE_API_KEY;
+
+  if (!url || !token) {
+    throw new Error("Missing env variables");
+  }
 
   //stats
   let statsUrls: string[] = [];
@@ -53,12 +57,11 @@ export const postAffiliateApplicationFormData = async (
       data.messengers === "telegram" && !data.username.startsWith("@")
         ? `@${data.username}`
         : data.username;
-  
+
     messengers.push({
       [data.messengers]: formattedUsername,
     });
   }
-  
 
   //refferedByPartner
   const ref = data.refferedByPartner === "Yes" ? true : false;

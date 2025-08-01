@@ -49,7 +49,7 @@ export const postAdvertiserApplicationFormData = async (
 
   try {
     const response = await axios.post(
-      `https://api.hsforms.com/submissions/v3/integration/submit/${process.env.NEXT_PUBLIC_HS_PORTAL_ID}/${formId}`,
+      `https://api.hsforms.com/submissions/v3/integration/submit/${process.env.HS_PORTAL_ID}/${formId}`,
       {
         fields: payload,
         legalConsentOptions,

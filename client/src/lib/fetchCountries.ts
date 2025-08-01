@@ -1,8 +1,8 @@
 import axios from "axios";
 
 export const fetchCountries = async () => {
-  const url = process.env.NEXT_PUBLIC_AFFISE_URL;
-  const token = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
+  const url = process.env.AFFISE_URL;
+  const token = process.env.AFFISE_TOKEN;
 
   if (!url || !token) {
     throw new Error("Missing env variables");

@@ -3,7 +3,7 @@ export const getStrapiMediaUrl = (
 ): string | null => {
   if (!path) return null;
 
-  const BASE_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL ?? "";
+  const BASE_URL = process.env.STRAPI_API_URL ?? "";
 
   if (/^https?:\/\//.test(path)) {
     return path;
