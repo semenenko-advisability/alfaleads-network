@@ -4,7 +4,7 @@ import ChevronLeft from "@/assets/icons/chevron-left.svg";
 import ChevronRight from "@/assets/icons/chevron-right.svg";
 import { useQuery } from "@tanstack/react-query";
 import { fetchTestimonials } from "@/lib/fetchTestimonials";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
 import React, { useRef, useState } from "react";
@@ -19,6 +19,7 @@ interface TestimonialsClientProps {
 export const TestimonialsClient = ({
   initialTestimonials,
 }: TestimonialsClientProps) => {
+  const t = useTranslations("");
   const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
   const {
@@ -57,10 +58,7 @@ export const TestimonialsClient = ({
 
   return (
     <section className={styles.testimonials}>
-      <h2 className={styles.testimonialsTitle}>
-        This is what partners
-        <span className={styles.newLine}>say about us</span>
-      </h2>
+      <h2 className={styles.testimonialsTitle}>{t("testimonials_title")}</h2>
 
       <div className={styles.testimonialsContainer}>
         <div className={styles.mobileDisabled}>

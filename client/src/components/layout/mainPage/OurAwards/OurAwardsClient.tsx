@@ -84,6 +84,8 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
     return <div className={styles.ourAwards}>You dont have awards to show</div>;
   }
 
+  const videoUrl = awards[0].mediaUrl ?? "";
+
   return (
     <section className={styles.ourAwards}>
       {isMobile && (
@@ -98,8 +100,7 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                 className={styles.video}
                 preload="auto"
               >
-                <source src={awards[0].mediaUrl!} type="video/webm" />
-                Your browser does not support the video tag.
+                <source src={videoUrl} type="video/webm" />
               </video>
             </div>
           </div>

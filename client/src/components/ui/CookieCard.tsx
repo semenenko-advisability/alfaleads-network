@@ -13,17 +13,18 @@ export const CookieCard = observer(() => {
   const locale = useLocale();
   const { isOpen, toggleModal } = cookiesModalStore;
   const [mounted, setMounted] = useState(false);
-  const { hasChoice, acceptCookies, declineCookies } = useCookieConsent();
+  const { hasChoice, acceptCookies, declineCookies, isLoading } =
+    useCookieConsent();
 
-  useEffect(() => {
-    setMounted(true);
-
-    if (!hasChoice) {
-      setTimeout(() => {
-        toggleModal(true);
-      }, 1000);
-    }
-  }, [hasChoice]);
+    useEffect(() => {
+      setMounted(true);
+    
+      if (!isLoading && !hasChoice) {
+        setTimeout(() => {
+          toggleModal(true);
+        }, 1000);
+      }
+    }, [isLoading, hasChoice]);
 
   const handleAccept = () => {
     acceptCookies();
