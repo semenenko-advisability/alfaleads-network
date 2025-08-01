@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const BASE_URL = process.env.STRAPI_API_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -11,8 +11,8 @@ const toSlug = (str: string) =>
     .replace(/\s+/g, "-");
 
 export async function GET(
-  request: NextRequest,
-  context: { params: { id: string } }
+  request: Request,
+  { params }: { params: { id: string } }
 ) {
   try {
     if (!BASE_URL || !TOKEN) {
@@ -22,7 +22,6 @@ export async function GET(
       );
     }
 
-    const { params } = context;
     const { id } = params;
 
     const localeParam = new URL(request.url).searchParams.get("locale") ?? "en";
