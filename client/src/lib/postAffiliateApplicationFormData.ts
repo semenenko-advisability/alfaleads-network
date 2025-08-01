@@ -12,11 +12,12 @@ export const postAffiliateApplicationFormData = async (
   if (data.documents && data.documents.length > 0) {
     for (const doc of data.documents) {
       const formData = new FormData();
+      formData.append("type", "image");
       formData.append("file", doc);
 
       try {
         const docConvertResponse = await axios.post(
-          "/api/affiliate/upload",
+          "https://staff.alfaleads.tech/upload/file/heap/",
           formData,
           {
             headers: {
@@ -26,9 +27,11 @@ export const postAffiliateApplicationFormData = async (
         );
         console.log("docConvertResponse.data:", docConvertResponse.data);
 
-        const url = docConvertResponse.data?.url as string | undefined;
-        if (url) {
-          statsUrls.push(url);
+        const path = docConvertResponse.data?.url as string | undefined;
+        if (path) {
+          statsUrls.push(
+            path.replace("%host%", "https://staff.alfaleads.tech/storage")
+          );
         }
       } catch (error) {
         console.error("Error uploading documents:", error);
@@ -77,12 +80,24 @@ export const postAffiliateApplicationFormData = async (
     discovery_info: data.howDidYouHearAboutUs || "",
   };
 
+  const affiseUrl = process.env.NEXT_PUBLIC_AFFISE_URL;
+  const affiseToken = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
+
+  if (!affiseUrl || !affiseToken) {
+    throw new Error("Missing AFFISE environment variables");
+  }
+
   try {
-    const response = await axios.post("/api/affiliate/register", payload, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    const response = await axios.post(
+      `${affiseUrl}/api/alfaleads/affiliate/register`,
+      payload,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${affiseToken}`,
+        },
+      }
+    );
 
     return response;
   } catch (error) {
