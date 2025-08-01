@@ -6,7 +6,7 @@ export const postAffiliateApplicationFormData = async (
   locale: string
 ) => {
   const url = process.env.AFFISE_URL;
-  const token = process.env.AFFISE_API_KEY;
+  const token = process.env.AFFISE_TOKEN;
 
   if (!url || !token) {
     throw new Error("Missing env variables");
