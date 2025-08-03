@@ -61,6 +61,7 @@ export const postAffiliateApplicationFormData = async (
 
   const payload = {
     lang: locale,
+    location: locale,
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
@@ -69,7 +70,6 @@ export const postAffiliateApplicationFormData = async (
     networks: data.CPA || "",
     traffic_sources: data.trafficSources || "",
     messengers: messengers.length > 0 ? messengers : undefined,
-    location: data.targetRegions || "",
     ref,
     stats: statsUrls,
     categories: Array.isArray(data.verticals) ? data.verticals : [],

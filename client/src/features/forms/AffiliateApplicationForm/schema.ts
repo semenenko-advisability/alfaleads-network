@@ -13,20 +13,26 @@ export const createAffiliateApplicationFormSchema = (
     email: z.string().email({ message: t("validation_email_invalid") }),
     password: z
       .string()
-      .min(6, { message: t("validation_password_min_length") }),
+      .min(8, { message: t("validation_password_min_length") })
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        {
+          message: t("validation_password_format"),
+        }
+      ),
     messengers: z
       .string()
       .min(1, { message: t("validation_messenger_required") })
       .regex(/^[^,;\/\|\+\-\(\)\[\]]+$/, {
         message: t("validation_messenger_single_only"),
       }),
-    username: z
-      .string()
-      // .regex(/^@.+/, { message: t("validation_username_format") })
-      .min(1, { message: t("validation_username_required") }),
+    username: z.string().min(1, { message: t("validation_username_required") }),
     experience: z.string().optional(),
     cannotAccessStats: z.boolean().optional(),
-    documents: z.array(z.instanceof(File)).optional(),
+    documents: z
+      .array(z.instanceof(File))
+      .max(7, { message: t("validation_documents_max") })
+      .optional(),
     CPA: z.string().optional(),
     trafficSources: z.string().optional(),
     verticals: z.array(z.string()).optional(),

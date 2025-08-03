@@ -51,8 +51,8 @@ export const StepTwo = ({ control }: StepTwoProps) => {
               value={field.value || []}
               onChange={field.onChange}
               accept=".png,.jpg,.jpeg"
-              multiple={false}
-              maxFiles={3}
+              multiple={true}
+              maxFiles={7}
               maxSize={5 * 1024 * 1024} // 5MB
               required={!cannotAccessStats}
             />
