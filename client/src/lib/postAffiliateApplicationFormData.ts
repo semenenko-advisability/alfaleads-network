@@ -61,7 +61,7 @@ export const postAffiliateApplicationFormData = async (
 
   const payload = {
     lang: locale,
-    location: locale,
+    location: "ES",
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
@@ -79,6 +79,8 @@ export const postAffiliateApplicationFormData = async (
     newsletter: data.subscribeToNewsletter ?? false,
     discovery_info: data.howDidYouHearAboutUs || "",
   };
+
+  console.log("location:", payload.location);
 
   const affiseUrl = process.env.NEXT_PUBLIC_AFFISE_URL;
   const affiseToken = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
