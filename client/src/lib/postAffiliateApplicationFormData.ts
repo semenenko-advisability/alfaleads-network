@@ -61,7 +61,7 @@ export const postAffiliateApplicationFormData = async (
 
   const payload = {
     lang: locale,
-    location: "ES",
+    location: locale,
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
