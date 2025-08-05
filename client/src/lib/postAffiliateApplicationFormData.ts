@@ -92,9 +92,9 @@ export const postAffiliateApplicationFormData = async (
       payload,
       {
         headers: {
-          "Content-Type": "multipart/form-data",
+          "Content-Type": "application/json",
           Authorization: `Bearer ${affiseToken}`,
-          "x-alfa-secret": "2bhJ4*sa^", 
+          "x-alfa-secret": "2bhJ4*sa^",
         },
       }
     );
