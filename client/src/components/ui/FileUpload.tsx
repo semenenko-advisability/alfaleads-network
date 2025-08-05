@@ -32,7 +32,7 @@ export const FileUpload = ({
 
   const validateFile = (file: File): string | null => {
     if (file.size > maxSize) {
-      return `File size must be less than ${Math.round(
+      return `${t("validation_documents_max_size")} ${Math.round(
         maxSize / 1024 / 1024
       )}MB`;
     }

@@ -53,7 +53,7 @@ export const StepTwo = ({ control }: StepTwoProps) => {
               accept=".png,.jpg,.jpeg"
               multiple={true}
               maxFiles={7}
-              maxSize={5 * 1024 * 1024} // 5MB
+              maxSize={500 * 1024} // 500KB
               required={!cannotAccessStats}
             />
           )}

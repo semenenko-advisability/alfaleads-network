@@ -536,5 +536,6 @@
   "seo_home_og_title": "Alfaleads Network — Global iGaming Affiliate Network.",
   "seo_home_og_description": "Let's turn your traffic into business.",
   "seo_home_structured_data_name": "Alfaleads Network",
-  "seo_home_structured_data_description": "Global iGaming affiliate network with deep SEO expertise, premium support and exclusive offers."
+  "seo_home_structured_data_description": "Global iGaming affiliate network with deep SEO expertise, premium support and exclusive offers.",
+  "validation_documents_max_size": "File size must be less than"
 }

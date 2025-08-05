@@ -61,7 +61,6 @@ export const postAffiliateApplicationFormData = async (
 
   const payload = {
     lang: locale,
-    location: "US",
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
@@ -80,8 +79,6 @@ export const postAffiliateApplicationFormData = async (
     discovery_info: data.howDidYouHearAboutUs || "",
   };
 
-  console.log("location:", payload.location);
-
   const affiseUrl = process.env.NEXT_PUBLIC_AFFISE_URL;
   const affiseToken = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
 
@@ -95,8 +92,9 @@ export const postAffiliateApplicationFormData = async (
       payload,
       {
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${affiseToken}`,
+          "x-alfa-secret": "2bhJ4*sa^", 
         },
       }
     );
