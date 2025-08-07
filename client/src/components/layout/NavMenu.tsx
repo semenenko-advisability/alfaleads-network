@@ -8,35 +8,48 @@ import styles from "@/styles/navMenu.module.scss";
 import { Burger } from "../ui/Burger";
 import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 export const NavMenu = observer(() => {
   const t = useTranslations("");
+  const locale = useLocale();
   const modalRoot = document.getElementById("modal");
   if (!modalRoot) return null;
 
   const isNavMenuOpen = navMenuStore.isOpen;
 
-  useEffect(() => {
+  const scrollYRef = useRef(0);
+
+  useLayoutEffect(() => {
     if (isNavMenuOpen) {
-      const scrollY = window.scrollY;
+      scrollYRef.current = window.scrollY;
 
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY}px`;
+      document.body.style.top = `-${scrollYRef.current}px`;
       document.body.style.width = "100%";
 
       return () => {
-        document.documentElement.style.overflow = "";
+        const html = document.documentElement;
+
+        // Temporarily disable smooth scrolling so the page jumps instantly back
+        const previousScrollBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+
+        html.style.overflow = "";
         document.body.style.overflow = "";
         document.body.style.position = "";
-        document.body.style.top = "";
         document.body.style.width = "";
+        document.body.style.top = "";
 
-        window.scrollTo(0, scrollY);
+        // Restore scroll position AFTER resetting styles so that scroll takes effect
+        window.scrollTo(0, scrollYRef.current);
+
+        // Restore previous scroll-behavior value (if any)
+        html.style.scrollBehavior = previousScrollBehavior;
       };
     }
   }, [isNavMenuOpen]);
@@ -131,7 +144,9 @@ export const NavMenu = observer(() => {
           <div className={styles.socialButtonsContainer}>
             <SocialMediaButton variant="instagram" opacity="100%" />
             <SocialMediaButton variant="linkedIn" opacity="100%" />
-            <SocialMediaButton variant="telegram36" opacity="100%" />
+            {locale === "ru" && (
+              <SocialMediaButton variant="telegram36" opacity="100%" />
+            )}
           </div>
 
           <div className={styles.mobile_burgerContainer}>

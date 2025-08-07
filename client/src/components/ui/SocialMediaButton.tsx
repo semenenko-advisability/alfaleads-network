@@ -32,7 +32,7 @@ export const SocialMediaButton = ({
   const locale = useLocale();
   const isEn = locale === "en";
 
-  const handleNavigate = () => {
+  const handleNavigate = async () => {
     let url: string;
 
     if (variant === "email" || variant === "email24") {
@@ -50,7 +50,36 @@ export const SocialMediaButton = ({
     } else if (variant === "linkedIn") {
       url = "https://www.linkedin.com/company/alfaleads/";
     } else if (variant === "share") {
-      url = link || "";
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Alfaleads Network",
+            text: "Discover Alfaleads Network - your trusted partner in affiliate marketing",
+            url: link || window.location.href,
+          });
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") {
+            console.log("Share was cancelled by user");
+            return;
+          } else {
+            console.log("Share failed with error:", error);
+            const urlToShare = link || window.location.href;
+            try {
+              navigator.clipboard.writeText(urlToShare);
+            } catch (error) {
+              console.error("Failed to copy link to clipboard:", error);
+              window.open(urlToShare, "_blank", "noopener,noreferrer");
+            }
+          }
+        }
+      } else {
+        window.open(
+          link || window.location.href,
+          "_blank",
+          "noopener,noreferrer"
+        );
+      }
+      return;
     } else {
       url = link || "";
     }

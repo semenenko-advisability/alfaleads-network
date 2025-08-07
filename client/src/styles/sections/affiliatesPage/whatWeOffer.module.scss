@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .whatWeOffer {
-  margin: 117px 118px 0 118px;
+  margin: 0 118px 0 118px;
 }
 
 .title {
@@ -27,7 +27,7 @@
 @media (max-width: 1200px) {
   //993
   .whatWeOffer {
-    margin: 117px 65px 0 65px;
+    margin: 0 20px 0 20px;
   }
 
   .title {
@@ -57,7 +57,7 @@
   //577
 
   .whatWeOffer {
-    margin: 179px 16px 0 16px;
+    margin: 0 16px 0 16px;
   }
 
   .title {
@@ -68,7 +68,7 @@
 
 @media (max-width: 576px) {
   .whatWeOffer {
-    margin: 179px 16px 0 16px;
+    margin: 0 16px 0 16px;
   }
 
   .title {

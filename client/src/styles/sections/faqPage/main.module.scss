@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .main {
-  margin: 220px 138px 0 138px;
+  margin: 0 138px 0 138px;
   display: flex;
   flex-direction: row;
   gap: 257px;
@@ -33,7 +33,7 @@
   }
 
   &:hover {
-    background-color: #434343;
+    background-color: $color-input-background-hover;
   }
 }
 
@@ -59,7 +59,7 @@
 @media (max-width: 1439px) {
   //1201
   .main {
-    margin: 220px 105px 0 105px;
+    margin: 0 105px 0 105px;
     gap: 123px;
   }
 }
@@ -67,7 +67,7 @@
 @media (max-width: 1200px) {
   //993
   .main {
-    margin: 220px 65px 0 65px;
+    margin: 0 65px 0 65px;
     gap: 56px;
   }
 
@@ -88,7 +88,7 @@
   //577
 
   .main {
-    margin: 160px 16px 0 16px;
+    margin: 0 16px 0 16px;
     gap: 39px;
   }
 
@@ -103,7 +103,7 @@
 
 @media (max-width: 576px) {
   .main {
-    margin: 125px 16px 0 16px;
+    margin: 0 16px 0 16px;
   }
 
   .title {

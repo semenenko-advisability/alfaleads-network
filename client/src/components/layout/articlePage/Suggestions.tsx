@@ -6,8 +6,10 @@ import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import { useState } from "react";
 
 export const Suggestions = () => {
+  const [hover, setHover] = useState<string | null>(null);
   const { id: slug } = useParams();
 
   const locale = useLocale();
@@ -47,7 +49,11 @@ export const Suggestions = () => {
         <Link
           key={article.slug}
           href={`/${locale}/blog/${article.slug}`}
-          className={styles.articleLink}
+          className={`${styles.articleLink} ${
+            hover === article.documentId ? styles.hovered : ""
+          }`}
+          onMouseEnter={() => setHover(article.documentId)}
+          onMouseLeave={() => setHover(null)}
         >
           <ArticleSmallImage src={article.imageUrl} />
           <h2 className={styles.articleTitle}>{article.title}</h2>

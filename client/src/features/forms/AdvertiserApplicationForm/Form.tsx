@@ -164,7 +164,6 @@ export const Form = observer(() => {
                         ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf"
                         : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"
                     }
-                    download="Alfaleads-Privacy-Policy.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -176,7 +175,6 @@ export const Form = observer(() => {
                         ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
                         : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
                     }
-                    download="Alfaleads-Terms-of-Use.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

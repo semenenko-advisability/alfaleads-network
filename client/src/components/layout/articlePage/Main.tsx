@@ -51,7 +51,7 @@ export const Main = () => {
       {!isMobile && (
         <div className={styles.shareContainer}>
           <p className={styles.createdAt}>{locale === "en" ? en : ru}</p>
-          <SocialMediaButton variant="share" link="" />
+          <SocialMediaButton variant="share"/>
         </div>
       )}
     </main>

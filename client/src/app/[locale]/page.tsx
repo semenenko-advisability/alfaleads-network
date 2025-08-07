@@ -18,6 +18,7 @@ import { Main } from "@/components/layout/mainPage/Main";
 import { FutureEvents } from "@/components/layout/mainPage/FutureEvents/FutureEvents";
 import styles from "@/styles/page.module.scss";
 import { WhatsNew } from "@/components/layout/mainPage/WhatsNew/WhatsNew";
+import { SectionName } from "@/components/ui/SectionName";
 
 export async function generateMetadata({
   params,
@@ -55,7 +56,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `/${locale}`,
       languages: {
-        en: "/en",
+        en: "/",
         ru: "/ru",
       },
     },
@@ -72,6 +73,7 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale });
   return (
     <>
       <OrganizationStructuredData
@@ -83,83 +85,136 @@ export default async function Home({
       <main>
         <Main />
 
-        <LayoutWrapper>
-          <About />
-          <div
-            className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
-          >
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
+        <>
+          <div className={styles.sectionNameAboutContainer}>
+            <SectionName sectionTitle={t("about_section_title")} />
           </div>
-        </LayoutWrapper>
+          <LayoutWrapper>
+            <About />
+            <div
+              className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
+            >
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+            </div>
+          </LayoutWrapper>
+        </>
 
-        <HorizontalLine />
-
-        <LayoutWrapper>
-          <WhatWeOffer />
-        </LayoutWrapper>
+        <>
+          <div className={styles.sectionNameWhatWeOfferContainer}>
+            <SectionName sectionTitle={t("what_we_offer_section_title")} />
+          </div>
+          <HorizontalLine />
+          <LayoutWrapper>
+            <WhatWeOffer />
+          </LayoutWrapper>
+        </>
 
         <div className={styles.mobileDisabled}>
           <HorizontalLine />
         </div>
 
-        <LayoutWrapper>
-          <div
-            className={`${styles.verticalLinesContainerCEOHeader} ${styles.mobileDisabled}`}
-          >
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-          </div>
-
-          <WordFromCEO />
-
-          <div
-            className={`${styles.verticalLinesContainerCEOFooter} ${styles.mobileDisabled}`}
-          >
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-          </div>
-        </LayoutWrapper>
-
-        <LayoutWrapper>
-          <SEO />
-          <div
-            className={`${styles.verticalLinesContainerSEO} ${styles.mobileDisabled}`}
-          >
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-            <VerticalLine height={122} />
-          </div>
-        </LayoutWrapper>
-
-        <div className={styles.mobileDisabled}>
-          <HorizontalLine />
+        <div
+          className={`${styles.verticalLinesContainerCEOHeader} ${styles.mobileDisabled}`}
+        >
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
+          <VerticalLine height={122} />
         </div>
 
-        <OurAwards />
+        <>
+          <div className={styles.sectionNameCEOContainer}>
+            <SectionName sectionTitle={t("ceo_section_title")} />
+          </div>
+          <LayoutWrapper>
+            <WordFromCEO />
 
-        <LayoutWrapper>
-          <Testimonials />
-        </LayoutWrapper>
+            <div
+              className={`${styles.verticalLinesContainerCEOFooter} ${styles.mobileDisabled}`}
+            >
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+            </div>
+          </LayoutWrapper>
+        </>
 
-        <Partners />
+        <>
+          <div className={styles.sectionNameSEOContainer}>
+            <SectionName sectionTitle={t("seo_section_title")} />
+          </div>
+          <LayoutWrapper>
+            <SEO />
+            <div
+              className={`${styles.verticalLinesContainerSEO} ${styles.mobileDisabled}`}
+            >
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+              <VerticalLine height={122} />
+            </div>
+          </LayoutWrapper>
+        </>
 
-        <MeetConnectBuild />
+        <>
+          <div className={styles.sectionNameAwardsContainer}>
+            <SectionName sectionTitle={t("awards_section_title")} />
+          </div>
+          <div className={styles.mobileDisabled}>
+            <HorizontalLine />
+          </div>
+          <OurAwards />
+        </>
 
-        <FutureEvents />
+        <>
+          <div className={styles.sectionNameTestimonialsContainer}>
+            <SectionName sectionTitle={t("testimonials_section_title")} />
+          </div>
+          <LayoutWrapper>
+            <Testimonials />
+          </LayoutWrapper>
+        </>
 
-        <MediaPartners />
+        <>
+          <div className={styles.sectionNamePartnersContainer}>
+            <SectionName sectionTitle={t("partners_section_title")} />
+          </div>
+          <Partners />
+        </>
 
-        <WhatsNew />
+        <>
+          <div className={styles.sectionNameMeetConnectBuildContainer}>
+            <SectionName sectionTitle={t("meet_connect_build_section_title")} />
+          </div>
+          <MeetConnectBuild />
+        </>
+
+        <>
+          <div className={styles.sectionNameFutureEventsContainer}>
+            <SectionName sectionTitle={t("future_events_section_title")} />
+          </div>
+          <FutureEvents />
+        </>
+
+        <>
+          <div className={styles.sectionNameMediaPartnersContainer}>
+            <SectionName sectionTitle={t("media_partners_section_title")} />
+          </div>
+          <MediaPartners />
+        </>
+
+        <>
+          <div className={styles.sectionNameWhatsNewContainer}>
+            <SectionName sectionTitle={t("whats_new_section_title")} />
+          </div>
+          <WhatsNew />
+        </>
 
         <GoUpButton />
       </main>

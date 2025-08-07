@@ -10,17 +10,19 @@ export const FutureEventCard = ({
 }: FutureEventTypes) => {
   const locale = useLocale();
   const formatTitle = (title: string) => {
-    const words = title.trim().split(" ");
+    const words = title.trim().split(/\s+/).filter(Boolean);
+
     if (words.length === 1) {
-      return { first: words[0], second: "" };
+      return { first: words[0], second: "", isTwoWords: false };
     }
 
     const first = words.slice(0, words.length - 1).join(" ");
     const second = words[words.length - 1].trim();
-    return { first, second };
+
+    return { first, second, isTwoWords: words.length === 2 };
   };
 
-  const { first, second } = formatTitle(name);
+  const { first, second, isTwoWords } = formatTitle(name);
 
   const formatEventDateRange = (
     event_start: string,
@@ -114,7 +116,12 @@ export const FutureEventCard = ({
     >
       <h2 className={styles.eventName}>
         {first}
-        {second && <span style={{ display: "block" }}>{second}</span>}
+        {second &&
+          (isTwoWords ? (
+            <span style={{ display: "block" }}>{second}</span>
+          ) : (
+            <span> {second}</span>
+          ))}
       </h2>
       <p className={styles.eventDate}>
         {formatEventDateRange(event_start, event_end, locale)}

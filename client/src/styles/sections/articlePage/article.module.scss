@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: 927px 1fr;
   grid-template-rows: auto auto;
-  column-gap: 80px;
+  column-gap: 30px;
 }
 
 .imageContainer {
@@ -129,7 +129,7 @@
   .contentContainer {
     width: 100%;
     box-sizing: border-box;
-    padding: 0 50px 0 50px;
+    padding: 0 34px 0 34px;
   }
 
   .imageContainer {
@@ -205,6 +205,7 @@
 
     p {
       margin-top: 20px;
+      font-size: 14px;
     }
   }
 }

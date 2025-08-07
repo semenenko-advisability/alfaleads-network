@@ -1,20 +1,40 @@
 {
+  "about_section_title": "О нас",
+  "what_we_offer_section_title": "Наши преимущества",
+  "ceo_section_title": "Слово CEO",
+  "seo_section_title": "SEO",
+  "awards_section_title": "Наши награды",
+  "testimonials_section_title": "Отзывы",
+  "partners_section_title": "Партнеры",
+  "meet_connect_build_section_title": "Встречаемся. Общаемся. Создаем.",
+  "future_events_section_title": "Встретимся на конференциях",
+  "media_partners_section_title": "Медиапартнеры",
+  "whats_new_section_title": "Наши новости",
+  "affiliates_section_title": "Аффилиаты",
+  "advertisers_section_title": "Рекламодатели",
+  "work_with_us_section_title": "Работа с нами",
+  "registration_section_title": "Регистрация",
+  "faq_section_title": "FAQ",
+  "blog_page_section_title": "Новости",
+  "article_page_section_title": "Блог",
   "video_not_supported": "Ваш браузер не поддерживает видео.",
   "ready_to_join": "Готовы начать?",
   "turn_traffic_into_business": "Превращаем ваш трафик в бизнес.",
   "affiliates": "Аффилиаты",
   "advertisers": "Рекламодатели",
   "global": "МЕЖДУНАРОДНАЯ",
+  "global_ru_first_part_mobile": "МЕЖДУ-",
+  "global_ru_second_part_mobile": "НАРОДНАЯ",
   "igaming": "ПАРТНЕРСКАЯ",
-  "affiliate": "",
-  "network": "СЕТЬ В iGAMING",
+  "affiliate": "СЕТЬ",
+  "network": "В iGAMING",
   "follow_us": "Подписывайтесь",
   "on_social_media": "на нас в соцсетях",
   "direct_advertisers": "Прямых рекламодателей\nна нашей платформе",
   "offers_worldwide": "Офферов для ГЕО\nпо всему миру",
   "average_growth": "Так в среднем выросли\nтоп-5 наших партнеров\nза прошедший год",
   "traffic_from_seo": "Процентов трафика\nс источника SEO",
-  "about_powered_by": "Работает на Alfaleads Group",
+  "about_powered_by": "Часть Alfaleads Group",
   "about_title": "Alfaleads Network",
   "about_description_1": "— единственная международная партнерская сеть в iGaming с глубокой экспертизой в SEO и многолетним опытом в других источниках.",
   "about_sources_title": "[ Источники, с которыми мы работаем ]",
@@ -42,7 +62,7 @@
   "seo_text": "Подбираем самые конвертящие офферы под кроссбренд — на любое ГЕО.",
   "seo_text_2": "Помогаем выбрать самую эффективную модель монетизации трафика, подходящую именно вам (CPA, RevShare, Hybrid, Flat Fee и др.).",
   "seo_text_3": "Быстро заполняем витрины на сайтах с общими ключами, предлагаем продажу листингов и прибыльные ставки для вебмастеров.",
-  "seo_text_4": "Глубоко разбираемся и в продуктовых метриках (NGR, sumdep, retention, in-out), и в инструментах аналитики (Ahrefs, Google Trends, Semrush, Similarweb и др.).",
+  "seo_text_4": "Глубоко разбираемся и в продуктовых метриках (NGR, sumdep, retention, in-out) и в инструментах аналитики (Ahrefs, Google Trends, Semrush, Similarweb и др.).",
   "seo_action_text": "Один шаг к профиту",
   "testimonials_title": "Что говорят наши партнеры",
   "faq": {
@@ -54,7 +74,7 @@
           {
             "question": "У меня возникли сложности при прохождении регистрации, к кому обратиться?",
             "answer": [
-              "Свяжись с нашей <support>Customer Care Team</support>, либо напишите нам на почту <email>support@alfaleads.info</email>. Менеджеры оперативно помогут решить возникшую проблему."
+              "Свяжитесь с нашей <support>Customer Care Team</support> либо напишите нам на почту <email>support@alfaleads.info</email>. Менеджеры оперативно помогут решить возникшую проблему."
             ]
           },
           {
@@ -78,7 +98,7 @@
           {
             "question": "Мне отказали в доступе. Что делать?",
             "answer": [
-              "Если пришло письмо с отказом, значит, указанной ранее информации было недостаточно. Дослать данные можно, связавшись с нашей <support>Customer Care Team</support>, либо написав на почту <emailnet>support@alfaleads.net</emailnet>."
+              "Если пришло письмо с отказом, значит, указанной ранее информации было недостаточно. Дослать данные можно, связавшись с нашей <support>Customer Care Team</support> либо написав на почту <emailnet>support@alfaleads.net</emailnet>."
             ]
           }
         ]
@@ -89,7 +109,7 @@
           {
             "question": "Как зарегистрироваться в Alfaleads Network?",
             "answer": [
-              "Заполните форму и приложите к ней актуальную статистику, отражающую ваш опыт залива. Чем подробнее будет описание, тем более интересное предложение мы сможем для вас подобрать."
+              "<form>Заполните форму</form> и приложите к ней актуальную статистику, отражающую ваш опыт залива. Чем подробнее будет описание, тем более интересное предложение мы сможем для вас подобрать."
             ]
           },
           {
@@ -289,7 +309,7 @@
           {
             "question": "Где я могу узнавать новости компании?",
             "answer": [
-              "Мы регулярно делимся новостями в своих каналах в <telegram>Telegram</telegram>, <instagram>Instagram</instagram>, а также в блоге на сайте Alfaleads Network."
+              "Мы регулярно делимся новостями в своих каналах в <telegram>Telegram</telegram>, <instagram>Instagram</instagram>, а также <blog>в блоге</blog> на сайте Alfaleads Network."
             ]
           },
           {
@@ -331,17 +351,17 @@
   "work_with_us_vertical": "Вертикаль",
   "work_with_us_vertical_value": "iGaming",
   "work_with_us_payment_models": "Модели выплат",
-  "work_with_us_payment_models_value": "CPA, CPL, RevShare, Hybrid & другие по запросу",
+  "work_with_us_payment_models_value": "CPA, CPL, RevShare, Hybrid и другие по запросу",
   "work_with_us_geo": "ГЕО",
   "work_with_us_geo_value": "175+ стран",
   "work_with_us_payment_methods": "Методы оплаты",
-  "work_with_us_payment_methods_value": "CAPITALIST, банковские карты, WIRE, Wise, PayPal & другие по запросу",
+  "work_with_us_payment_methods_value": "CAPITALIST, банковские карты, WIRE, Wise, PayPal и другие по запросу",
   "work_with_us_traffic_sources": "Источники",
-  "work_with_us_traffic_sources_value": "SEO, ASO, PPC, UAC, In-App, SMS, Email & другие по запросу",
+  "work_with_us_traffic_sources_value": "SEO, ASO, PPC, UAC, In-App, SMS, Email и другие по запросу",
   "what_we_offer_affiliates_title": "С вас — трафик, с нас —\nвсё остальное",
   "what_we_offer_fast_payouts": "Быстрые выплаты",
   "what_we_offer_fast_payouts_text": "Средний срок — 7 дней. Наша финподдержка быстро ответит на все возникающие вопросы",
-  "what_we_offer_dedicated_team": "Своя аффилейт-команда с SEO-экспертизой",
+  "what_we_offer_dedicated_team": "Своя аффилиейт-команда с SEO-экспертизой",
   "what_we_offer_dedicated_team_text": "Помощь в масштабировании доходов и в настройке аналитики для любого сайта",
   "what_we_offer_personalized": "Индивидуальный подход",
   "what_we_offer_personalized_text": "Увеличиваем ставки и капы, забираем все согласования с рекламодателем на себя",
@@ -354,7 +374,7 @@
   "registration_title": "3 шага к профиту\nс Alfaleads Network",
   "registration_button": "Начать зарабатывать",
   "registration_step1_title": "Пройдите регистрацию",
-  "registration_step1_text": "Заполните форму на сайте",
+  "registration_step1_text": "Заполните форму на сайте.",
   "registration_step2_title": "Дождитесь ответа от менеджера",
   "registration_step2_text": "После модерации вашей заявки мы свяжемся с вами, чтобы уточнить детали, а также поможем активировать личный кабинет на нашей платформе.",
   "registration_step3_title": "Выберите оффер и запустите кампанию",
@@ -458,7 +478,7 @@
   "advertisers_what_we_offer_seo_title": "SEO-прогноз",
   "advertisers_what_we_offer_seo_text": "60% трафика — SEO. Работаем с сайтами на Швецию, Австралию, Францию и другие профитные ГЕО, знаем EPC и точно прогнозируем бюджет",
   "advertisers_what_we_offer_brand_title": "Brand safety",
-  "advertisers_what_we_offer_brand_text": "Защитим ваш бренд — приведем весь трафик по бренд ключам вам",
+  "advertisers_what_we_offer_brand_text": "Защитим ваш бренд — приведем весь трафик по брендовым ключам вам",
   "seo_advertisers_title": "Партнерство с рекламодателями - Премиум iGaming трафик | Alfaleads Network",
   "seo_advertisers_description": "Премиум iGaming партнерская сеть для рекламодателей. 9 лет опыта, 175+ стран, проверенные партнеры и качественный трафик. Начните партнерство сегодня.",
   "seo_advertisers_keywords": "iGaming рекламодатель, партнерская сеть, премиум трафик, iGaming партнерство, качественные партнеры, игровой трафик, реклама казино, беттинг трафик, гемблинг маркетинг, iGaming продвижение",
@@ -469,7 +489,7 @@
   "seo_advertisers_structured_data_name": "Партнерство с рекламодателями Alfaleads Network",
   "seo_advertisers_structured_data_description": "Премиум iGaming партнерская сеть для рекламодателей с 9-летним опытом, работающая в 175+ странах с быстрыми выплатами и выделенной поддержкой.",
   "advertiser_form_title": "Форма регистрации рекламодателя",
-  "advertiser_form_description": "Пожалуйста, заполните форму заявки для связи с нашей командой. Мы свяжемся с вами в ближайшее время.",
+  "advertiser_form_description": "Пожалуйста, заполните форму заявки. Мы свяжемся с вами в ближайшее время.",
   "advertiser_form_company_name": "Название компании*",
   "advertiser_form_company_name_placeholder": "Название компании*",
   "advertiser_form_target_geos": "Какие GEO вас интересуют?*",

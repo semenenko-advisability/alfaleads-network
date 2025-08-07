@@ -52,11 +52,16 @@ export const FAQBlock = ({
       if (domNode.type === "tag" && LINKS[domNode.name as keyof typeof LINKS]) {
         const tag = domNode.name as keyof typeof LINKS;
         const href = LINKS[tag][locale] || LINKS[tag].en;
+        const isExternalLink =
+          href.startsWith("http") || href.startsWith("mailto:");
+
         return (
           <a
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(isExternalLink && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
             className={styles.link}
           >
             {domToReact(domNode.children as any, options)}

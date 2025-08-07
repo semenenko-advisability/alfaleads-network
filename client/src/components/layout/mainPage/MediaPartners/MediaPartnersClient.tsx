@@ -43,7 +43,7 @@ export const MediaPartnersClient = ({
   }
 
   const modifiedMediaPartners = Array.from(
-    { length: 3 },
+    { length: 5 },
     () => mediaPartners
   ).flat();
 
@@ -56,8 +56,8 @@ export const MediaPartnersClient = ({
             <Image
               src={mediaPartner.iconUrl}
               alt={mediaPartner.name}
-              width={isMobile ? 65 : 100}
-              height={isMobile ? 65 : 100}
+              width={isMobile ? 120 : 170}
+              height={isMobile ? 60 : 60}
             />
           </div>
         ))}

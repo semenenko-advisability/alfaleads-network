@@ -1,7 +1,6 @@
 "use client";
 import { FutureEventCard } from "@/components/ui/FutureEventCard";
 import { ProgressDots } from "@/components/ui/ProgressDots";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchFutureEvents } from "@/lib/fetchFutureEvents";
 import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +8,7 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTranslations, useLocale } from "next-intl";
 import { FutureEventTypes } from "@/types/FutureEventTypes";
+import { Autoplay } from "swiper/modules";
 
 interface FutureEventsClientProps {
   initialFutureEvents: FutureEventTypes[];
@@ -19,7 +19,6 @@ export const FutureEventsClient = ({
 }: FutureEventsClientProps) => {
   const t = useTranslations();
   const locale = useLocale();
-  const isTablet = useMediaQuery("(max-width: 992px)");
   const [activeIndex, setActiveIndex] = useState(0);
 
   const {
@@ -60,6 +59,13 @@ export const FutureEventsClient = ({
         spaceBetween={20}
         allowTouchMove={true}
         onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+        loop={true}
+        modules={[Autoplay]}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
       >
         {futureEvents.map((event) => (
           <SwiperSlide key={event.id} className={styles.swiperSlide}>
@@ -75,12 +81,8 @@ export const FutureEventsClient = ({
         ))}
       </Swiper>
 
-      {isTablet && (
+      {futureEvents.length && (
         <ProgressDots length={futureEvents.length} active={activeIndex} />
-      )}
-
-      {futureEvents.length - 1 > 2 && (
-        <ProgressDots length={futureEvents.length - 1} active={activeIndex} />
       )}
     </section>
   );

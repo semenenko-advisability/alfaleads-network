@@ -1,7 +1,9 @@
+"use client";
 import styles from "@/styles/ui/articlesHeader.module.scss";
 import { ArticleBigImage } from "./ArticleBigImage";
 import { ArticleSmallImage } from "./ArticleSmallImage";
 import Link from "next/link";
+import { useState } from "react";
 
 interface ArticlesHeaderProps {
   latest: {
@@ -16,40 +18,46 @@ interface ArticlesHeaderProps {
     title: string;
     imageUrl: string;
   };
-  secondPositionUp?: boolean;
 }
 
 export const ArticlesHeader = ({
   latest,
   second,
-  secondPositionUp,
 }: ArticlesHeaderProps) => {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   return (
     <div className={styles.articlesHeader}>
       {/* latest article */}
-      <Link href={`/blog/${latest.slug}`} className={styles.link}>
-        <ArticleBigImage src={latest.imageUrl} />
-        <h3 className={styles.latestTitle}>{latest.title}</h3>
-      </Link>
-
-      {/* second article | Blog Page */}
-      {second && secondPositionUp && (
-        <Link href={`/blog/${second.slug}`} className={styles.link}>
-          <div className={styles.secondToTop}>
-            <ArticleSmallImage src={second.imageUrl} />
-            <h3 className={styles.secondTitle}>{second.title}</h3>
-          </div>
+      <div>
+        <Link
+          href={`/blog/${latest.slug}`}
+          className={`${styles.link} ${
+            hoveredId === latest.documentId ? styles.hovered : ""
+          }`}
+          onMouseEnter={() => setHoveredId(latest.documentId)}
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          <ArticleBigImage src={latest.imageUrl} />
         </Link>
-      )}
+      </div>
+      <h3 className={styles.latestTitle}>{latest.title}</h3>
 
       {/* second article | Main Page */}
-      {second && !secondPositionUp && (
-        <Link href={`/blog/${second.slug}`} className={styles.link}>
-          <div className={styles.secondToBottom}>
+      {second && (
+        <>
+          <Link
+            href={`/blog/${second.slug}`}
+            className={`${styles.link} ${styles.secondToBottom} ${
+              hoveredId === second.documentId ? styles.hovered : ""
+            }`}
+            onMouseEnter={() => setHoveredId(second.documentId)}
+            onMouseLeave={() => setHoveredId(null)}
+          >
             <ArticleSmallImage src={second.imageUrl} />
-          </div>
+          </Link>
           <h3 className={styles.secondTitle}>{second.title}</h3>
-        </Link>
+        </>
       )}
     </div>
   );

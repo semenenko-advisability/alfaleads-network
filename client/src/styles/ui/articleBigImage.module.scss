@@ -9,6 +9,12 @@
 .image {
   object-fit: cover;
   border-radius: 5px;
+  transition: 0.3s ease-in-out;
+  opacity: 1;
+}
+
+.hovered {
+  opacity: 0.8;
 }
 
 @media (max-width: 768px) {

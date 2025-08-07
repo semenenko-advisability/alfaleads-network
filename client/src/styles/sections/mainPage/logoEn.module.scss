@@ -1,0 +1,163 @@
+@import "@/styles/variables.scss";
+
+.logosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+}
+
+.relativeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo_global,
+.logo_igaming,
+.logo_affiliate,
+.logo_network {
+  font-size: 100px;
+  font-weight: 700;
+  font-family: "RFDewi Expanded", sans-serif;
+  color: $color-text;
+  line-height: 80%;
+}
+
+.logo_global {
+  align-self: flex-end;
+  padding-right: 20px;
+  margin-right: calc(1249px - 525px - 20px - 245px);
+}
+
+.logo_network {
+  padding-right: 20px;
+  align-self: flex-end;
+}
+
+.igamingAffiliateContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding-right: 20px;
+  align-self: flex-end;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 80px;
+  }
+
+  .logo_global {
+    align-self: flex-end;
+    padding-right: 20px;
+    margin-right: calc(1027px - 439px - 217px);
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+
+  .logosContainer {
+    top: 45%;
+  }
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 69px;
+  }
+
+  .logo_global {
+    align-self: flex-end;
+    padding-right: 20px;
+    margin-right: calc(894px - 381px - 189px);
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 57px;
+  }
+
+  .logo_global {
+    align-self: flex-end;
+    padding-right: 20px;
+    margin-right: calc(729px - 318px - 141px);
+  }
+
+  .logo_igaming {
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .igamingAffiliateContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    gap: 0;
+  }
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 55px;
+  }
+
+  .logo_global {
+    align-self: flex-end;
+    padding-right: 0;
+    margin-right: 37px;
+  }
+
+  .logo_igaming {
+    margin-right: 128px;
+  }
+
+  .logosContainer {
+    top: 310px;
+    gap: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .logosContainer {
+    top: 41%;
+  }
+
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 40px;
+  }
+
+  .logo_igaming {
+    margin-right: 102px;
+  }
+
+  .igamingAffiliateContainer {
+    padding-right: 16px;
+  }
+
+  .logo_network {
+    padding-right: 16px;
+  }
+}

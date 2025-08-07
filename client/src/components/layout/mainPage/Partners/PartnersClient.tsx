@@ -64,21 +64,21 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={isMobile ? 65 : 130}
-              height={isMobile ? 65 : 130}
+              width={isMobile ? 65 : 170}
+              height={isMobile ? 65 : 60}
             />
           </div>
         ))}
       </Marquee>
 
-      <Marquee style={{ marginTop: "25px" }}>
+      <Marquee style={{ marginTop: "80px" }}>
         {duplicatedSecondHalf.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={isMobile ? 65 : 130}
-              height={isMobile ? 65 : 130}
+              width={isMobile ? 65 : 170}
+              height={isMobile ? 65 : 60}
             />
           </div>
         ))}

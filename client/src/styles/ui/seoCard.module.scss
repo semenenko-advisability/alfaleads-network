@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .seoCard {
-  width: 243px;
+  width: 279px;
 }
 
 .dot {
@@ -36,6 +36,10 @@
 @media (max-width: 576px) {
   .seoCard {
     width: 259px;
+  }
+
+  .text {
+    width: 219px;
   }
 
   .text {

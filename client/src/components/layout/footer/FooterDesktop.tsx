@@ -121,7 +121,6 @@ export const FooterDesktop = () => {
                     position="footer"
                     link={getDocumentLink("cookies")}
                     dark
-                    manageCookies
                   />
                 </li>
               </ul>
@@ -158,13 +157,16 @@ export const FooterDesktop = () => {
                   link="https://www.linkedin.com/company/alfaleads/"
                 />
               </li>
-              <li>
-                <NavButton
-                  text="Telegram"
-                  position="footer"
-                  link="https://t.me/alfaleads_updates "
-                />
-              </li>
+
+              {locale === "ru" && (
+                <li>
+                  <NavButton
+                    text="Telegram"
+                    position="footer"
+                    link="https://t.me/alfaleads_updates "
+                  />
+                </li>
+              )}
             </ul>
             <div className={styles.columnExtraContent}>
               <ul>

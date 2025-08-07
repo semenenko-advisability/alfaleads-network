@@ -1,4 +1,22 @@
 {
+  "about_section_title": "About",
+  "what_we_offer_section_title": "What we offer",
+  "ceo_section_title": "Word from CEO",
+  "seo_section_title": "SEO",
+  "awards_section_title": "Our awards",
+  "testimonials_section_title": "Testimonials",
+  "partners_section_title": "Partners",
+  "meet_connect_build_section_title": "Meet. Connect. Build",
+  "future_events_section_title": "Future Events",
+  "media_partners_section_title": "Media Partners",
+  "whats_new_section_title": "What's new",
+  "affiliates_section_title": "Affiliates",
+  "work_with_us_section_title": "Work with us",
+  "registration_section_title": "Registration",
+  "faq_section_title": "FAQ",
+  "advertisers_section_title": "Advertisers",
+  "blog_page_section_title": "What's new",
+  "article_page_section_title": "Blog",
   "video_not_supported": "Your browser does not support the video tag.",
   "ready_to_join": "Ready to join?",
   "turn_traffic_into_business": "Let's turn your traffic into business.",
@@ -18,7 +36,7 @@
   "about_title": "Alfaleads Network",
   "about_description_1": " is the only iGaming affiliate network with in-depth SEO expertise on a global scale and years of hands-on experience in all other traffic sources.",
   "about_sources_title": "[ Sources we work with ]",
-  "about_sources": "SEO, ASO, PPC, UAC, In-App, Social, Influence, Email etc.",
+  "about_sources": "SEO, ASO, PPC, UAC, In-App, Social, Influence, Email, etc.",
   "what_we_offer_1_title": "Reliable traffic",
   "what_we_offer_1_text": "We work only with large, trusted affiliates and guarantee stable, high-quality traffic",
   "what_we_offer_2_title": "Top-performing offers",
@@ -89,7 +107,7 @@
           {
             "question": "How do I register with the Alfaleads Network?",
             "answer": [
-              "Fill out the application form and attach relevant stats that reflect your traffic experience. The more detailed your description, the better we can tailor our offer for you."
+              "<form>Fill out the application form</form> and attach relevant stats that reflect your traffic experience. The more detailed your description, the better we can tailor our offer for you."
             ]
           },
           {
@@ -289,7 +307,7 @@
           {
             "question": "Where can I follow company news?",
             "answer": [
-              "We share updates on our <telegram>Telegram</telegram> and <instagram>Instagram</instagram> channels, as well as in the blog section of the Alfaleads Network website."
+              "We share updates on our <telegram>Telegram</telegram> and <instagram>Instagram</instagram> channels, as well as <blog>in the blog section</blog> of the Alfaleads Network website."
             ]
           },
           {
@@ -309,7 +327,7 @@
   "media_partners_title": "Media Partners",
   "terms_of_use": "Terms of use",
   "privacy_policy": "Privacy policy",
-  "manage_cookies": "Manage cookies",
+  "manage_cookies": "Cookie Policy",
   "footer_join_us": "Join us",
   "footer_navigation": "Navigation",
   "footer_social": "Social",
@@ -343,7 +361,7 @@
   "what_we_offer_dedicated_team": "SEO-expert dedicated affiliate team",
   "what_we_offer_dedicated_team_text": "Support in scaling revenue and setting up analytics for any website",
   "what_we_offer_personalized": "Personalized Approach",
-  "what_we_offer_personalized_text": "We increase rates and caps, and handle all approvals with the advertiser ourselve",
+  "what_we_offer_personalized_text": "We increase rates and caps, and handle all approvals with the advertiser ourselves",
   "what_we_offer_statistics": "Statistics & Analytics",
   "what_we_offer_statistics_text": "Your personal manager provides you with all key campaign metrics upon request",
   "what_we_offer_customer_care": "Customer Care Team",
@@ -353,11 +371,11 @@
   "registration_title": "3 steps to join\nAlfaleads Network",
   "registration_button": "Start earning",
   "registration_step1_title": "Register",
-  "registration_step1_text": "Fill out the form on our website",
+  "registration_step1_text": "Fill out the form on our website.",
   "registration_step2_title": "Wait for a response from our team",
-  "registration_step2_text": "Once your application has been reviewed, we'll get in touch to clarify the details and help you activate your account on our platform",
+  "registration_step2_text": "Once your application has been reviewed, we'll get in touch to clarify the details and help you activate your account on our platform.",
   "registration_step3_title": "Choose an offer and launch your campaign",
-  "registration_step3_text": "Personal manager will help you pick the best product and funnel for your traffic",
+  "registration_step3_text": "Personal manager will help you pick the best product and funnel for your traffic.",
   "registration_step_count": "Step",
   "faq_description": "Here's top-5 most asked questions about working with Alfaleads Network",
   "faq_footer_text": "Any questions left?",
@@ -522,12 +540,12 @@
   "nav_menu_blog": "Blog",
   "nav_menu_faq": "FAQ",
   "nav_menu_careers": "Careers",
-  "nav_menu_login": "Login",
+  "nav_menu_login": "Log in",
   "nav_menu_register": "Register",
   "nav_menu_general_inquiries": "General inquiries",
   "cookieCard_title": "We use cookies!",
-  "cookieCard_description": "They make this website safer and easier to navigate. You can accept all cookies or disable optional ones. See more in our.",
-  "cookieCard_policy": "Cookie Policy",
+  "cookieCard_description": "They make this website safer and easier to navigate. You can accept all cookies or disable optional ones. See more in our",
+  "cookieCard_policy": "Cookie Policy.",
   "cookieCard_accept_button": "Accept all",
   "cookieCard_decline_button": "Disable optional",
   "seo_home_title": "Alfaleads Network — Global iGaming Affiliate Network.",

@@ -9,7 +9,7 @@
   align-items: center;
   gap: 95px;
   width: max-content;
-  animation: marquee-scroll 120s linear infinite;
+  animation: marquee-scroll 80s linear infinite;
 }
 
 @keyframes marquee-scroll {
@@ -29,7 +29,7 @@
     align-items: center;
     gap: 65px;
     width: max-content;
-    animation: marquee-scroll 120s linear infinite;
+    animation: marquee-scroll 80s linear infinite;
   }
 }
 

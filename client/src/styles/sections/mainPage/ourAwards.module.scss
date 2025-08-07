@@ -34,7 +34,12 @@
 
   .ourAwards,
   .ourAwardsLoading {
-    margin-top: 179px;
+    margin: 0;
+  }
+
+  .sliderContainer {
+    width: 100%;
+    margin: 0 45px;
   }
 
   .horizontalLine {
@@ -57,8 +62,9 @@
   }
 
   .videoContainer {
-    width: 328px;
+    width: calc(100% - 32px);
     height: 394px;
+    max-width: 528px;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);

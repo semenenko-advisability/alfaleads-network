@@ -47,6 +47,7 @@
 .authContainer {
   display: flex;
   flex-direction: row;
+  align-items: center;
   gap: 38px;
 }
 
@@ -62,19 +63,35 @@
 }
 
 .loginButton {
-  padding: 8px 16px;
-  border-radius: 5px;
+  position: relative;
+  padding: 0 0 2px 0;
   color: $color-text;
   font-size: 16px;
-  line-height: 100%;
   font-weight: 600;
   font-family: "RFDewi", sans-serif;
   cursor: pointer;
-  transition: all 0.3s ease;
   background-color: transparent;
   border: none;
-  &:hover {
-    text-decoration: underline;
+  border-radius: 0;
+  align-self: center;
+
+  border-bottom: 1px solid transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: $color-text;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
   }
 }
 

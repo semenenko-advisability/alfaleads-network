@@ -5,20 +5,32 @@ import Image from "next/image";
 import { ProgressDots } from "@/components/ui/ProgressDots";
 import { useState } from "react";
 import { MEET_CONNECT_BUILD_IMAGES } from "@/constants/meetConnectBuild";
+import { Autoplay } from "swiper/modules";
 
 export const MeetConnectBuild = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const duplicatedImages = [
+    ...MEET_CONNECT_BUILD_IMAGES,
+    ...MEET_CONNECT_BUILD_IMAGES,
+  ];
 
   return (
     <section className={styles.meetConnectBuild}>
       <Swiper
         slidesPerView={"auto"}
         spaceBetween={20}
-        loop={false}
+        loop={true}
+        modules={[Autoplay]}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
         allowTouchMove={true}
-        onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+        onSlideChange={(s) => setActiveIndex(s.realIndex)}
       >
-        {MEET_CONNECT_BUILD_IMAGES.map((image, index) => (
+        {duplicatedImages.map((image, index) => (
           <SwiperSlide key={index} className={styles.swiperSlide}>
             <Image
               src={image.src}
@@ -33,7 +45,7 @@ export const MeetConnectBuild = () => {
 
       <ProgressDots
         length={MEET_CONNECT_BUILD_IMAGES.length}
-        active={activeIndex}
+        active={activeIndex % MEET_CONNECT_BUILD_IMAGES.length}
       />
     </section>
   );

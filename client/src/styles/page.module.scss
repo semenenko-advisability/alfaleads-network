@@ -12,35 +12,132 @@
 }
 
 .verticalLinesContainer:nth-child(2) {
-  margin: 70px 138px 73px 0;
+  margin: 70px 138px 12px 0;
   justify-self: end;
 }
 
-.statisticsBannersContainer {
-  margin-top: 27px;
-  margin-bottom: 64px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 20px;
-}
-
 .verticalLinesContainerCEOHeader {
-  margin: 73px auto 136px auto;
+  margin: 73px auto 0 auto;
 }
 
 .verticalLinesContainerCEOFooter {
-  margin: 22px auto 97px auto;
+  margin: 22px auto 0 auto;
 }
 
 .verticalLinesContainerSEO {
-  margin: 72px auto 141px auto;
+  margin: 72px auto 0 auto;
+}
+
+.sectionNameWhatWeOfferContainer {
+  margin-bottom: 42px;
+}
+
+.sectionNameAboutContainer {
+  position: relative;
+  top: 21px;
+}
+
+.sectionNameCEOContainer {
+  margin-top: 46px;
+  margin-bottom: 71px;
+}
+
+.sectionNameSEOContainer {
+  margin-top: 20px;
+  margin-bottom: 58px;
+}
+
+.sectionNameAwardsContainer {
+  margin-top: 65px;
+  margin-bottom: 57px;
+}
+
+.sectionNameTestimonialsContainer {
+  margin-top: 76px;
+  margin-bottom: 44px;
+}
+
+.sectionNamePartnersContainer {
+  margin-top: 88px;
+  margin-bottom: 63px;
+}
+
+.sectionNameMeetConnectBuildContainer {
+  margin-top: 197px;
+  margin-bottom: 65px;
+}
+
+.sectionNameFutureEventsContainer {
+  margin-top: 161px;
+  margin-bottom: 65px;
+}
+
+.sectionNameMediaPartnersContainer {
+  margin-top: 78px;
+  margin-bottom: 95px;
+}
+
+.sectionNameWhatsNewContainer {
+  margin-top: 167px;
+  margin-bottom: 49px;
 }
 
 @media (max-width: 992px) {
   //769
   .mobileDisabled {
     display: none;
+  }
+  .sectionNameWhatWeOfferContainer,
+  .sectionNameAboutContainer {
+    margin-top: 100px;
+    margin-bottom: 0;
+  }
+
+  .sectionNameCEOContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameSEOContainer {
+    position: relative;
+    top: 60px;
+    margin-top: 60px;
+    margin-bottom: 0;
+  }
+
+  .sectionNameAwardsContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameTestimonialsContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNamePartnersContainer {
+    margin-top: 107px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameMeetConnectBuildContainer {
+    margin-top: 110px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameFutureEventsContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameMediaPartnersContainer {
+    margin-top: 100px;
+    margin-bottom: 70px;
+  }
+
+  .sectionNameWhatsNewContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
   }
 }
 

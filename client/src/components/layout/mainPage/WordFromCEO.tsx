@@ -8,7 +8,7 @@ import {
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { ProgressDots } from "@/components/ui/ProgressDots";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Controller } from "swiper/modules";
@@ -20,8 +20,8 @@ export const WordFromCEO = () => {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const t = useTranslations();
 
-  const swiperTopRef = useRef<SwiperType | null>(null);
-  const swiperBottomRef = useRef<SwiperType | null>(null);
+  const [swiperTop, setSwiperTop] = useState<SwiperType | null>(null);
+  const [swiperBottom, setSwiperBottom] = useState<SwiperType | null>(null);
 
   return (
     <section className={styles.wordFromCEO}>
@@ -30,20 +30,24 @@ export const WordFromCEO = () => {
           <Swiper
             modules={[Controller]}
             slidesPerView={1}
-            onSwiper={(swiper) => {
-              swiperTopRef.current = swiper;
-            }}
-            controller={{ control: swiperBottomRef.current }}
+            onSwiper={setSwiperTop}
+            controller={{ control: swiperBottom }}
             onSlideChange={(s) => setActiveIndex(s.activeIndex)}
           >
             <SwiperSlide>
               <CEOCardImage imagePath="/images/JuliaGerlein.png" />
-              <CEOCardName text={t("ceo_2_name")} position="CEO Alfaleads Network" />
+              <CEOCardName
+                text={t("ceo_2_name")}
+                position="CEO Alfaleads Network"
+              />
             </SwiperSlide>
 
             <SwiperSlide>
               <CEOCardImage imagePath="/images/RomanManuylov.png" />
-              <CEOCardName text={t("ceo_1_name")} position="CEO Alfaleads Group" />
+              <CEOCardName
+                text={t("ceo_1_name")}
+                position="CEO Alfaleads Group"
+              />
             </SwiperSlide>
           </Swiper>
 
@@ -54,10 +58,9 @@ export const WordFromCEO = () => {
           <Swiper
             modules={[Controller]}
             slidesPerView={1}
-            onSwiper={(swiper) => {
-              swiperBottomRef.current = swiper;
-            }}
-            controller={{ control: swiperTopRef.current }}
+            onSwiper={setSwiperBottom}
+            controller={{ control: swiperTop }}
+            onSlideChange={(s) => setActiveIndex(s.activeIndex)}
           >
             <SwiperSlide>
               <CEOCardText

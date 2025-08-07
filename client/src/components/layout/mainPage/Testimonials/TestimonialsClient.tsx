@@ -7,8 +7,7 @@ import { fetchTestimonials } from "@/lib/fetchTestimonials";
 import { useLocale, useTranslations } from "next-intl";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Swiper, SwiperClass, SwiperSlide } from "swiper/react";
-import React, { useRef, useState } from "react";
-import { CircleProgressBar } from "@/components/ui/CircleProgressBar";
+import React, { useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { TestimonialTypes } from "@/types/TestimonialTypes";
 
@@ -35,12 +34,6 @@ export const TestimonialsClient = ({
   });
 
   const swiperRef = useRef<SwiperClass | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const total = testimonials?.length || 1;
-  const step = 100 / total;
-  const leftProgress = 100 - activeIndex * step;
-  const rightProgress = (activeIndex + 1) * step;
 
   if (isLoading) {
     return (
@@ -62,19 +55,16 @@ export const TestimonialsClient = ({
 
       <div className={styles.testimonialsContainer}>
         <div className={styles.mobileDisabled}>
-          <CircleProgressBar progress={leftProgress}>
-            <button
-              className={styles.testimonialButton}
-              onClick={() => {
-                if (swiperRef.current && activeIndex > 0) {
-                  swiperRef.current.slidePrev();
-                }
-              }}
-              disabled={activeIndex === 0}
-            >
-              <ChevronLeft className={styles.iconLeft} />
-            </button>
-          </CircleProgressBar>
+          <button
+            className={styles.testimonialButton}
+            onClick={() => {
+              if (swiperRef.current) {
+                swiperRef.current.slidePrev();
+              }
+            }}
+          >
+            <ChevronLeft className={styles.iconLeft} />
+          </button>
         </div>
 
         <Swiper
@@ -84,7 +74,7 @@ export const TestimonialsClient = ({
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
           }}
-          onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+          loop={true}
         >
           {testimonials?.map((testimonial) => (
             <SwiperSlide key={testimonial.id}>
@@ -100,49 +90,40 @@ export const TestimonialsClient = ({
         </Swiper>
 
         <div className={styles.mobileDisabled}>
-          <CircleProgressBar progress={rightProgress}>
-            <button
-              className={styles.testimonialButton}
-              onClick={() => {
-                if (swiperRef.current && activeIndex < total - 1) {
-                  swiperRef.current.slideNext();
-                }
-              }}
-              disabled={activeIndex === total - 1}
-            >
-              <ChevronRight className={styles.iconRight} />
-            </button>
-          </CircleProgressBar>
+          <button
+            className={styles.testimonialButton}
+            onClick={() => {
+              if (swiperRef.current) {
+                swiperRef.current.slideNext();
+              }
+            }}
+          >
+            <ChevronRight className={styles.iconRight} />
+          </button>
         </div>
 
         <div className={styles.mobileProgressButtonsContainer}>
-          <CircleProgressBar progress={leftProgress}>
-            <button
-              className={styles.testimonialButton}
-              onClick={() => {
-                if (swiperRef.current && activeIndex > 0) {
-                  swiperRef.current.slidePrev();
-                }
-              }}
-              disabled={activeIndex === 0}
-            >
-              <ChevronLeft className={styles.iconLeft} />
-            </button>
-          </CircleProgressBar>
+          <button
+            className={styles.testimonialButton}
+            onClick={() => {
+              if (swiperRef.current) {
+                swiperRef.current.slidePrev();
+              }
+            }}
+          >
+            <ChevronLeft className={styles.iconLeft} />
+          </button>
 
-          <CircleProgressBar progress={rightProgress}>
-            <button
-              className={styles.testimonialButton}
-              onClick={() => {
-                if (swiperRef.current && activeIndex < total - 1) {
-                  swiperRef.current.slideNext();
-                }
-              }}
-              disabled={activeIndex === total - 1}
-            >
-              <ChevronRight className={styles.iconRight} />
-            </button>
-          </CircleProgressBar>
+          <button
+            className={styles.testimonialButton}
+            onClick={() => {
+              if (swiperRef.current) {
+                swiperRef.current.slideNext();
+              }
+            }}
+          >
+            <ChevronRight className={styles.iconRight} />
+          </button>
         </div>
       </div>
     </section>

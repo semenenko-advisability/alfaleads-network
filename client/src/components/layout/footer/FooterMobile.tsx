@@ -81,13 +81,16 @@ export const FooterMobile = () => {
                 link="https://www.linkedin.com/company/alfaleads/"
               />
             </li>
-            <li>
-              <NavButton
-                text="Telegram"
-                position="footer"
-                link="https://t.me/alfaleads_updates "
-              />
-            </li>
+
+            {locale === "ru" && (
+              <li>
+                <NavButton
+                  text="Telegram"
+                  position="footer"
+                  link="https://t.me/alfaleads_updates "
+                />
+              </li>
+            )}
           </ul>
         </nav>
 
@@ -134,7 +137,6 @@ export const FooterMobile = () => {
                   position="footer"
                   link={getDocumentLink("cookies")}
                   dark
-                  manageCookies
                 />
               </li>
               <li>

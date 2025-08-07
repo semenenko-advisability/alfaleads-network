@@ -6,6 +6,8 @@ import { StatisticBanner } from "@/components/ui/StatisticBanner";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import styles from "@/styles/sections/mainPage/main.module.scss";
+import { LogoRu } from "./LogoRu";
+import { LogoEn } from "./LogoEn";
 
 export const Main = async () => {
   const t = await getTranslations();
@@ -47,42 +49,7 @@ export const Main = async () => {
         />
       </div>
 
-      <h1 className={styles.logosContainer}>
-        <span
-          className={`${styles.logo_global} ${
-            locale === "ru" && styles.logo_global_ru
-          }`}
-        >
-          {t("global")}
-        </span>
-        <div
-          className={`${styles.igamingAffiliateContainer} ${
-            locale === "ru" && styles.igamingAffiliateContainer_ru
-          }`}
-        >
-          <span
-            className={`${styles.logo_igaming} ${
-              locale === "ru" && styles.logo_igaming_ru
-            }`}
-          >
-            {t("igaming")}
-          </span>
-          <span
-            className={`${styles.logo_affiliate} ${
-              locale === "ru" && styles.logo_affiliate_ru
-            }`}
-          >
-            {t("affiliate")}
-          </span>
-        </div>
-        <span
-          className={`${styles.logo_network} ${
-            locale === "ru" && styles.logo_network_ru
-          }`}
-        >
-          {t("network")}
-        </span>
-      </h1>
+      {locale === "ru" ? <LogoRu /> : <LogoEn />}
 
       {/* MOBILE */}
       <div className={styles.mobile_actionButtonsContainer}>
@@ -104,6 +71,8 @@ export const Main = async () => {
         <SocialMediaButton variant="instagram" />
 
         <SocialMediaButton variant="linkedIn" />
+
+        {locale === "ru" && <SocialMediaButton variant="telegram36" />}
       </div>
 
       <LayoutWrapper>

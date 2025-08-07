@@ -1,4 +1,3 @@
-import styles from "@/styles/sections/affiliatesPage/page.module.scss";
 import { Main } from "@/components/layout/shared/Main";
 import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WorkWithUs } from "@/components/layout/shared/WorkWithUs";
@@ -11,6 +10,8 @@ import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { GoUpButton } from "@/components/ui/GoUpButton";
+import { SectionName } from "@/components/ui/SectionName";
+import styles from "@/styles/sections/affiliatesPage/page.module.scss";
 
 export async function generateMetadata({
   params,
@@ -68,12 +69,17 @@ function AffiliatesPageContent() {
   return (
     <article itemScope itemType="https://schema.org/WebPage">
       <header>
-        <Main
-          title={t("affiliates_main_title")}
-          actionTextHighlight={t("affiliates_main_highlight")}
-          actionText={t("affiliates_main_text")}
-          readyText={t("affiliates_main_ready")}
-        />
+        <>
+          <div className={styles.sectionNameAffiliatesContainer}>
+            <SectionName sectionTitle={t("affiliates_section_title")} />
+          </div>
+          <Main
+            title={t("affiliates_main_title")}
+            actionTextHighlight={t("affiliates_main_highlight")}
+            actionText={t("affiliates_main_text")}
+            readyText={t("affiliates_main_ready")}
+          />
+        </>
 
         <div
           className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
@@ -87,13 +93,33 @@ function AffiliatesPageContent() {
         </div>
       </header>
 
-      <WorkWithUs />
+      <>
+        <div className={styles.sectionNameWorkWithUsContainer}>
+          <SectionName sectionTitle={t("work_with_us_section_title")} />
+        </div>
+        <WorkWithUs />
+      </>
 
-      <WhatWeOffer />
+      <>
+        <div className={styles.sectionNameWhatWeOfferContainer}>
+          <SectionName sectionTitle={t("what_we_offer_section_title")} />
+        </div>
+        <WhatWeOffer />
+      </>
 
-      <Registration />
+      <>
+        <div className={styles.sectionNameRegistrationContainer}>
+          <SectionName sectionTitle={t("registration_section_title")} />
+        </div>
+        <Registration />
+      </>
 
-      <FAQ />
+      <>
+        <div className={styles.sectionNameFAQContainer}>
+          <SectionName sectionTitle={t("faq_section_title")} />
+        </div>
+        <FAQ />
+      </>
 
       <GoUpButton />
     </article>

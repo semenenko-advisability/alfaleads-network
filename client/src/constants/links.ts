@@ -19,4 +19,12 @@ export const LINKS = {
     en: "https://instagram.com/alfaleads",
     ru: "https://instagram.com/alfaleads_ru",
   },
+  form: {
+    en: "/affiliates/form",
+    ru: "/ru/affiliates/form",
+  },
+  blog: {
+    en: "/blog",
+    ru: "/ru/blog",
+  },
 };

@@ -7,9 +7,71 @@
   width: fit-content;
 }
 
+.sectionNameAffiliatesContainer {
+  margin-top: 161px;
+  margin-bottom: 40px;
+}
+
+.sectionNameWorkWithUsContainer {
+  margin-top: 60px;
+  margin-bottom: 74px;
+}
+
+.sectionNameWhatWeOfferContainer {
+  margin-top: 28px;
+  margin-bottom: 74px;
+}
+
+.sectionNameRegistrationContainer {
+  margin-top: 69px;
+  margin-bottom: 74px;
+}
+
+.sectionNameFAQContainer {
+  margin-top: 110px;
+  margin-bottom: 74px;
+}
+
+@media (max-width: 1200px) {
+  //993
+}
+
 @media (max-width: 992px) {
   //769
   .mobileDisabled {
     display: none;
+  }
+
+  .sectionNameAffiliatesContainer {
+    margin-top: 120px;
+    margin-bottom: 18px;
+  }
+
+  .sectionNameWorkWithUsContainer {
+    margin-top: 62px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameWhatWeOfferContainer {
+    margin-top: 100px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameRegistrationContainer {
+    margin-top: 107px;
+    margin-bottom: 60px;
+  }
+
+  .sectionNameFAQContainer {
+    margin-top: 100px;
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+  .sectionNameAffiliatesContainer {
+    margin-top: 88px;
+    margin-bottom: 18px;
   }
 }

@@ -1,0 +1,20 @@
+@use "@/styles/variables" as *;
+
+.sectionName {
+  margin: 0;
+  margin-left: 20px;
+  font-size: 16px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  opacity: 50%;
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .sectionName {
+    margin-left: 16px;
+  }
+}

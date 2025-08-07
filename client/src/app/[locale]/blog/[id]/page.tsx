@@ -1,13 +1,10 @@
-import { Article } from "@/components/layout/articlePage/Article";
-import { Main } from "@/components/layout/articlePage/Main";
-import styles from "@/styles/sections/articlePage/page.module.scss";
-import { Suggestions } from "@/components/layout/articlePage/Suggestions";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
 import removeMarkdown from "remove-markdown";
+import { ArticleClient } from "@/components/layout/articlePage/ArticleClient";
 
 export async function generateMetadata({
   params,
@@ -110,15 +107,7 @@ export default async function ArticlePage({
 
       <Breadcrumb locale={locale} items={breadcrumbItems} />
 
-      <div className={styles.articlePage}>
-        <Main />
-
-        <Article />
-      </div>
-
-      <div className={styles.suggestionsContainer}>
-        <Suggestions />
-      </div>
+      <ArticleClient />
     </article>
   );
 }

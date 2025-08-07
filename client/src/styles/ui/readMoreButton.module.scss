@@ -1,7 +1,8 @@
 @use "@/styles/variables" as *;
 
 .readMoreButton {
-  margin-top: 80px;
+  position: relative;
+  margin-top: 60px;
   display: flex;
   flex-direction: row;
   gap: 6px;
@@ -14,6 +15,24 @@
   font-family: "RFDewi", sans-serif;
   cursor: pointer;
   justify-self: end;
+  border-bottom: 1px solid transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: $color-text;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 @media (max-width: 768px) {

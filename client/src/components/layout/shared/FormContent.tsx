@@ -1,10 +1,10 @@
 "use client";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { stepStore } from "@/store/stepStore";
-import styles from "@/styles/sections/shared/formContent.module.scss";
 import { observer } from "mobx-react-lite";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
+import styles from "@/styles/sections/shared/formContent.module.scss";
 
 interface FormContentProps {
   title: string;
@@ -15,6 +15,7 @@ interface FormContentProps {
 export const FormContent = observer(
   ({ title, description, children }: FormContentProps) => {
     const t = useTranslations();
+    const locale = useLocale();
 
     const pathname = usePathname();
 
@@ -120,7 +121,7 @@ export const FormContent = observer(
 
                   <a
                     className={styles.link}
-                    href="https://t.me/alfaleads_support"
+                    href="mailto:support@alfaleads.net"
                     target="_blank"
                   >
                     {t("form_support_email")}
@@ -157,24 +158,26 @@ export const FormContent = observer(
 
                 <a
                   className={styles.link}
-                  href="https://t.me/alfaleads_support"
+                  href="mailto:support@alfaleads.net"
                   target="_blank"
                 >
                   {t("form_support_email")}
                 </a>
               </div>
 
-              <div className={styles.socialWrapper}>
-                <SocialMediaButton variant="telegram" />
+              {locale === "ru" && (
+                <div className={styles.socialWrapper}>
+                  <SocialMediaButton variant="telegram" />
 
-                <a
-                  className={styles.link}
-                  href="https://t.me/alfa_support24"
-                  target="_blank"
-                >
-                  {t("form_support_telegram")}
-                </a>
-              </div>
+                  <a
+                    className={styles.link}
+                    href="https://t.me/alfa_support24"
+                    target="_blank"
+                  >
+                    {t("form_support_telegram")}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </section>

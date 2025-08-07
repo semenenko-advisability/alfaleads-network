@@ -7,8 +7,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocale } from "next-intl";
 import Link from "next/link";
 import { SkeletonBlogPage } from "./SkeletonBlogPage";
+import { useState } from "react";
 
 export const Blog = () => {
+  const [hover, setHover] = useState<string | null>(null);
   const locale = useLocale();
 
   const {
@@ -41,14 +43,18 @@ export const Blog = () => {
   return (
     <section className={styles.blog}>
       <h2 className="sr-only">Blog Articles</h2>
-      <ArticlesHeader latest={latest} second={second} secondPositionUp />
+      <ArticlesHeader latest={latest} second={second} />
 
       <div className={styles.othersContainer}>
         {others.map((article) => (
           <Link
             key={article.slug}
             href={`/${locale}/blog/${article.slug}`}
-            className={styles.articleLink}
+            className={`${styles.articleLink} ${
+              hover === article.documentId ? styles.hovered : ""
+            }`}
+            onMouseEnter={() => setHover(article.documentId)}
+            onMouseLeave={() => setHover(null)}
           >
             <ArticleSmallImage src={article.imageUrl} />
             <h3 className={styles.secondTitle}>{article.title}</h3>

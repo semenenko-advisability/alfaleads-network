@@ -1,5 +1,9 @@
 @use "@/styles/variables" as *;
 
+.seo {
+  margin-left: 20px;
+}
+
 .seoTitle {
   font-size: 38px;
   font-weight: 400;
@@ -20,7 +24,7 @@
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, auto);
   row-gap: 36px;
-  column-gap: 90px;
+  column-gap: 76px;
 }
 
 .actionContainer {
@@ -114,7 +118,7 @@
   //769
 
   .seo {
-    margin-top: 50px;
+    margin-top: 0;
   }
 
   .videoContainer {
@@ -154,7 +158,7 @@
 @media (max-width: 768px) {
   //577
   .seo {
-    margin-top: 173px;
+    margin-top: 0;
   }
 
   .video {
@@ -218,6 +222,7 @@
   }
 
   .seoTitle {
+    width: 250px;
     font-size: 30px;
   }
 

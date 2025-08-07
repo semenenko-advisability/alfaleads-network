@@ -53,61 +53,6 @@
   left: 375px;
 }
 
-.logosContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  position: absolute;
-  top: 50%;
-}
-
-.logo_global,
-.logo_igaming,
-.logo_affiliate,
-.logo_network,
-.logo_igaming_ru,
-.logo_affiliate_ru,
-.logo_network_ru {
-  font-size: 100px;
-  font-weight: 700;
-  font-family: "RFDewi Expanded", sans-serif;
-  color: $color-text;
-  line-height: 80%;
-}
-
-.logo_global {
-  align-self: center;
-  margin-left: 30px;
-}
-
-.logo_global_ru {
-  padding-right: 20px;
-  line-height: 100%;
-  align-self: flex-end;
-}
-
-.logo_affiliate_ru {
-  line-height: 100%;
-  display: none;
-}
-
-.logo_network {
-  padding-right: 20px;
-  align-self: flex-end;
-}
-
-.igamingAffiliateContainer_ru {
-  padding-right: 0;
-}
-
-.igamingAffiliateContainer {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-  padding-right: 20px;
-  align-self: flex-end;
-}
 
 .followUsContainer {
   position: absolute;
@@ -141,8 +86,9 @@
 }
 
 .statisticsBannersContainer {
-  margin-top: 27px;
-  margin-bottom: 48px;
+  width: 100%;
+  max-width: 1204px;
+  margin: 27px auto 48px auto;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -155,12 +101,6 @@
 
 @media (max-width: 1439px) {
   //1201
-  .logo_global,
-  .logo_igaming,
-  .logo_affiliate,
-  .logo_network {
-    font-size: 80px;
-  }
 
   .readyToJoin,
   .readyToJoin_subtitle {
@@ -174,24 +114,6 @@
 
 @media (max-width: 1200px) {
   //993
-
-  .logosContainer {
-    top: 45%;
-  }
-
-  .logo_global,
-  .logo_igaming,
-  .logo_affiliate,
-  .logo_network {
-    font-size: 69px;
-  }
-
-  .logo_global_ru,
-  .logo_igaming_ru,
-  .logo_affiliate_ru,
-  .logo_network_ru {
-    font-size: 60px;
-  }
 
   .readyToJoin,
   .readyToJoin_subtitle {
@@ -230,30 +152,7 @@
     overflow: hidden;
   }
 
-  .igamingAffiliateContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
 
-  .igamingAffiliateContainer_ru {
-    gap: 0;
-  }
-
-  .logo_global {
-    display: block;
-  }
-
-  .logo_igaming {
-    position: relative;
-  }
-
-  .logo_global_ru,
-  .logo_igaming_ru,
-  .logo_affiliate_ru,
-  .logo_network_ru {
-    font-size: 52px;
-  }
 
   .mobile_actionButtonsContainer {
     position: absolute;
@@ -284,24 +183,6 @@
   .readyToJoin,
   .readyToJoin_subtitle {
     font-size: 18px;
-  }
-
-  .logo_global,
-  .logo_igaming,
-  .logo_affiliate,
-  .logo_network {
-    font-size: 55px;
-  }
-
-  .logo_global_ru,
-  .logo_igaming_ru,
-  .logo_affiliate_ru,
-  .logo_network_ru {
-    font-size: 38px;
-  }
-
-  .logosContainer {
-    top: 310px;
   }
 
   .mobile_actionButtonsContainer {
@@ -349,24 +230,9 @@
     left: 32px;
   }
 
-  .logo_global_ru {
-    left: 0;
-  }
-
   .logo_igaming {
     position: relative;
     left: -72px;
-  }
-
-  .logo_igaming_ru {
-    left: 0;
-  }
-
-  .logo_global_ru,
-  .logo_igaming_ru,
-  .logo_affiliate_ru,
-  .logo_network_ru {
-    font-size: 27px;
   }
 
   .bgVideoContainer {
@@ -397,17 +263,9 @@
     gap: 74px;
   }
 
-  .logo_global_ru {
-    padding-right: 16px;
-    align-self: flex-end;
-  }
-
   .logo_network {
     padding-right: 16px;
     align-self: flex-end;
   }
 
-  .igamingAffiliateContainer {
-    padding-right: 16px;
-  }
 }

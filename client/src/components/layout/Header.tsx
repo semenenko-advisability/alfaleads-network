@@ -23,6 +23,8 @@ export const Header = observer(() => {
 
   const currentLocale = pathname.split("/")[1] || "en";
   const nextLocale = currentLocale === "en" ? "ru" : "en";
+  const isFormPage = pathname.includes("/form");
+  const welcomePage = currentLocale === "ru" ? "/ru" : "/";
 
   const handleScroll = useCallback(() => {
     if (isNavMenuOpen) {
@@ -80,7 +82,7 @@ export const Header = observer(() => {
         isVisible ? styles.visible : styles.hidden
       }`}
     >
-      <Link href={`/${currentLocale}`} className={styles.logoContainer}>
+      <Link href={welcomePage} className={styles.logoContainer}>
         <Image
           src="/icons/logo.svg"
           alt="Alfaleads Network"
@@ -103,7 +105,14 @@ export const Header = observer(() => {
           </div>
         )}
         <div className={styles.actionButtonsContainer}>
-          <LanguageSwitcher nextLocale={nextLocale} />
+          <div
+            style={{
+              opacity: isFormPage ? "0" : "1",
+              transition: "opacity 0.3s ease-in-out",
+            }}
+          >
+            <LanguageSwitcher nextLocale={nextLocale} />
+          </div>
 
           <Burger
             isActive={isNavMenuOpen}

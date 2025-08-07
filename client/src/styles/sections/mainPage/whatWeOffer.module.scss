@@ -1,6 +1,7 @@
 .whatWeOffer {
-  margin-top: 48px;
-  margin-bottom: 44px;
+  width: 100%;
+  max-width: 1219px;
+  margin: 48px auto 44px auto;
   display: flex;
   flex-direction: column;
 }
@@ -12,7 +13,7 @@
 }
 
 .horizontalLineContainer {
-  margin-top: 18px;
+  margin-top: 44px;
   margin-bottom: 47px;
 }
 
@@ -36,7 +37,7 @@
   }
 
   .whatWeOffer {
-    margin-top: 178px;
+    margin-top: 55px;
     margin-bottom: 44px;
   }
 

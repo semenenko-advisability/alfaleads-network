@@ -5,11 +5,15 @@
   grid-template-columns: 67% 1fr;
   grid-template-rows: auto auto;
   column-gap: 20px;
-  row-gap: 40px;
 }
 
 .link {
   text-decoration: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.hovered {
+  opacity: 0.8;
 }
 
 .latestTitle,
@@ -23,6 +27,7 @@
 }
 
 .latestTitle {
+  width: 69%;
   grid-column: 1 / 2;
   grid-row: 2 / 3;
 }
@@ -30,10 +35,6 @@
 .secondTitle {
   grid-column: 2 / 3;
   grid-row: 2 / 3;
-}
-
-.secondToTop {
-  align-self: flex-start;
 }
 
 .secondToBottom {
@@ -53,6 +54,10 @@
   .secondTitle {
     margin-top: 25px;
     margin-bottom: 45px;
+  }
+
+  .latestTitle {
+    width: 100%;
   }
 }
 

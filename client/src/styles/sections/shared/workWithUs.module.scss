@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .workWithUs {
-  margin: 153px 0 0 124px;
+  margin: 0 0 0 124px;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
@@ -66,7 +66,7 @@
 @media (max-width: 1200px) {
   //993
   .workWithUs {
-    margin: 153px 0 0 65px;
+    margin: 0 0 0 20px;
     column-gap: 50px;
   }
 
@@ -106,7 +106,7 @@
   }
 
   .workWithUs {
-    margin: 141px 16px 0 16px;
+    margin: 0 16px 0 16px;
     display: flex;
     flex-direction: column;
   }

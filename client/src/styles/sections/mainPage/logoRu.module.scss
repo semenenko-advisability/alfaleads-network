@@ -1,0 +1,120 @@
+@import "@/styles/variables.scss";
+
+.logosContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 20px;
+  gap: 20px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+}
+
+.logo_global_ru,
+.logo_igaming_ru,
+.logo_affiliate_ru,
+.logo_network_ru {
+  font-size: 100px;
+  font-weight: 700;
+  font-family: "RFDewi Expanded", sans-serif;
+  color: $color-text;
+  line-height: 80%;
+}
+
+.logo_global_ru {
+  line-height: 100%;
+  align-self: flex-end;
+  font-size: 100px;
+  font-weight: 700;
+  font-family: "RFDewi Expanded", sans-serif;
+  color: $color-text;
+  line-height: 80%;
+}
+
+.affiliateAndNetworkContainer {
+  display: flex;
+  flex-direction: row;
+}
+
+@media (max-width: 1439px) {
+  //1201
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+
+  .logosContainer {
+    top: 45%;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 70px;
+  }
+}
+
+@media (max-width: 992px) {
+  //769
+
+  .igamingAffiliateContainer_ru {
+    gap: 0;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 768px) {
+  //577
+
+  .logosContainer {
+    top: 280px;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 48px;
+  }
+
+  .logosContainer {
+    gap: 10px;
+  }
+
+  .affiliateAndNetworkContainer {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logosContainer {
+    top: 41%;
+  }
+
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 33px;
+  }
+
+  .logo_global_ru {
+    align-self: flex-end;
+  }
+}

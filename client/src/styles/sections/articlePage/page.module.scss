@@ -1,42 +1,57 @@
 .articlePage {
-  margin: 220px 138px 0 138px;
+  margin: 0 138px 0 138px;
 }
 
 .suggestionsContainer {
   margin: 164px 16px 0 16px;
 }
 
+.sectionNameArticleContainer {
+  margin-top: 161px;
+  margin-bottom: 40px;
+}
+
 @media (max-width: 1439px) {
   //1201
   .articlePage {
-    margin: 220px 100px 0 100px;
+    margin: 0 100px 0 100px;
   }
 }
 
 @media (max-width: 1200px) {
   //993
   .articlePage {
-    margin: 220px 90px 0 90px;
+    margin: 0 90px 0 90px;
   }
 }
 
 @media (max-width: 992px) {
   //769
   .articlePage {
-    margin: 220px 16px 0 16px;
+    margin: 0 16px 0 16px;
+  }
+
+  .sectionNameArticleContainer {
+    margin-top: 120px;
+    margin-bottom: 18px;
   }
 }
 
 @media (max-width: 768px) {
   //577
   .articlePage {
-    margin: 160px 16px 0 16px;
+    margin: 0 16px 0 16px;
+  }
+
+  .sectionNameArticleContainer {
+    margin-top: 88px;
+    margin-bottom: 18px;
   }
 }
 
 @media (max-width: 576px) {
   .articlePage {
-    margin: 125px 16px 0 16px;
+    margin: 0 16px 0 16px;
   }
 
   .suggestionsContainer {

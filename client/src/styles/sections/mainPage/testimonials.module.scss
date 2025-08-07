@@ -3,7 +3,7 @@
 
 .testimonials,
 .testimonialsLoading {
-  margin-top: 139px;
+  margin-top: 0;
 }
 
 .testimonialsTitle {
@@ -26,6 +26,7 @@
   gap: 56px;
   flex-direction: row;
   justify-content: end;
+  align-items: center;
 }
 
 .testimonialButton {
@@ -37,6 +38,17 @@
   cursor: pointer;
   border: none;
   background-color: #ffffff10;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    background-color: #ffffff;
+  }
+
+  @media (hover: none) {
+    &:hover {
+      background-color: #ffffff10;
+    }
+  }
 }
 
 .iconLeft {
@@ -74,7 +86,7 @@
 
   .testimonials,
   .testimonialsLoading {
-    margin-top: 181px;
+    margin-top: 0;
   }
 
   .mobileDisabled {
