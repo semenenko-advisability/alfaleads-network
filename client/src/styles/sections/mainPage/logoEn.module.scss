@@ -3,7 +3,7 @@
 .logosContainer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
   width: 100%;
   position: absolute;
   top: 50%;
@@ -133,7 +133,6 @@
 
   .logosContainer {
     top: 310px;
-    gap: 0;
   }
 }
 
