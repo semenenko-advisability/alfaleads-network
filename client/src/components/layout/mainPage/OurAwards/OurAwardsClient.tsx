@@ -146,17 +146,54 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
             }
           }}
         >
-          {awards.map((award, index) => (
-            <SwiperSlide key={index} style={{ width: "auto" }}>
-              <AwardCard
-                key={award.title}
-                from={award.from}
-                title={award.title}
-                year={award.year}
-                media={award.mediaUrl!}
-              />
-            </SwiperSlide>
-          ))}
+          {awards.map((award, index) => {
+            const slides = [];
+            slides.push(
+              <SwiperSlide key={`award-${index}`} style={{ width: "auto" }}>
+                <AwardCard
+                  key={award.title}
+                  from={award.from}
+                  title={award.title}
+                  year={award.year}
+                  media={undefined}
+                />
+              </SwiperSlide>
+            );
+
+            if (index === 0 && !isMobile && awards[0]?.mediaUrl) {
+              slides.push(
+                <SwiperSlide key={`video-${index}`} style={{ width: "auto" }}>
+                  <div className={styles.desktopVideoContainer}>
+                    <video
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className={styles.desktopVideo}
+                      preload="auto"
+                    >
+                      {awards[0].mediaUrl?.endsWith(".webm") ? (
+                        <>
+                          <source src={awards[0].mediaUrl} type="video/webm" />
+                          <source
+                            src={awards[0].mediaUrl.replace(/\.webm$/, ".mp4")}
+                            type="video/mp4"
+                          />
+                        </>
+                      ) : (
+                        <source
+                          src={awards[0].mediaUrl}
+                          type={`video/${awards[0].mediaUrl.split(".").pop()}`}
+                        />
+                      )}
+                    </video>
+                  </div>
+                </SwiperSlide>
+              );
+            }
+
+            return slides;
+          })}
 
           <SwiperSlide style={{ width: "20px" }} />
         </Swiper>
