@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .seo {
-  margin-left: 20px;
+  // margin-left: 20px;
 }
 
 .seoTitle {
@@ -36,6 +36,7 @@
 }
 
 .actionText {
+  margin-left: 20px;
   font-weight: 400;
   font-size: 78px;
   line-height: 100%;
@@ -191,7 +192,8 @@
   }
 
   .actionText {
-    font-size: 38px;
+    margin-left: 0;
+    font-size: 45px;
   }
 
   .actionButtonContainer {
