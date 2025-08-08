@@ -84,12 +84,10 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
     return <div className={styles.ourAwards}>You dont have awards to show</div>;
   }
 
-  const videoUrl = awards[0].mediaUrl ?? "";
-
-  console.log("Awards data:", awards);
-  console.log("First award mediaUrl:", awards[0]?.mediaUrl);
-  console.log("Is mobile:", isMobile);
-  console.log("Should show video:", !isMobile && awards[0]?.mediaUrl);
+  const firstAwardWithVideo = awards.find(
+    (award) => award.mediaUrl && award.mediaUrl.trim() !== ""
+  );
+  const videoUrl = firstAwardWithVideo?.mediaUrl ?? "";
 
   return (
     <section className={styles.ourAwards}>
@@ -168,16 +166,10 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
             if (
               index === 0 &&
               !isMobile &&
-              awards[0]?.mediaUrl &&
-              typeof awards[0].mediaUrl === "string" &&
-              awards[0].mediaUrl.trim() !== ""
+              videoUrl &&
+              typeof videoUrl === "string" &&
+              videoUrl.trim() !== ""
             ) {
-              console.log(
-                "Adding video slide for index:",
-                index,
-                "mediaUrl:",
-                awards[0].mediaUrl
-              );
               slides.push(
                 <SwiperSlide key={`video-${index}`} style={{ width: "auto" }}>
                   <div className={styles.desktopVideoContainer}>
@@ -189,18 +181,18 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                       className={styles.desktopVideo}
                       preload="auto"
                     >
-                      {awards[0].mediaUrl?.endsWith(".webm") ? (
+                      {videoUrl.endsWith(".webm") ? (
                         <>
-                          <source src={awards[0].mediaUrl} type="video/webm" />
+                          <source src={videoUrl} type="video/webm" />
                           <source
-                            src={awards[0].mediaUrl.replace(/\.webm$/, ".mp4")}
+                            src={videoUrl.replace(/\.webm$/, ".mp4")}
                             type="video/mp4"
                           />
                         </>
                       ) : (
                         <source
-                          src={awards[0].mediaUrl}
-                          type={`video/${awards[0].mediaUrl.split(".").pop()}`}
+                          src={videoUrl}
+                          type={`video/${videoUrl.split(".").pop()}`}
                         />
                       )}
                     </video>

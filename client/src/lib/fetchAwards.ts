@@ -10,11 +10,14 @@ export const fetchAwards = async (): Promise<AwardsTypes[]> => {
     throw new Error("STRAPI API token is not set in environment variables");
   }
 
-  const response = await axios.get(`${BASE_URL}/api/awards?populate=media`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const response = await axios.get(
+    `${BASE_URL}/api/awards?populate=media&sort=year:desc`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
 
   const awards = response.data.data.map((item: FetchingAwardItemTypes) => {
     const mediaUrl = getStrapiMediaUrl(item.media?.url) ?? "";
