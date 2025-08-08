@@ -78,6 +78,10 @@
   }
 }
 
+.shareContainer_mobile {
+  display: none;
+}
+
 @media (max-width: 1439px) {
   //1201
   .article {
@@ -112,7 +116,7 @@
 @media (max-width: 992px) {
   //769
   .article {
-    margin-top: 100px;
+    margin-top: 30px;
   }
 
   .moreNewsbuttonContainer {
@@ -138,7 +142,7 @@
     box-sizing: border-box;
   }
 
-  .shareContainer {
+  .shareContainer_mobile {
     width: 100%;
     box-sizing: border-box;
     display: flex;

@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
-import { BlogPageClient } from "@/components/layout/blogPage/BlogPageClient";
+import { BlogServer } from "@/components/layout/blogPage/BlogServer";
+import { BlogPageServer } from "@/components/layout/blogPage/BlogPageServer";
+import { GoUpButton } from "@/components/ui/GoUpButton";
 
 export async function generateMetadata({
   params,
@@ -82,7 +84,9 @@ export default async function BlogPage({
       <Breadcrumb locale={locale} items={breadcrumbItems} />
 
       <main>
-        <BlogPageClient />
+        <BlogPageServer locale={locale} />
+        <BlogServer locale={locale} />
+        <GoUpButton />
       </main>
     </article>
   );

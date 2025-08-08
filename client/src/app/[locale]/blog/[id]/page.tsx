@@ -4,7 +4,10 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
 import removeMarkdown from "remove-markdown";
-import { ArticleClient } from "@/components/layout/articlePage/ArticleClient";
+import { ArticleServer } from "@/components/layout/articlePage/ArticleServer";
+import { SuggestionsServer } from "@/components/layout/articlePage/SuggestionsServer";
+import { ArticlePageServer } from "@/components/layout/articlePage/ArticlePageServer";
+import styles from "@/styles/sections/articlePage/page.module.scss";
 
 export async function generateMetadata({
   params,
@@ -106,8 +109,14 @@ export default async function ArticlePage({
       />
 
       <Breadcrumb locale={locale} items={breadcrumbItems} />
-
-      <ArticleClient />
+      {/* <ArticleClient /> */}
+      <ArticlePageServer locale={locale} slug={slug} />
+      <div className={styles.articlePage}>
+        <ArticleServer slug={slug} locale={locale} />
+      </div>
+      <div className={styles.suggestionsContainer}>
+        <SuggestionsServer currentSlug={slug} locale={locale} />
+      </div>
     </article>
   );
 }

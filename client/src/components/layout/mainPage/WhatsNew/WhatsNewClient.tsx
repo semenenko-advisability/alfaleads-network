@@ -1,13 +1,13 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import { ActionButton } from "@/components/ui/ActionButton";
-import { ArticlesHeader } from "@/components/ui/ArticlesHeader";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import { useLocale, useTranslations } from "next-intl";
 import { ArticleTypes } from "@/types/ArticleTypes";
 import { fetchTwoLatestArticles } from "@/lib/fetchArticles";
 import { SkeletonBlogPage } from "@/components/layout/blogPage/SkeletonBlogPage";
 import styles from "@/styles/sections/mainPage/whatsNew.module.scss";
+import { ArticlesHeaderServer } from "@/components/ui/ArticlesHeaderServer";
 
 interface WhatsNewClientProps {
   initialArticles: ArticleTypes[];
@@ -45,7 +45,7 @@ export const WhatsNewClient = ({ initialArticles }: WhatsNewClientProps) => {
 
   return (
     <section className={styles.whatsNew}>
-      <ArticlesHeader latest={latest} second={second} />
+      <ArticlesHeaderServer latest={latest} second={second} />
 
       <ReadMoreButton text={t("whats_new_read_more")} />
 

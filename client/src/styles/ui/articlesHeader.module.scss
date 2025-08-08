@@ -10,10 +10,9 @@
 .link {
   text-decoration: none;
   transition: opacity 0.3s ease-in-out;
-}
-
-.hovered {
-  opacity: 0.8;
+  &:hover {
+    opacity: 0.8;
+  }
 }
 
 .latestTitle,
