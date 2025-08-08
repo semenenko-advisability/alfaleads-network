@@ -86,6 +86,11 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
 
   const videoUrl = awards[0].mediaUrl ?? "";
 
+  console.log("Awards data:", awards);
+  console.log("First award mediaUrl:", awards[0]?.mediaUrl);
+  console.log("Is mobile:", isMobile);
+  console.log("Should show video:", !isMobile && awards[0]?.mediaUrl);
+
   return (
     <section className={styles.ourAwards}>
       {isMobile && (
@@ -160,7 +165,19 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
               </SwiperSlide>
             );
 
-            if (index === 0 && !isMobile && awards[0]?.mediaUrl) {
+            if (
+              index === 0 &&
+              !isMobile &&
+              awards[0]?.mediaUrl &&
+              typeof awards[0].mediaUrl === "string" &&
+              awards[0].mediaUrl.trim() !== ""
+            ) {
+              console.log(
+                "Adding video slide for index:",
+                index,
+                "mediaUrl:",
+                awards[0].mediaUrl
+              );
               slides.push(
                 <SwiperSlide key={`video-${index}`} style={{ width: "auto" }}>
                   <div className={styles.desktopVideoContainer}>
