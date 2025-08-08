@@ -11,9 +11,11 @@ interface ReadMoreButtonProps {
 export const ReadMoreButton = ({ text }: ReadMoreButtonProps) => {
   const locale = useLocale();
   return (
-    <Link href={`/${locale}/blog`} className={styles.readMoreButton}>
-      {text}
+    <div className={styles.readMoreButtonContainer}>
+      <Link href={`/${locale}/blog`} className={styles.readMoreButton}>
+        {text}
+      </Link>
       <ArrowUpRight className={styles.arrowupright} />
-    </Link>
+    </div>
   );
 };

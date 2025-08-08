@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
-import { ReadMoreButtonServer } from "@/components/ui/ReadMoreButtonServer";
 import { marked } from "marked";
 import { formatDate } from "@/lib/formatDate";
 import styles from "@/styles/sections/articlePage/article.module.scss";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
+import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 
 interface ArticleServerProps {
   slug: string;
@@ -49,7 +49,7 @@ export async function ArticleServer({ slug, locale }: ArticleServerProps) {
         </div>
 
         <div className={styles.moreNewsbuttonContainer}>
-          <ReadMoreButtonServer text="More news" locale={locale} />
+          <ReadMoreButton text="More news" />
         </div>
       </section>
     );
