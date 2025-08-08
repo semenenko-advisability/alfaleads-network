@@ -22,7 +22,11 @@ export const fetchPartners = async (): Promise<PartnerTypes[]> => {
     );
 
     const partners = response.data.data.map((items: FetchingPartnerTypes) => {
-      const logoUrl = getStrapiMediaUrl(items.partner_logo_icon.url) ?? "";
+      const logoUrl = getStrapiMediaUrl(items.partner_logo_icon?.url) ?? "";
+
+      if (!logoUrl) {
+        console.warn(`Partner ${items.name} has no logo URL`);
+      }
 
       return {
         id: items.id,

@@ -2,8 +2,8 @@ export type FetchingMediaPartnerTypes = {
   id: number;
   name: string;
   media_partner_logo_icon: {
-    url: string;
-  };
+    url: string | null;
+  } | null;
 };
 
 export type MediaPartnerTypes = {

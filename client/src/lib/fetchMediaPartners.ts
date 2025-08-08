@@ -27,7 +27,11 @@ export const fetchMediaPartners = async (): Promise<MediaPartnerTypes[]> => {
     const mediaPartners = response.data.data.map(
       (items: FetchingMediaPartnerTypes) => {
         const logoUrl =
-          getStrapiMediaUrl(items.media_partner_logo_icon.url) ?? "";
+          getStrapiMediaUrl(items.media_partner_logo_icon?.url) ?? "";
+
+        if (!logoUrl) {
+          console.warn(`Media partner ${items.name} has no logo URL`);
+        }
 
         return {
           id: items.id,

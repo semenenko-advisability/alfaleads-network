@@ -2,8 +2,8 @@ export type FetchingPartnerTypes = {
   id: number;
   name: string;
   partner_logo_icon: {
-    url: string;
-  };
+    url: string | null;
+  } | null;
 };
 
 export type PartnerTypes = {
