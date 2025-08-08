@@ -4,8 +4,20 @@ import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.STRAPI_API_TOKEN;
 const BASE_URL = process.env.STRAPI_API_URL;
+const isServer = typeof window === "undefined";
 
 export const fetchAwards = async (): Promise<AwardsTypes[]> => {
+  if (!isServer) {
+    // On the client, call the secure proxy API route (no token needed on client)
+    try {
+      const { data } = await axios.get<AwardsTypes[]>(`/api/strapi/awards`);
+      return data;
+    } catch (error) {
+      console.error("Error fetching awards from client:", error);
+      return [];
+    }
+  }
+
   if (!token || !BASE_URL) {
     console.warn("STRAPI API credentials are not set in environment variables");
     return [];

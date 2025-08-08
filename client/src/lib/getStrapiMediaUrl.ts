@@ -15,3 +15,4 @@ export const getStrapiMediaUrl = (
 
   return `${BASE_URL}${path}`;
 };
+

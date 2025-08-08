@@ -28,9 +28,12 @@ export const FutureEventsClient = ({
   } = useQuery({
     queryKey: ["futureEvents", locale],
     queryFn: () => fetchFutureEvents(locale),
-    initialData: initialFutureEvents,
-    staleTime: 15 * 60 * 1000,
+    placeholderData: initialFutureEvents,
+    staleTime: 30 * 60 * 1000, // 30 minutes
     gcTime: 60 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
   if (isLoading) {

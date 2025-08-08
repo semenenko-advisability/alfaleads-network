@@ -7,10 +7,24 @@ import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.STRAPI_API_TOKEN;
 const BASE_URL = process.env.STRAPI_API_URL;
+const isServer = typeof window === "undefined";
 
 export const fetchFutureEvents = async (
   locale: string = "en"
 ): Promise<FutureEventTypes[]> => {
+  if (!isServer) {
+    // On the client, call the secure proxy API route (no token needed on client)
+    try {
+      const { data } = await axios.get<FutureEventTypes[]>(
+        `/api/strapi/future-events?locale=${locale}`
+      );
+      return data;
+    } catch (error) {
+      console.error("Error fetching future events from client:", error);
+      return [];
+    }
+  }
+
   if (!token || !BASE_URL) {
     console.warn("STRAPI API credentials are not set in environment variables");
     return [];

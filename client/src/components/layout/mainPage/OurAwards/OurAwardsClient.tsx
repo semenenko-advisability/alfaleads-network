@@ -11,7 +11,6 @@ import { fetchAwards } from "@/lib/fetchAwards";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useLocale } from "next-intl";
 
 interface OurAwardsClientProps {
   initialAwards: AwardsTypes[];
@@ -24,14 +23,13 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   const [progress, setProgress] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperClass | null>(null);
-  const locale = useLocale();
 
   const {
     data: awards,
     isLoading,
     error,
   } = useQuery<AwardsTypes[]>({
-    queryKey: ["awards", locale],
+    queryKey: ["awards"],
     queryFn: fetchAwards,
     initialData: initialAwards,
     staleTime: 15 * 60 * 1000,

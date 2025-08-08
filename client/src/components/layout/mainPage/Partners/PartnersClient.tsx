@@ -22,7 +22,7 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
     error,
   } = useQuery({
     queryKey: ["partners"],
-    queryFn: fetchPartners,
+    queryFn: () => fetchPartners(),
     initialData: initialPartners,
     staleTime: 30 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
@@ -58,7 +58,7 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
         {firstHalfLogos.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image
-              src={partner.logoUrl}
+              src={partner.logoUrl ?? ""}
               alt={partner.name}
               width={isMobile ? 90 : 170}
               height={isMobile ? 65 : 60}
@@ -76,7 +76,7 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
         {secondHalfLogos.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image
-              src={partner.logoUrl}
+              src={partner.logoUrl ?? ""}
               alt={partner.name}
               width={isMobile ? 90 : 170}
               height={isMobile ? 65 : 60}

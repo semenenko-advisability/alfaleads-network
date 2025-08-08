@@ -21,6 +21,7 @@ export const TestimonialsClient = ({
   const t = useTranslations("");
   const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
+
   const {
     data: testimonials,
     isLoading,
@@ -28,9 +29,12 @@ export const TestimonialsClient = ({
   } = useQuery({
     queryKey: ["testimonials", locale],
     queryFn: () => fetchTestimonials(locale),
-    initialData: initialTestimonials,
-    staleTime: 15 * 60 * 1000,
+    placeholderData: initialTestimonials,
+    staleTime: 30 * 60 * 1000, // 30 minutes
     gcTime: 60 * 60 * 1000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
   const swiperRef = useRef<SwiperClass | null>(null);

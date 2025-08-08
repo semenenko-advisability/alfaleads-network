@@ -24,7 +24,7 @@ export const MediaPartnersClient = ({
     error,
   } = useQuery({
     queryKey: ["mediaPartners"],
-    queryFn: fetchMediaPartners,
+    queryFn: () => fetchMediaPartners(),
     initialData: initialMediaPartners,
     staleTime: 15 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
@@ -58,7 +58,7 @@ export const MediaPartnersClient = ({
             className={styles.mediaPartnerLogo}
           >
             <Image
-              src={mediaPartner.iconUrl}
+              src={mediaPartner.iconUrl || ""}
               alt={mediaPartner.name}
               width={isMobile ? 120 : 170}
               height={isMobile ? 60 : 60}

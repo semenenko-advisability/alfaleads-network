@@ -4,8 +4,20 @@ import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.STRAPI_API_TOKEN;
 const BASE_URL = process.env.STRAPI_API_URL;
+const isServer = typeof window === "undefined";
 
 export const fetchPartners = async (): Promise<PartnerTypes[]> => {
+  if (!isServer) {
+    // On the client, call the secure proxy API route (no token needed on client)
+    try {
+      const { data } = await axios.get<PartnerTypes[]>(`/api/strapi/partners`);
+      return data;
+    } catch (error) {
+      console.error("Error fetching partners from client:", error);
+      return [];
+    }
+  }
+
   if (!token || !BASE_URL) {
     console.warn("STRAPI API credentials are not set in environment variables");
     return [];
@@ -22,7 +34,7 @@ export const fetchPartners = async (): Promise<PartnerTypes[]> => {
     );
 
     const partners = response.data.data.map((items: FetchingPartnerTypes) => {
-      const logoUrl = getStrapiMediaUrl(items.partner_logo_icon?.url) ?? "";
+      const logoUrl = getStrapiMediaUrl(items.partner_logo_icon.url) ?? "";
 
       if (!logoUrl) {
         console.warn(`Partner ${items.name} has no logo URL`);

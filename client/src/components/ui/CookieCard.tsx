@@ -16,15 +16,15 @@ export const CookieCard = observer(() => {
   const { hasChoice, acceptCookies, declineCookies, isLoading } =
     useCookieConsent();
 
-    useEffect(() => {
-      setMounted(true);
-    
-      if (!isLoading && !hasChoice) {
-        setTimeout(() => {
-          toggleModal(true);
-        }, 1000);
-      }
-    }, [isLoading, hasChoice]);
+  useEffect(() => {
+    setMounted(true);
+
+    if (!isLoading && !hasChoice) {
+      setTimeout(() => {
+        toggleModal(true);
+      }, 1000);
+    }
+  }, [isLoading, hasChoice]);
 
   const handleAccept = () => {
     acceptCookies();
@@ -97,4 +97,4 @@ export const CookieCard = observer(() => {
     </AnimatePresence>,
     modalRoot
   );
-})
+});
