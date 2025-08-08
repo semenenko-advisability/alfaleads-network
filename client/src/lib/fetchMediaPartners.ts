@@ -9,31 +9,37 @@ const token = process.env.STRAPI_API_TOKEN;
 const BASE_URL = process.env.STRAPI_API_URL;
 
 export const fetchMediaPartners = async (): Promise<MediaPartnerTypes[]> => {
-  if (!token) {
-    throw new Error("STRAPI API token is not set in environment variables");
+  if (!token || !BASE_URL) {
+    console.warn("STRAPI API credentials are not set in environment variables");
+    return [];
   }
 
-  const response = await axios.get(
-    `${BASE_URL}/api/media-partners?populate=media_partner_logo_icon`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/media-partners?populate=media_partner_logo_icon`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
-  const mediaPartners = response.data.data.map(
-    (items: FetchingMediaPartnerTypes) => {
-      const logoUrl =
-        getStrapiMediaUrl(items.media_partner_logo_icon.url) ?? "";
+    const mediaPartners = response.data.data.map(
+      (items: FetchingMediaPartnerTypes) => {
+        const logoUrl =
+          getStrapiMediaUrl(items.media_partner_logo_icon.url) ?? "";
 
-      return {
-        id: items.id,
-        name: items.name,
-        iconUrl: logoUrl,
-      };
-    }
-  );
+        return {
+          id: items.id,
+          name: items.name,
+          iconUrl: logoUrl,
+        };
+      }
+    );
 
-  return mediaPartners;
+    return mediaPartners;
+  } catch (error) {
+    console.error("Error fetching media partners:", error);
+    return [];
+  }
 };

@@ -7,36 +7,43 @@ import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 
 const token = process.env.STRAPI_API_TOKEN;
 const BASE_URL = process.env.STRAPI_API_URL;
+
 export const fetchTestimonials = async (
   locale: string = "en"
 ): Promise<TestimonialTypes[]> => {
-  if (!token) {
-    throw new Error("STRAPI API token is not set in environment variables");
+  if (!token || !BASE_URL) {
+    console.warn("STRAPI API credentials are not set in environment variables");
+    return [];
   }
 
-  const response = await axios.get(
-    `${BASE_URL}/api/testimonials?populate=organization_icon&sort=id:asc&locale=${locale}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  try {
+    const response = await axios.get(
+      `${BASE_URL}/api/testimonials?populate=organization_icon&sort=id:asc&locale=${locale}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
-  const testimonials = response.data.data.map(
-    (item: FetchingTestimonialTypes) => {
-      const iconUrl = item.organization_icon?.url;
+    const testimonials = response.data.data.map(
+      (item: FetchingTestimonialTypes) => {
+        const iconUrl = item.organization_icon?.url;
 
-      const logoUrl = getStrapiMediaUrl(iconUrl) ?? "";
+        const logoUrl = getStrapiMediaUrl(iconUrl) ?? "";
 
-      return {
-        id: item.id,
-        text: item.text,
-        organization_name: item.organization_name,
-        logoUrl,
-      };
-    }
-  );
+        return {
+          id: item.id,
+          text: item.text,
+          organization_name: item.organization_name,
+          logoUrl,
+        };
+      }
+    );
 
-  return testimonials;
+    return testimonials;
+  } catch (error) {
+    console.error("Error fetching testimonials:", error);
+    return [];
+  }
 };

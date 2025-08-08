@@ -35,11 +35,12 @@ export const MediaPartnersClient = ({
   }
 
   if (error) {
+    console.error("Error loading media partners:", error);
     return null;
   }
 
   if (!mediaPartners || mediaPartners.length === 0) {
-    return <div>You dont have media partners to show</div>;
+    return null;
   }
 
   const modifiedMediaPartners = Array.from(

@@ -13,18 +13,21 @@ export const fetchArticleBySlug = async (
   const documentId = slug.split("-").pop();
   if (!documentId) return null;
 
-  // If we are on the client, delegate to the proxy API route (token hidden)
   if (!isServer) {
-    const { data } = await axios.get<ArticleTypes>(
-      `/api/strapi/articles/${documentId}?locale=${locale}`
-    );
-    return data ?? null;
+    try {
+      const { data } = await axios.get<ArticleTypes>(
+        `/api/strapi/articles/${documentId}?locale=${locale}`
+      );
+      return data ?? null;
+    } catch (error) {
+      console.error("Error fetching article from client:", error);
+      return null;
+    }
   }
 
   if (!token || !BASE_URL) {
-    throw new Error(
-      "STRAPI API credentials are not set in environment variables"
-    );
+    console.warn("STRAPI API credentials are not set in environment variables");
+    return null;
   }
 
   try {
@@ -57,11 +60,7 @@ export const fetchArticleBySlug = async (
     if (axios.isAxiosError(error) && error.response?.status === 404) {
       return null;
     }
-    if (axios.isAxiosError(error)) {
-      console.log(error.response?.data || error.message);
-    } else {
-      console.log(error);
-    }
-    throw new Error("Failed to fetch article by slug");
+    console.error("Error fetching article by slug:", error);
+    return null;
   }
 };

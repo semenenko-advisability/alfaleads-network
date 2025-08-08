@@ -4,17 +4,23 @@ import { Suspense } from "react";
 import styles from "@/styles/sections/mainPage/partners.module.scss";
 
 export const Partners = async () => {
-  const partners = await fetchPartners();
+  try {
+    const partners = await fetchPartners();
 
-  if (!partners || partners.length === 0) {
+    if (!partners || partners.length === 0) {
+      return (
+        <div className={styles.partners}>You dont have partners to show</div>
+      );
+    }
+
     return (
-      <div className={styles.partners}>You dont have partners to show</div>
+      <Suspense fallback={<div className={styles.partnersLoading} />}>
+        <PartnersClient initialPartners={partners} />
+      </Suspense>
     );
+  } catch (error) {
+    console.error("Error fetching partners:", error);
+    // null to prevent the entire page from crashing
+    return null;
   }
-
-  return (
-    <Suspense fallback={<div className={styles.partnersLoading} />}>
-      <PartnersClient initialPartners={partners} />
-    </Suspense>
-  );
 };

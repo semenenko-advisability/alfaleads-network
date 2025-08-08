@@ -33,13 +33,12 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
   }
 
   if (error) {
+    console.error("Error loading partners:", error);
     return null;
   }
 
   if (!partners || partners.length === 0) {
-    return (
-      <div className={styles.partners}>You dont have partners to show</div>
-    );
+    return null;
   }
 
   const firstHalf = partners.slice(0, Math.ceil(partners.length / 2));

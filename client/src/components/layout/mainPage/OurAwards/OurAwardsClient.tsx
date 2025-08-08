@@ -77,11 +77,12 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   }
 
   if (error) {
-    return <div className={styles.ourAwards}>Awards fetching error</div>;
+    console.error("Error loading awards:", error);
+    return null;
   }
 
   if (!awards || awards.length === 0) {
-    return <div className={styles.ourAwards}>You dont have awards to show</div>;
+    return null;
   }
 
   const firstAwardWithVideo = awards.find(

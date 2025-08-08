@@ -5,7 +5,8 @@ export const fetchCountries = async () => {
   const token = process.env.AFFISE_TOKEN;
 
   if (!url || !token) {
-    throw new Error("Missing env variables");
+    console.warn("AFFISE credentials are not set in environment variables");
+    return [];
   }
 
   try {
