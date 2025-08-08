@@ -1,5 +1,5 @@
 "use client";
-import { Marquee } from "@/components/ui/Marquee";
+import Marquee from "react-fast-marquee";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchPartners } from "@/lib/fetchPartners";
 import styles from "@/styles/sections/mainPage/partners.module.scss";
@@ -52,32 +52,34 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
     () => secondHalf
   ).flat();
 
-  const duplicatedFirstHalf = [...firstHalfLogos, ...firstHalfLogos];
-  const duplicatedSecondHalf = [...secondHalfLogos, ...secondHalfLogos];
-
   return (
     <section className={styles.partners}>
       <h2 className="visually-hidden">{t("partners_title")}</h2>
-      <Marquee>
-        {duplicatedFirstHalf.map((partner, idx) => (
+      <Marquee speed={40} gradient={false} pauseOnHover={false}>
+        {firstHalfLogos.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={isMobile ? 65 : 170}
+              width={isMobile ? 90 : 170}
               height={isMobile ? 65 : 60}
             />
           </div>
         ))}
       </Marquee>
 
-      <Marquee style={{ marginTop: "80px" }}>
-        {duplicatedSecondHalf.map((partner, idx) => (
+      <Marquee
+        speed={40}
+        gradient={false}
+        pauseOnHover={false}
+        className={styles.marquee}
+      >
+        {secondHalfLogos.map((partner, idx) => (
           <div className={styles.partnerLogo} key={partner.id + "-" + idx}>
             <Image
               src={partner.logoUrl}
               alt={partner.name}
-              width={isMobile ? 65 : 170}
+              width={isMobile ? 90 : 170}
               height={isMobile ? 65 : 60}
             />
           </div>

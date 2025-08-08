@@ -18,6 +18,11 @@
   justify-content: center;
   min-width: auto;
   height: auto;
+  margin: 0 40px;
+}
+
+.marquee {
+  margin-top: 80px;
 }
 
 @media (max-width: 576px) {
@@ -28,6 +33,11 @@
 
   .partnerLogo {
     min-width: 65px;
+    margin: 0 20px;
+  }
+
+  .marquee {
+    margin-top: 40px;
   }
 }
 

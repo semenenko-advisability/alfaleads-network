@@ -1,5 +1,5 @@
 "use client";
-import { Marquee } from "@/components/ui/Marquee";
+import Marquee from "react-fast-marquee";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchMediaPartners } from "@/lib/fetchMediaPartners";
 import styles from "@/styles/sections/mainPage/mediaPartners.module.scss";
@@ -50,9 +50,12 @@ export const MediaPartnersClient = ({
   return (
     <section className={styles.mediaPartners}>
       <h2 className="visually-hidden">{t("media_partners_title")}</h2>
-      <Marquee>
+      <Marquee speed={40} gradient={false} pauseOnHover={false}>
         {modifiedMediaPartners.map((mediaPartner, index) => (
-          <div key={mediaPartner.id + index}>
+          <div
+            key={mediaPartner.id + index}
+            className={styles.mediaPartnerLogo}
+          >
             <Image
               src={mediaPartner.iconUrl}
               alt={mediaPartner.name}
