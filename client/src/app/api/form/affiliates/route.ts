@@ -49,27 +49,28 @@ export async function POST(request: Request) {
       messengersArr.push({ [messengers]: formattedUsername });
     }
 
-    const hasValidStatsArray = Array.isArray(statsUrls) && statsUrls.length > 0;
-    const isNoneOnly =
-      hasValidStatsArray && statsUrls.length === 1 && statsUrls[0] === "none";
+    const normalizedStats: string[] =
+      Array.isArray(statsUrls) && statsUrls.length > 0 ? statsUrls : ["none"];
 
     const payload = {
       lang: typeof locale === "string" ? locale : undefined,
+      email,
       first_name,
       last_name,
-      email,
       password,
       about: experience || "",
       networks: CPA || "",
       traffic_sources: trafficSources || "",
       messengers: messengersArr.length > 0 ? messengersArr : undefined,
       ref: refferedByPartner === "Yes",
-      stats: hasValidStatsArray && !isNoneOnly ? statsUrls : undefined,
+      stats: normalizedStats,
       categories: Array.isArray(verticals) ? verticals : [],
       target_countries: Array.isArray(targetRegions) ? targetRegions : [],
       newsletter: subscribeToNewsletter ?? false,
       discovery_info: howDidYouHearAboutUs || "",
     };
+
+    console.log("[Affise payload]", payload);
 
     try {
       const axiosResponse = await axios.post(
