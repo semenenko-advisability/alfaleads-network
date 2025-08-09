@@ -87,6 +87,7 @@ export const postAffiliateApplicationFormData = async (
     console.log("response.data:", response.data);
     return response.data;
   } catch (error) {
+    console.log("error:", error);
     console.error("Error posting affiliate application form data:", error);
     throw error;
   }
