@@ -43,7 +43,7 @@ export const postAffiliateApplicationFormData = async (
   }
 
   //messengers
-  const messengers = [];
+  const messengers = [] as Array<Record<string, string>>;
 
   if (data.messengers && data.username) {
     const formattedUsername =
@@ -60,49 +60,33 @@ export const postAffiliateApplicationFormData = async (
   const ref = data.refferedByPartner === "Yes" ? true : false;
 
   const payload = {
-    lang: locale,
+    // Keep the shape simple and flat; server route will map it
+    locale,
+    statsUrls,
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
     password: data.password,
-    about: data.experience || "",
-    networks: data.CPA || "",
-    traffic_sources: data.trafficSources || "",
-    messengers: messengers.length > 0 ? messengers : undefined,
+    experience: data.experience || "",
+    CPA: data.CPA || "",
+    trafficSources: data.trafficSources || "",
+    messengers: data.messengers,
+    username: data.username,
+    refferedByPartner: data.refferedByPartner,
+    verticals: Array.isArray(data.verticals) ? data.verticals : [],
+    targetRegions: Array.isArray(data.targetRegions) ? data.targetRegions : [],
+    subscribeToNewsletter: data.subscribeToNewsletter ?? false,
+    howDidYouHearAboutUs: data.howDidYouHearAboutUs || "",
     ref,
-    stats: statsUrls,
-    categories: Array.isArray(data.verticals) ? data.verticals : [],
-    target_countries: Array.isArray(data.targetRegions)
-      ? data.targetRegions
-      : [],
-    newsletter: data.subscribeToNewsletter ?? false,
-    discovery_info: data.howDidYouHearAboutUs || "",
   };
 
-  const affiseUrl = process.env.NEXT_PUBLIC_AFFISE_URL;
-  const affiseToken = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
-  const xAlfaSecret = process.env.AFFISE_X_ALFA_SECRET;
-
-  if (!affiseUrl || !affiseToken) {
-    throw new Error("Missing AFFISE environment variables");
-  }
-
   try {
-    const response = await axios.post(
-      `${affiseUrl}/api/alfaleads/affiliate/register`,
-      payload,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${affiseToken}`,
-          "x-alfa-secret": `${xAlfaSecret}`,
-        },
-      }
-    );
-
-    return response;
+    const response = await axios.post(`/api/form/affiliates`, payload, {
+      headers: { "Content-Type": "application/json" },
+    });
+    return response.data;
   } catch (error) {
-    console.error("Error posting data:", error);
-    throw new Error("Failed to send form.");
+    console.error("Error posting affiliate application form data:", error);
+    throw error;
   }
 };
