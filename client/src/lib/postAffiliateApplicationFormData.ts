@@ -84,6 +84,7 @@ export const postAffiliateApplicationFormData = async (
     const response = await axios.post(`/api/form/affiliates`, payload, {
       headers: { "Content-Type": "application/json" },
     });
+    console.log("response.data:", response.data);
     return response.data;
   } catch (error) {
     console.error("Error posting affiliate application form data:", error);
