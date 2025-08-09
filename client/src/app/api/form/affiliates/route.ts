@@ -52,13 +52,6 @@ export async function POST(request: Request) {
     const normalizedStats: string[] =
       Array.isArray(statsUrls) && statsUrls.length > 0 ? statsUrls : ["none"];
 
-    // derive location (country) if not explicitly provided
-    const location: string | undefined =
-      data?.location ??
-      (Array.isArray(targetRegions) && targetRegions.length > 0
-        ? targetRegions[0]
-        : undefined);
-
     const payload = {
       lang: typeof locale === "string" ? locale : undefined,
       email,
@@ -69,7 +62,6 @@ export async function POST(request: Request) {
       networks: CPA || "",
       traffic_sources: trafficSources || "",
       messengers: messengersArr.length > 0 ? messengersArr : undefined,
-      location,
       ref: refferedByPartner === "Yes",
       stats: normalizedStats,
       categories: Array.isArray(verticals) ? verticals : [],
@@ -79,10 +71,6 @@ export async function POST(request: Request) {
     };
 
     console.log("[Affise payload]", payload);
-    console.log(
-      "[Affise URL]",
-      `${affiseUrl}/api/alfaleads/affiliate/register`
-    );
 
     try {
       const axiosResponse = await axios.post(
