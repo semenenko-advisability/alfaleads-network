@@ -13,7 +13,7 @@
   font-family: "RFDewi", sans-serif;
   color: $color-text;
   transition: all 0.3s ease-in-out;
-  word-break: break-word;
+  word-break: normal;
   border-bottom: 1px solid transparent;
 
   &::after {

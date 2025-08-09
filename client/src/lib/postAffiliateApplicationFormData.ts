@@ -81,6 +81,7 @@ export const postAffiliateApplicationFormData = async (
 
   const affiseUrl = process.env.NEXT_PUBLIC_AFFISE_URL;
   const affiseToken = process.env.NEXT_PUBLIC_AFFISE_TOKEN;
+  const xAlfaSecret = process.env.AFFISE_X_ALFA_SECRET;
 
   if (!affiseUrl || !affiseToken) {
     throw new Error("Missing AFFISE environment variables");
@@ -94,7 +95,7 @@ export const postAffiliateApplicationFormData = async (
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${affiseToken}`,
-          "x-alfa-secret": "2bhJ4*sa^",
+          "x-alfa-secret": `${xAlfaSecret}`,
         },
       }
     );
