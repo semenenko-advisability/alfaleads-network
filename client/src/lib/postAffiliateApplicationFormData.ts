@@ -61,8 +61,7 @@ export const postAffiliateApplicationFormData = async (
 
   const payload = {
     // Keep the shape simple and flat; server route will map it
-    locale,
-    statsUrls,
+    lang: locale,
     first_name: data.first_name,
     last_name: data.last_name,
     email: data.email,
@@ -72,12 +71,14 @@ export const postAffiliateApplicationFormData = async (
     trafficSources: data.trafficSources || "",
     messengers: data.messengers,
     username: data.username,
-    refferedByPartner: data.refferedByPartner,
-    verticals: Array.isArray(data.verticals) ? data.verticals : [],
-    targetRegions: Array.isArray(data.targetRegions) ? data.targetRegions : [],
-    subscribeToNewsletter: data.subscribeToNewsletter ?? false,
-    howDidYouHearAboutUs: data.howDidYouHearAboutUs || "",
     ref,
+    stats: statsUrls,
+    categories: Array.isArray(data.verticals) ? data.verticals : [],
+    target_countries: Array.isArray(data.targetRegions)
+      ? data.targetRegions
+      : [],
+    newsletter: data.subscribeToNewsletter ?? false,
+    discovery_info: data.howDidYouHearAboutUs || "",
   };
 
   try {

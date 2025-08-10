@@ -7,6 +7,7 @@ const xAlfaSecret = process.env.AFFISE_X_ALFA_SECRET;
 
 export async function POST(request: Request) {
   try {
+    // Check environment variables
     if (!affiseUrl || !affiseToken || !xAlfaSecret) {
       return NextResponse.json(
         { error: "AFFISE credentials are not set in environment variables" },
@@ -14,18 +15,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // Get request body
     const rawBody = await request.json();
-
-    // Support both { data, locale } and flat payload
     const data = rawBody?.data ?? rawBody;
 
-    const locale = rawBody?.locale ?? data?.locale;
-    const statsUrls = rawBody?.statsUrls ?? data?.statsUrls;
-
     const {
-      messengers,
-      username,
-      refferedByPartner,
+      lang,
       first_name,
       last_name,
       email,
@@ -33,13 +28,17 @@ export async function POST(request: Request) {
       experience,
       CPA,
       trafficSources,
-      verticals,
-      targetRegions,
-      subscribeToNewsletter,
-      howDidYouHearAboutUs,
+      messengers,
+      username,
+      ref,
+      stats,
+      categories,
+      target_countries,
+      newsletter,
+      discovery_info,
     } = data ?? {};
 
-    // messengers
+    // Process messengers
     const messengersArr: Array<Record<string, string>> = [];
     if (messengers && username) {
       const formattedUsername =
@@ -49,65 +48,66 @@ export async function POST(request: Request) {
       messengersArr.push({ [messengers]: formattedUsername });
     }
 
+    // stats
     const normalizedStats: string[] =
-      Array.isArray(statsUrls) && statsUrls.length > 0 ? statsUrls : ["none"];
+      Array.isArray(stats) && stats.length > 0 ? stats : ["none"];
 
+    // payload
     const payload = {
-      lang: typeof locale === "string" ? locale : undefined,
-      email,
+      lang,
       first_name,
       last_name,
+      email,
       password,
-      about: experience || "",
-      networks: CPA || "",
-      traffic_sources: trafficSources || "",
-      messengers: messengersArr.length > 0 ? messengersArr : undefined,
-      ref: refferedByPartner === "Yes",
+      experience,
+      CPA,
+      trafficSources,
+      messengers: messengersArr, // send as array of objects
+      ref: Boolean(ref),
       stats: normalizedStats,
-      categories: Array.isArray(verticals) ? verticals : [],
-      target_countries: Array.isArray(targetRegions) ? targetRegions : [],
-      newsletter: subscribeToNewsletter ?? false,
-      discovery_info: howDidYouHearAboutUs || "",
+      categories: Array.isArray(categories) ? categories : [],
+      target_countries: Array.isArray(target_countries)
+        ? target_countries
+        : [],
+      newsletter: Boolean(newsletter),
+      discovery_info: discovery_info || "",
     };
 
     console.log("[Affise payload]", payload);
 
-    try {
-      const axiosResponse = await axios.post(
-        `${affiseUrl}/api/alfaleads/affiliate/register`,
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Authorization: `Bearer ${affiseToken}`,
-            "x-alfa-secret": `${xAlfaSecret}`,
-          },
-          timeout: 30000,
-        }
-      );
-
-      return NextResponse.json(axiosResponse.data);
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
-        const status = err.response?.status ?? 500;
-        const data = err.response?.data ?? err.message;
-        return NextResponse.json(
-          {
-            error:
-              typeof data === "string"
-                ? `Failed to fetch affiliates: ${data}`
-                : `Failed to fetch affiliates: ${JSON.stringify(data)}`,
-          },
-          { status }
-        );
+    // Send to Affise
+    const axiosResponse = await axios.post(
+      `${affiseUrl}/api/alfaleads/affiliate/register`,
+      payload,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${affiseToken}`,
+          "x-alfa-secret": `${xAlfaSecret}`,
+        },
+        timeout: 30000,
       }
+    );
+
+    return NextResponse.json(axiosResponse.data);
+  } catch (err) {
+    if (axios.isAxiosError(err)) {
+      const status = err.response?.status ?? 500;
+      const data = err.response?.data ?? err.message;
       return NextResponse.json(
-        { error: `Failed to fetch affiliates: ${String(err)}` },
-        { status: 500 }
+        {
+          error:
+            typeof data === "string"
+              ? `Failed to register affiliate: ${data}`
+              : `Failed to register affiliate: ${JSON.stringify(data)}`,
+        },
+        { status }
       );
     }
-  } catch (error) {
-    return NextResponse.json({ error: String(error) }, { status: 500 });
+    return NextResponse.json(
+      { error: `Failed to register affiliate: ${String(err)}` },
+      { status: 500 }
+    );
   }
 }
