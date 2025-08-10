@@ -1,3 +1,5 @@
+import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
+import { ArticleTypes } from "@/types/ArticleTypes";
 import { NextResponse } from "next/server";
 
 const BASE_URL = process.env.STRAPI_API_URL;
@@ -26,7 +28,7 @@ export async function GET(
 
     const localeParam = new URL(request.url).searchParams.get("locale") ?? "en";
 
-    const url = `${BASE_URL}/api/articles/${id}?populate[preview_image]=true&locale=${localeParam}`;
+    const url = `${BASE_URL}/api/articles/${id}?populate[preview_image]=true&populate[slider_images]=true&locale=${localeParam}`;
 
     const strapiRes = await fetch(url, {
       headers: {
@@ -57,13 +59,26 @@ export async function GET(
 
     const slug = `${toSlug(data.main_title)}-${data.documentId}`;
 
-    const article = {
+    const sliderImages: { url: string }[] = [];
+
+    data.slider_images?.forEach((image: { url: string }) => {
+      const url = getStrapiMediaUrl(image.url);
+      if (url) {
+        sliderImages.push({ url });
+      }
+    });
+
+    const article: ArticleTypes = {
       slug,
       documentId: data.documentId,
       title: data.main_title,
       imageUrl,
       createdAt: data.createdAt ?? "",
       contentDescription: data.content_description,
+      sliderImages: sliderImages,
+      seoTitle: data.seo_title,
+      seoDescription: data.seo_description,
+      seoTags: data.seo_tags ?? "",
     };
 
     return NextResponse.json(article);

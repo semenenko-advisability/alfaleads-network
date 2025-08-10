@@ -1,6 +1,7 @@
 @use "@/styles/variables" as *;
 
 .main {
+  margin: 0 138px 0 138px;
   display: flex;
   flex-direction: row;
   align-content: center;
@@ -35,13 +36,22 @@
 
 @media (max-width: 1439px) {
   //1201
+  .main {
+    margin: 0 100px 0 100px;
+  }
+
   .title {
     width: 800px;
+    font-size: 52px;
   }
 }
 
 @media (max-width: 1200px) {
   //993
+
+  .main {
+    margin: 0 90px 0 90px;
+  }
 
   .title {
     width: 670px;
@@ -59,7 +69,9 @@
 
 @media (max-width: 992px) {
   //769
+
   .main {
+    margin: 0 20px 0 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -73,6 +85,9 @@
 
 @media (max-width: 768px) {
   //577
+  .main {
+    margin: 0 16px 0 16px;
+  }
   .title {
     width: 100%;
     font-size: 38px;

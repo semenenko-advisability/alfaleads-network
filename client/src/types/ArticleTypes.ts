@@ -7,6 +7,12 @@ export type FetchingArticleType = {
   };
   createdAt?: string;
   content_description: string;
+  slider_images?: {
+    url: string;
+  }[];
+  seo_title: string;
+  seo_description: string;
+  seo_tags?: string;
 };
 
 export type ArticleTypes = {
@@ -16,4 +22,10 @@ export type ArticleTypes = {
   imageUrl: string;
   createdAt: string;
   contentDescription: string;
+  sliderImages?: {
+    url: string;
+  }[];
+  seoTitle: string;
+  seoDescription: string;
+  seoTags?: string;
 };

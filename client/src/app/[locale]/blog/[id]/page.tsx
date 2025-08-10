@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
-import removeMarkdown from "remove-markdown";
 import { ArticleServer } from "@/components/layout/articlePage/ArticleServer";
 import { SuggestionsServer } from "@/components/layout/articlePage/SuggestionsServer";
 import { ArticlePageServer } from "@/components/layout/articlePage/ArticlePageServer";
@@ -20,18 +19,10 @@ export async function generateMetadata({
 
   const titleSuffix = "Alfaleads Network";
   const defaultImage = "https://alfaleads.net/an_preview.png";
-  const rawDescription =
-    article?.contentDescription ||
-    "Latest article from Alfaleads Network Blog.";
-  const description = removeMarkdown(rawDescription)
-    .replace(/\n+/g, " ")
-    .trim()
-    .slice(0, 160);
-
   return {
-    title: article ? `${article.title} | ${titleSuffix}` : titleSuffix,
-    description,
-    keywords: [
+    title: article!.seoTitle,
+    description: article!.seoDescription,
+    keywords: article?.seoTags?.split(",") || [
       "iGaming",
       "affiliate marketing",
       "Alfaleads Network",
@@ -40,8 +31,8 @@ export async function generateMetadata({
       "betting",
     ],
     openGraph: {
-      title: article ? `${article.title} | ${titleSuffix}` : titleSuffix,
-      description,
+      title: article?.seoTitle,
+      description: article?.seoDescription,
       type: "article",
       locale,
       siteName: titleSuffix,
@@ -56,8 +47,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: article ? `${article.title} | ${titleSuffix}` : titleSuffix,
-      description,
+      title: article?.seoTitle,
+      description: article?.seoDescription,
       images: [article?.imageUrl || defaultImage],
     },
     alternates: {
@@ -109,7 +100,7 @@ export default async function ArticlePage({
       />
 
       <Breadcrumb locale={locale} items={breadcrumbItems} />
-      {/* <ArticleClient /> */}
+
       <ArticlePageServer locale={locale} slug={slug} />
       <div className={styles.articlePage}>
         <ArticleServer slug={slug} locale={locale} />

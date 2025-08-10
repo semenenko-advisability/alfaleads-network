@@ -32,7 +32,7 @@ export const fetchArticleBySlug = async (
 
   try {
     const response = await axios.get(
-      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&locale=${locale}`,
+      `${BASE_URL}/api/articles/${documentId}?populate[preview_image]=true&populate[slider_images]=true&locale=${locale}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -46,6 +46,15 @@ export const fetchArticleBySlug = async (
 
     const imageUrl = getStrapiMediaUrl(item.preview_image?.url) ?? "";
 
+    const sliderImages: { url: string }[] = [];
+
+    item.slider_images?.forEach((image) => {
+      const url = getStrapiMediaUrl(image.url);
+      if (url) {
+        sliderImages.push({ url });
+      }
+    });
+
     const article: ArticleTypes = {
       slug,
       documentId: item.documentId,
@@ -53,6 +62,10 @@ export const fetchArticleBySlug = async (
       imageUrl,
       createdAt: item.createdAt ?? "",
       contentDescription: item.content_description,
+      sliderImages: sliderImages ?? [],
+      seoTitle: item.seo_title,
+      seoDescription: item.seo_description,
+      seoTags: item.seo_tags ?? "",
     };
 
     return article;
