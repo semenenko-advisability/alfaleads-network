@@ -41,6 +41,9 @@
 }
 
 .articleSliderContainer {
+  position: relative;
+  width: 100vw;
+  height: 324px;
   margin-top: 120px;
   grid-column: 1/2;
 }

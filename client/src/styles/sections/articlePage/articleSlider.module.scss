@@ -1,10 +1,7 @@
 .articleSlider {
-  position: relative;
-  height: 324px;
-  width: 100vw;
-  max-width: 1200px;
-  margin: 0 auto;
-  overflow: visible;
+  position: absolute;
+  height: 100%;
+  width: 100%;
 }
 
 .swiperSlide {
