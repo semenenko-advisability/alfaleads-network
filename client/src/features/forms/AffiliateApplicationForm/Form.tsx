@@ -116,12 +116,17 @@ export const Form = observer(() => {
     validationConfig
   );
 
-  const onSubmit = (data: AffiliateApplicationFormValues) => {
+  const onSubmit = async (data: AffiliateApplicationFormValues) => {
     console.log("Form submitted:", data);
-    postAffiliateApplicationFormData(data, locale);
-    stepStore.setIsFormSubmitted(true);
+    
+    try {
+      await postAffiliateApplicationFormData(data, locale);
+      stepStore.setIsFormSubmitted(true);
+    } catch (error) {
+      console.error("Form submission failed", error);
+    }
   };
-
+  
   const nextStep = async () => {
     const currentStepFields =
       validationConfig.stepFields[

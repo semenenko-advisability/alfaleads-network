@@ -1,95 +1,45 @@
-import { AffiliateApplicationFormSchema } from "@/features/forms/AffiliateApplicationForm/schema";
 import axios from "axios";
+import { AffiliateApplicationFormSchema } from "@/features/forms/AffiliateApplicationForm/schema";
 
 export const postAffiliateApplicationFormData = async (
   data: AffiliateApplicationFormSchema,
   locale: string
 ) => {
-  //stats
-  let statsUrls: string[] = [];
+  const formData = new FormData();
 
-  //stats converter to url
+  // Add regular fields
+  formData.append("lang", locale);
+  formData.append("first_name", data.first_name);
+  formData.append("last_name", data.last_name);
+  formData.append("email", data.email);
+  formData.append("password", data.password);
+  formData.append("experience", data.experience || "");
+  formData.append("CPA", data.CPA || "");
+  formData.append("trafficSources", data.trafficSources || "");
+  formData.append("messengers", data.messengers || "");
+  formData.append("username", data.username || "");
+  formData.append("ref", data.refferedByPartner === "Yes" ? "true" : "false");
+  formData.append("categories", JSON.stringify(data.verticals || []));
+  formData.append("target_countries", JSON.stringify(data.targetRegions || []));
+  formData.append("newsletter", data.subscribeToNewsletter ? "true" : "false");
+  formData.append("discovery_info", data.howDidYouHearAboutUs || "");
+
+  // Add documents
   if (data.documents && data.documents.length > 0) {
-    for (const doc of data.documents) {
-      const formData = new FormData();
-      formData.append("type", "image");
-      formData.append("file", doc);
-
-      try {
-        const docConvertResponse = await axios.post(
-          "https://staff.alfaleads.tech/upload/file/heap/",
-          formData,
-          {
-            headers: {
-              "Content-Type": "multipart/form-data",
-            },
-          }
-        );
-        console.log("docConvertResponse.data:", docConvertResponse.data);
-
-        const path = docConvertResponse.data?.url as string | undefined;
-        if (path) {
-          statsUrls.push(
-            path.replace("%host%", "https://staff.alfaleads.tech/storage")
-          );
-        }
-      } catch (error) {
-        console.error("Error uploading documents:", error);
-        statsUrls = ["none"];
-      }
-    }
-  } else {
-    statsUrls = ["none"];
-  }
-
-  //messengers
-  const messengers = [] as Array<Record<string, string>>;
-
-  if (data.messengers && data.username) {
-    const formattedUsername =
-      data.messengers === "telegram" && !data.username.startsWith("@")
-        ? `@${data.username}`
-        : data.username;
-
-    messengers.push({
-      [data.messengers]: formattedUsername,
+    data.documents.forEach((file) => {
+      formData.append("documents", file);
     });
   }
-
-  //refferedByPartner
-  const ref = data.refferedByPartner === "Yes" ? true : false;
-
-  const payload = {
-    // Keep the shape simple and flat; server route will map it
-    lang: locale,
-    first_name: data.first_name,
-    last_name: data.last_name,
-    email: data.email,
-    password: data.password,
-    experience: data.experience || "",
-    CPA: data.CPA || "",
-    trafficSources: data.trafficSources || "",
-    messengers: data.messengers,
-    username: data.username,
-    ref,
-    stats: statsUrls,
-    categories: Array.isArray(data.verticals) ? data.verticals : [],
-    target_countries: Array.isArray(data.targetRegions)
-      ? data.targetRegions
-      : [],
-    newsletter: data.subscribeToNewsletter ?? false,
-    discovery_info: data.howDidYouHearAboutUs || "",
-  };
 
   try {
-    const response = await axios.post(`/api/form/affiliates`, payload, {
-      headers: { "Content-Type": "application/json" },
+    const response = await axios.post("/api/form/affiliates", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
     });
-    console.log("response.data:", response.data);
+    console.log("Server response:", response.data);
     return response.data;
   } catch (error) {
-    console.log("error:", error);
     console.error("Error posting affiliate application form data:", error);
     throw error;
   }
 };
+
