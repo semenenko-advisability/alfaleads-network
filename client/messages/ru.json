@@ -479,11 +479,11 @@
   "advertisers_what_we_offer_seo_text": "60% трафика — SEO. Работаем с сайтами на Швецию, Австралию, Францию и другие профитные ГЕО, знаем EPC и точно прогнозируем бюджет",
   "advertisers_what_we_offer_brand_title": "Brand safety",
   "advertisers_what_we_offer_brand_text": "Защитим ваш бренд — приведем весь трафик по брендовым ключам вам",
-  "seo_advertisers_title": "Партнерство с рекламодателями - Премиум iGaming трафик | Alfaleads Network",
-  "seo_advertisers_description": "Премиум iGaming партнерская сеть для рекламодателей. 9 лет опыта, 175+ стран, проверенные партнеры и качественный трафик. Начните партнерство сегодня.",
+  "seo_advertisers_title": "Для рекламодателей | Alfaleads Network",
+  "seo_advertisers_description": "Мы предлагаем для рекламодателей в сфере iGaming удобные условия сотрудничества - 175 стран, всевозможные виды выплат и принимаем разнообразный трафик. Alfaleads Network - лучшая рекламная сеть для iGaming.",
   "seo_advertisers_keywords": "iGaming рекламодатель, партнерская сеть, премиум трафик, iGaming партнерство, качественные партнеры, игровой трафик, реклама казино, беттинг трафик, гемблинг маркетинг, iGaming продвижение",
-  "seo_advertisers_og_title": "Премиум iGaming трафик для рекламодателей - Alfaleads Network",
-  "seo_advertisers_og_description": "Партнерство с премиум iGaming сетью. 9 лет опыта, 175+ стран, проверенные партнеры и качественный трафик. Масштабируйте свой оффер сегодня.",
+  "seo_advertisers_og_title": "Для рекламодателей | Alfaleads Network",
+  "seo_advertisers_og_description": "Мы предлагаем для рекламодателей в сфере iGaming удобные условия сотрудничества - 175 стран, всевозможные виды выплат и принимаем разнообразный трафик. Alfaleads Network - лучшая рекламная сеть для iGaming.",
   "seo_advertisers_breadcrumb_home": "Главная",
   "seo_advertisers_breadcrumb_current": "Рекламодатели",
   "seo_advertisers_structured_data_name": "Партнерство с рекламодателями Alfaleads Network",
@@ -516,7 +516,7 @@
   "faq_page_search_placeholder": "Поиск",
   "blog_page_title": "Блог Alfaleads\nNetwork",
   "blog_page_action_highlight": "О трендах в рынке",
-  "blog_page_action_text": "От тех, кто их задает",
+  "blog_page_action_text": "От тех, кто их задает.",
   "blog_loading": "Загрузка...",
   "blog_error": "Ошибка: {message}",
   "blog_no_articles": "Нет статей для отображения",
@@ -558,5 +558,6 @@
   "seo_home_og_description": "Alfaleads Network - партнерская сеть iGaming с 1000+ рекламодателей и 5000+ офферов. Мы обладаем глубокой экспертизой в области SEO и других источников трафика на глобальном уровне.",
   "seo_home_structured_data_name": "Alfaleads Network",
   "seo_home_structured_data_description": "Международная iGaming партнерская сеть с SEO экспертизой, премиум-сервисом и эксклюзивными офферами.",
-  "validation_documents_max_size": "Файл должен быть меньше"
+  "validation_documents_max_size": "Файл должен быть меньше",
+  "link_copied": "Ссылка скопирована"
 }

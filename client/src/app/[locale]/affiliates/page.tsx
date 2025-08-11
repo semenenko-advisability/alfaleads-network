@@ -20,7 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   return {
     title: t("seo_affiliates_title"),
     description: t("seo_affiliates_description"),
@@ -33,7 +33,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "https://alfaleads.net/an_preview.png",
+          url: `${baseUrl}/an_preview.png`,
           width: 1200,
           height: 630,
           alt: t("seo_affiliates_structured_data_name"),
@@ -44,13 +44,16 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_affiliates_og_title"),
       description: t("seo_affiliates_og_description"),
-      images: ["https://alfaleads.net/an_preview.png"],
+      images: [`${baseUrl}/an_preview.png`],
     },
     alternates: {
-      canonical: `/${locale}/affiliates`,
+      canonical:
+        locale === "en"
+          ? `${baseUrl}/affiliates`
+          : `${baseUrl}/${locale}/affiliates`,
       languages: {
-        en: "/en/affiliates",
-        ru: "/ru/affiliates",
+        en: `${baseUrl}/affiliates`,
+        ru: `${baseUrl}/ru/affiliates`,
       },
     },
     robots: {
@@ -132,12 +135,18 @@ export default async function AffiliatesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const breadcrumbItems = [
-    { name: "Home", href: `/${locale}` },
+    {
+      name: "Home",
+      href: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
+    },
     {
       name: "Affiliates",
-      href: `/${locale}/affiliates`,
+      href:
+        locale === "en"
+          ? `${baseUrl}/affiliates`
+          : `${baseUrl}/${locale}/affiliates`,
       translationKey: "affiliates",
     },
   ];
@@ -147,7 +156,11 @@ export default async function AffiliatesPage({
       <Breadcrumb locale={locale} items={breadcrumbItems} />
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={`/${locale}/affiliates`}
+        pageUrl={
+          locale === "en"
+            ? `${baseUrl}/affiliates`
+            : `${baseUrl}/${locale}/affiliates`
+        }
         nameKey="seo_affiliates_structured_data_name"
         descriptionKey="seo_affiliates_structured_data_description"
         aggregateRating={{

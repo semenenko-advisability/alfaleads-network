@@ -11,7 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   return {
     title: t("seo_advertisers_title"),
     description: t("seo_advertisers_description"),
@@ -24,7 +24,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "https://alfaleads.net/an_preview.png",
+          url: `${baseUrl}/an_preview.png`,
           width: 1200,
           height: 630,
           alt: "Alfaleads Network Advertisers",
@@ -35,13 +35,16 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_advertisers_og_title"),
       description: t("seo_advertisers_og_description"),
-      images: ["https://alfaleads.net/an_preview.png"],
+      images: [`${baseUrl}/an_preview.png`],
     },
     alternates: {
-      canonical: `/${locale}/advertisers`,
+      canonical:
+        locale === "en"
+          ? `${baseUrl}/advertisers`
+          : `${baseUrl}/${locale}/advertisers`,
       languages: {
-        en: "/en/advertisers",
-        ru: "/ru/advertisers",
+        en: `${baseUrl}/advertisers`,
+        ru: `${baseUrl}/ru/advertisers`,
       },
     },
     robots: {
@@ -58,15 +61,18 @@ export default async function AdvertisersPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const breadcrumbItems = [
     {
       name: t("seo_advertisers_breadcrumb_home"),
-      href: `/${locale}`,
+      href: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
     },
     {
       name: t("seo_advertisers_breadcrumb_current"),
-      href: `/${locale}/advertisers`,
+      href:
+        locale === "en"
+          ? `${baseUrl}/advertisers`
+          : `${baseUrl}/${locale}/advertisers`,
     },
   ];
 
@@ -74,7 +80,11 @@ export default async function AdvertisersPage({
     <article itemScope itemType="https://schema.org/WebPage">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={`/${locale}/advertisers`}
+        pageUrl={
+          locale === "en"
+            ? `${baseUrl}/advertisers`
+            : `${baseUrl}/${locale}/advertisers`
+        }
         nameKey="seo_advertisers_structured_data_name"
         descriptionKey="seo_advertisers_structured_data_description"
       />

@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   return {
     title: t("seo_blog_title"),
     description: t("seo_blog_description"),
@@ -26,7 +26,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "https://alfaleads.net/an_preview.png",
+          url: `${baseUrl}/an_preview.png`,
           width: 1200,
           height: 630,
           alt: "Alfaleads Network Blog",
@@ -37,13 +37,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_blog_og_title"),
       description: t("seo_blog_og_description"),
-      images: ["https://alfaleads.net/an_preview.png"],
+      images: [`${baseUrl}/an_preview.png`],
     },
     alternates: {
-      canonical: `/${locale}/blog`,
+      canonical:
+        locale === "en" ? `${baseUrl}/blog` : `${baseUrl}/${locale}/blog`,
       languages: {
-        en: "/en/blog",
-        ru: "/ru/blog",
+        en: `${baseUrl}/blog`,
+        ru: `${baseUrl}/ru/blog`,
       },
     },
     robots: {
@@ -60,15 +61,15 @@ export default async function BlogPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const breadcrumbItems = [
     {
       name: t("seo_blog_breadcrumb_home"),
-      href: `/${locale}`,
+      href: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
     },
     {
       name: t("seo_blog_breadcrumb_current"),
-      href: `/${locale}/blog`,
+      href: locale === "en" ? `${baseUrl}/blog` : `${baseUrl}/${locale}/blog`,
     },
   ];
 
@@ -76,7 +77,9 @@ export default async function BlogPage({
     <article itemScope itemType="https://schema.org/Blog">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={`/${locale}/blog`}
+        pageUrl={
+          locale === "en" ? `${baseUrl}/blog` : `${baseUrl}/${locale}/blog`
+        }
         nameKey="seo_blog_structured_data_name"
         descriptionKey="seo_blog_structured_data_description"
       />

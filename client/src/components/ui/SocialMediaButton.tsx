@@ -8,7 +8,9 @@ import Telegram24 from "@/assets/icons/telegram24.svg";
 import Email24 from "@/assets/icons/email24.svg";
 import Email from "@/assets/icons/email.svg";
 import Share from "@/assets/icons/share.svg";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useState } from "react";
 
 interface SocialMediaButtonProps {
   variant:
@@ -29,8 +31,11 @@ export const SocialMediaButton = ({
   link,
   opacity,
 }: SocialMediaButtonProps) => {
+  const isMobile = useMediaQuery("(max-width: 768px)");
   const locale = useLocale();
+  const t = useTranslations("");
   const isEn = locale === "en";
+  const [showCopyNotification, setShowCopyNotification] = useState(false);
 
   const handleNavigate = async () => {
     let url: string;
@@ -50,7 +55,7 @@ export const SocialMediaButton = ({
     } else if (variant === "linkedIn") {
       url = "https://www.linkedin.com/company/alfaleads/";
     } else if (variant === "share") {
-      if (navigator.share) {
+      if (isMobile && navigator.share) {
         try {
           await navigator.share({
             title: "Alfaleads Network",
@@ -63,21 +68,13 @@ export const SocialMediaButton = ({
             return;
           } else {
             console.log("Share failed with error:", error);
-            const urlToShare = link || window.location.href;
-            try {
-              navigator.clipboard.writeText(urlToShare);
-            } catch (error) {
-              console.error("Failed to copy link to clipboard:", error);
-              window.open(urlToShare, "_blank", "noopener,noreferrer");
-            }
+            // Fallback to copy on mobile if share fails
+            await copyLinkToClipboard(link || window.location.href);
           }
         }
       } else {
-        window.open(
-          link || window.location.href,
-          "_blank",
-          "noopener,noreferrer"
-        );
+        // Desktop or fallback: copy link to clipboard
+        await copyLinkToClipboard(link || window.location.href);
       }
       return;
     } else {
@@ -88,6 +85,22 @@ export const SocialMediaButton = ({
       window.location.href = url;
     } else {
       window.open(url, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  const copyLinkToClipboard = async (urlToCopy: string) => {
+    try {
+      await navigator.clipboard.writeText(urlToCopy);
+      setShowCopyNotification(true);
+
+      // 3 seconds
+      setTimeout(() => {
+        setShowCopyNotification(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Failed to copy link to clipboard:", error);
+      // Fallback: open in new tab
+      window.open(urlToCopy, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -119,12 +132,19 @@ export const SocialMediaButton = ({
   };
 
   return (
-    <button
-      className={`${styles.socialMediaButton}`}
-      style={{ opacity: opacity }}
-      onClick={handleNavigate}
-    >
-      {iconVariant()}
-    </button>
+    <div className={styles.socialMediaButtonContainer}>
+      <button
+        className={`${styles.socialMediaButton}`}
+        style={{ opacity: opacity }}
+        onClick={handleNavigate}
+      >
+        {iconVariant()}
+      </button>
+      {variant === "share" && showCopyNotification && (
+        <div className={styles.copyNotification}>
+          {isEn ? t("link_copied") : t("link_copied")}
+        </div>
+      )}
+    </div>
   );
 };

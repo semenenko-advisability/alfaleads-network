@@ -50,7 +50,7 @@ export const Main = ({
             ) : (
               <ArrowRight width={24} height={24} />
             )}
-            <span className={styles.opacity100}>{actionTextHighlight}</span>{" "}
+            <span className={styles.opacity100}> {actionTextHighlight}</span>{" "}
             <span style={{ display: "block", width: "100%" }}>
               {actionText}
             </span>

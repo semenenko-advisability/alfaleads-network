@@ -25,6 +25,7 @@ async function uploadDocument(doc: File): Promise<string> {
       {
         headers: {
           ...formData.getHeaders(),
+          Authorization: `Bearer ${affiseToken}`,
         },
         timeout: 30000,
       }

@@ -513,7 +513,7 @@
   "faq_page_search_placeholder": "Search",
   "blog_page_title": "Alfaleads Network\nNewsroom",
   "blog_page_action_highlight": "Inside the market.",
-  "blog_page_action_text": "With those who drive it",
+  "blog_page_action_text": "With those who drive it.",
   "blog_loading": "Loading...",
   "blog_error": "Error: {message}",
   "blog_no_articles": "You dont have articles to show",
@@ -555,5 +555,6 @@
   "seo_home_og_description": "Alfaleads is an iGaming affiliate network with 1,000+ advertisers and 5,000+ offers. We have deep knowledge of SEO and other traffic sources on a global level.",
   "seo_home_structured_data_name": "Alfaleads Network",
   "seo_home_structured_data_description": "Global iGaming affiliate network with deep SEO expertise, premium support and exclusive offers.",
-  "validation_documents_max_size": "File size must be less than"
+  "validation_documents_max_size": "File size must be less than",
+  "link_copied": "Link copied"
 }

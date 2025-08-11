@@ -14,11 +14,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
   const { locale, id: slug } = await params;
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const article = await fetchArticleBySlug(slug, locale);
 
   const titleSuffix = "Alfaleads Network";
-  const defaultImage = "https://alfaleads.net/an_preview.png";
+  const defaultImage = `${baseUrl}/an_preview.png`;
   return {
     title: article!.seoTitle,
     description: article!.seoDescription,
@@ -52,10 +52,13 @@ export async function generateMetadata({
       images: [article?.imageUrl || defaultImage],
     },
     alternates: {
-      canonical: `/${locale}/blog/${slug}`,
+      canonical:
+        locale === "en"
+          ? `${baseUrl}/blog/${slug}`
+          : `${baseUrl}/${locale}/blog/${slug}`,
       languages: {
-        en: `/en/blog/${slug}`,
-        ru: `/ru/blog/${slug}`,
+        en: `${baseUrl}/blog/${slug}`,
+        ru: `${baseUrl}/ru/blog/${slug}`,
       },
     },
     robots: {
@@ -72,21 +75,24 @@ export default async function ArticlePage({
 }) {
   const { locale, id: slug } = await params;
   const t = await getTranslations({ locale });
-
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const article = await fetchArticleBySlug(slug, locale);
 
   const breadcrumbItems = [
     {
       name: t("seo_blog_breadcrumb_home"),
-      href: `/${locale}`,
+      href: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
     },
     {
       name: t("seo_blog_breadcrumb_current"),
-      href: `/${locale}/blog`,
+      href: locale === "en" ? `${baseUrl}/blog` : `${baseUrl}/${locale}/blog`,
     },
     {
       name: article?.title || slug,
-      href: `/${locale}/blog/${slug}`,
+      href:
+        locale === "en"
+          ? `${baseUrl}/blog/${slug}`
+          : `${baseUrl}/${locale}/blog/${slug}`,
     },
   ];
 
@@ -94,7 +100,11 @@ export default async function ArticlePage({
     <article itemScope itemType="https://schema.org/Article">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={`/${locale}/blog/${slug}`}
+        pageUrl={
+          locale === "en"
+            ? `${baseUrl}/blog/${slug}`
+            : `${baseUrl}/${locale}/blog/${slug}`
+        }
         nameKey="seo_blog_structured_data_name"
         descriptionKey="seo_blog_structured_data_description"
       />

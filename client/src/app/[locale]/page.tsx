@@ -27,6 +27,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
   return {
     title: t("seo_home_title"),
@@ -40,7 +41,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "https://alfaleads.net/an_preview.png",
+          url: `${baseUrl}/an_preview.png`,
           width: 1200,
           height: 630,
           alt: t("seo_home_structured_data_name"),
@@ -51,13 +52,13 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_home_og_title"),
       description: t("seo_home_og_description"),
-      images: ["https://alfaleads.net/an_preview.png"],
+      images: [`${baseUrl}/an_preview.png`],
     },
     alternates: {
-      canonical: `/${locale}`,
+      canonical: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
       languages: {
-        en: "/",
-        ru: "/ru",
+        en: `${baseUrl}/`,
+        ru: `${baseUrl}/ru`,
       },
     },
     robots: {

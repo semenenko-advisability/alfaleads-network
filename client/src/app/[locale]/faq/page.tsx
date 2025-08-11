@@ -11,6 +11,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
   return {
     title: t("seo_faq_title"),
@@ -24,7 +25,7 @@ export async function generateMetadata({
       siteName: "Alfaleads Network",
       images: [
         {
-          url: "https://alfaleads.net/an_preview.png",
+          url: `${baseUrl}/an_preview.png`,
           width: 1200,
           height: 630,
           alt: "Alfaleads Network FAQ",
@@ -35,13 +36,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("seo_faq_og_title"),
       description: t("seo_faq_og_description"),
-      images: ["https://alfaleads.net/an_preview.png"],
+      images: [`${baseUrl}/an_preview.png`],
     },
     alternates: {
-      canonical: `/${locale}/faq`,
+      canonical:
+        locale === "en" ? `${baseUrl}/faq` : `${baseUrl}/${locale}/faq`,
       languages: {
-        en: "/en/faq",
-        ru: "/ru/faq",
+        en: `${baseUrl}/faq`,
+        ru: `${baseUrl}/ru/faq`,
       },
     },
     robots: {
@@ -58,15 +60,16 @@ export default async function FAQPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
   const breadcrumbItems = [
     {
       name: t("seo_faq_breadcrumb_home"),
-      href: `/${locale}`,
+      href: locale === "en" ? `${baseUrl}/` : `${baseUrl}/${locale}`,
     },
     {
       name: t("seo_faq_breadcrumb_current"),
-      href: `/${locale}/faq`,
+      href: locale === "en" ? `${baseUrl}/faq` : `${baseUrl}/${locale}/faq`,
     },
   ];
 
@@ -74,7 +77,9 @@ export default async function FAQPage({
     <article itemScope itemType="https://schema.org/FAQPage">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={`/${locale}/faq`}
+        pageUrl={
+          locale === "en" ? `${baseUrl}/faq` : `${baseUrl}/${locale}/faq`
+        }
         nameKey="seo_faq_structured_data_name"
         descriptionKey="seo_faq_structured_data_description"
       />
