@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
     const experience = formData.get("experience") as string;
-    const CPA = formData.get("CPA") as string;
+    const networks = formData.get("networks") as string;
     const trafficSources = formData.get("trafficSources") as string;
     const messengers = formData.get("messengers") as string;
     const username = formData.get("username") as string;
@@ -133,7 +133,7 @@ export async function POST(request: Request) {
       email,
       password,
       experience,
-      CPA,
+      networks,
       trafficSources,
       messengers: messengersArr,
       ref,

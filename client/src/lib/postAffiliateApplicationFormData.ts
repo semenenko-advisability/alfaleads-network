@@ -14,7 +14,7 @@ export const postAffiliateApplicationFormData = async (
   formData.append("email", data.email);
   formData.append("password", data.password);
   formData.append("experience", data.experience || "");
-  formData.append("CPA", data.CPA || "");
+  formData.append("networks", data.CPA || "");
   formData.append("trafficSources", data.trafficSources || "");
   formData.append("messengers", data.messengers || "");
   formData.append("username", data.username || "");

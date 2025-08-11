@@ -54,6 +54,8 @@ export const FutureEventsClient = ({
     return <div>You dont have future events to show</div>;
   }
 
+  const duplicatedEvents = [...futureEvents, ...futureEvents, ...futureEvents];
+
   return (
     <section className={styles.futureEvents}>
       <h2 className="visually-hidden">{t("future_events_title")}</h2>
@@ -70,8 +72,8 @@ export const FutureEventsClient = ({
           pauseOnMouseEnter: true,
         }}
       >
-        {futureEvents.map((event) => (
-          <SwiperSlide key={event.id} className={styles.swiperSlide}>
+        {duplicatedEvents.map((event, index) => (
+          <SwiperSlide key={index} className={styles.swiperSlide}>
             <FutureEventCard
               key={event.id}
               id={event.id}
@@ -85,7 +87,10 @@ export const FutureEventsClient = ({
       </Swiper>
 
       {futureEvents.length && (
-        <ProgressDots length={futureEvents.length} active={activeIndex} />
+        <ProgressDots
+          length={futureEvents.length}
+          active={activeIndex % futureEvents.length}
+        />
       )}
     </section>
   );

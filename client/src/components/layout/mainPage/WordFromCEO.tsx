@@ -11,7 +11,7 @@ import { ProgressDots } from "@/components/ui/ProgressDots";
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { Controller } from "swiper/modules";
+import { Controller, Autoplay } from "swiper/modules";
 import { Swiper as SwiperType } from "swiper/types";
 import styles from "@/styles/sections/mainPage/wordFromCEO.module.scss";
 
@@ -28,11 +28,17 @@ export const WordFromCEO = () => {
       {isMobile ? (
         <div className={styles.mobile_swiperContainer}>
           <Swiper
-            modules={[Controller]}
+            modules={[Controller, Autoplay]}
             slidesPerView={1}
             onSwiper={setSwiperTop}
             controller={{ control: swiperBottom }}
             onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            loop={true}
           >
             <SwiperSlide>
               <CEOCardImage imagePath="/images/JuliaGerlein.png" />
@@ -56,11 +62,17 @@ export const WordFromCEO = () => {
           </div>
 
           <Swiper
-            modules={[Controller]}
+            modules={[Controller, Autoplay]}
             slidesPerView={1}
             onSwiper={setSwiperBottom}
             controller={{ control: swiperTop }}
             onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            loop={true}
           >
             <SwiperSlide>
               <CEOCardText
@@ -99,12 +111,19 @@ export const WordFromCEO = () => {
       ) : (
         <>
           <Swiper
+            modules={[Autoplay]}
             slidesPerView={1}
             spaceBetween={30}
             allowTouchMove={true}
             touchRatio={2}
             threshold={10}
             onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            loop={true}
           >
             <SwiperSlide>
               <CEOCard

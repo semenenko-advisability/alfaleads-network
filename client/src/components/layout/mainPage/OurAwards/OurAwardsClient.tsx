@@ -11,6 +11,8 @@ import { fetchAwards } from "@/lib/fetchAwards";
 import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import "swiper/css/navigation";
+import { Autoplay } from "swiper/modules";
 
 interface OurAwardsClientProps {
   initialAwards: AwardsTypes[];
@@ -128,9 +130,15 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
 
       <div className={styles.sliderContainer} ref={sectionRef}>
         <Swiper
+          modules={[Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={isMobile ? 35 : 67}
           loop={false}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
           onProgress={(_, p) => {
             setProgress(computeProgress(p));
           }}
