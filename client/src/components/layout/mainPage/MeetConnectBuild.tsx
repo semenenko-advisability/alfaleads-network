@@ -38,6 +38,7 @@ export const MeetConnectBuild = () => {
               style={{ objectFit: "cover", borderRadius: "5px" }}
               fill
               sizes="(max-width: 768px) 328px, 328px"
+              unoptimized
             />
           </SwiperSlide>
         ))}

@@ -26,9 +26,29 @@ export const postAffiliateApplicationFormData = async (
 
   // Add documents
   if (data.documents && data.documents.length > 0) {
-    data.documents.forEach((file) => {
+    console.log("Adding documents to FormData:", data.documents.length);
+    data.documents.forEach((file, index) => {
+      console.log(`Document ${index}:`, {
+        name: file.name,
+        size: file.size,
+        type: file.type,
+      });
       formData.append("documents", file);
     });
+  } else {
+    console.log("No documents to add");
+  }
+
+  console.log("FormData contents:");
+  for (const [key, value] of formData.entries()) {
+    if (key === "documents") {
+      console.log(
+        `${key}:`,
+        value instanceof File ? `File: ${value.name}` : value
+      );
+    } else {
+      console.log(`${key}:`, value);
+    }
   }
 
   try {
@@ -42,4 +62,3 @@ export const postAffiliateApplicationFormData = async (
     throw error;
   }
 };
-

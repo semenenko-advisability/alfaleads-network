@@ -8,25 +8,46 @@ const affiseToken = process.env.AFFISE_TOKEN;
 const xAlfaSecret = process.env.AFFISE_X_ALFA_SECRET;
 
 async function uploadDocument(doc: File): Promise<string> {
-  const formData = new FormData();
-  formData.append("type", "image");
-  formData.append("file", doc as any);
+  try {
+    const formData = new FormData();
+    formData.append("type", "image");
 
-  const res = await axios.post(
-    "https://staff.alfaleads.tech/upload/file/heap/",
-    formData,
-    {
-      headers: {
-        ...formData.getHeaders(),
-      },
+    // Convert File to Buffer for Node.js FormData
+    const arrayBuffer = await doc.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    formData.append("file", buffer, doc.name);
+
+    console.log("Uploading document:", doc.name, "size:", doc.size);
+
+    const res = await axios.post(
+      "https://staff.alfaleads.tech/upload/file/heap/",
+      formData,
+      {
+        headers: {
+          ...formData.getHeaders(),
+        },
+        timeout: 30000,
+      }
+    );
+
+    console.log("Upload response:", res.data);
+
+    const path = res.data?.url as string | undefined;
+    if (!path) {
+      console.error("No URL in upload response:", res.data);
+      throw new Error("No URL received from upload server");
     }
-  );
 
-  const path = res.data?.url as string | undefined;
-  if (!path) {
-    return "none";
+    const fullUrl = path.replace(
+      "%host%",
+      "https://staff.alfaleads.tech/storage"
+    );
+    console.log("Generated full URL:", fullUrl);
+    return fullUrl;
+  } catch (error) {
+    console.error("Error in uploadDocument:", error);
+    throw error;
   }
-  return path.replace("%host%", "https://staff.alfaleads.tech/storage");
 }
 
 async function sendToAffise(payload: any) {
@@ -40,6 +61,8 @@ async function sendToAffise(payload: any) {
           Accept: "application/json",
           Authorization: `Bearer ${affiseToken}`,
           "x-alfa-secret": `${xAlfaSecret}`,
+          Origin:
+            "https://alfaleads-network-mirror-git-develop-alfaleads-network.vercel.app",
         },
         timeout: 30000,
       }
@@ -57,6 +80,8 @@ async function sendToAffise(payload: any) {
             Accept: "application/json",
             Authorization: `Bearer ${affiseToken}`,
             "x-alfa-secret": `${xAlfaSecret}`,
+            Origin:
+              "https://alfaleads-network-mirror-git-develop-alfaleads-network.vercel.app",
           },
           timeout: 30000,
         }
@@ -100,20 +125,52 @@ export async function POST(request: Request) {
 
     // Upload documents
     const docs = formData.getAll("documents") as File[];
-    let stats: string[] = ["none"];
+    let stats: string[] = [];
+
+    console.log("Received documents:", docs.length);
+    docs.forEach((doc, index) => {
+      console.log(`Document ${index}:`, {
+        name: doc.name,
+        size: doc.size,
+        type: doc.type,
+        lastModified: doc.lastModified,
+      });
+    });
 
     if (docs.length > 0) {
-      stats = [];
+      console.log(`Processing ${docs.length} documents`);
+
       for (const doc of docs) {
         try {
+          console.log(`Uploading document: ${doc.name}`);
           const uploadedUrl = await uploadDocument(doc);
-          stats.push(uploadedUrl);
+          if (uploadedUrl && uploadedUrl !== "none") {
+            stats.push(uploadedUrl);
+            console.log(`Successfully uploaded: ${uploadedUrl}`);
+          } else {
+            console.warn(
+              `Document upload returned invalid URL: ${uploadedUrl}`
+            );
+          }
         } catch (error) {
-          console.error("Error uploading document:", error);
-          stats.push("none");
+          console.error(`Error uploading document ${doc.name}:`, error);
+          // Don't add "none" to stats, just log the error
         }
       }
+
+      // If no documents were successfully uploaded, set stats to ["none"]
+      if (stats.length === 0) {
+        stats = ["none"];
+        console.log(
+          "No documents were successfully uploaded, setting stats to ['none']"
+        );
+      }
+    } else {
+      stats = ["none"];
+      console.log("No documents provided, setting stats to ['none']");
     }
+
+    console.log("Final stats array:", stats);
 
     // Form messengers
     const messengersArr: Array<Record<string, string>> = [];
@@ -144,7 +201,17 @@ export async function POST(request: Request) {
       discovery_info,
     };
 
-    console.log("[Affise payload]", payload);
+    console.log("[Affise payload]", JSON.stringify(payload, null, 2));
+    console.log("[Stats array type]", typeof stats, "length:", stats.length);
+    console.log("[Stats content]", stats);
+
+    // Validate payload before sending
+    if (!lang || !first_name || !last_name || !email || !password) {
+      return NextResponse.json(
+        { error: "Missing required fields" },
+        { status: 400 }
+      );
+    }
 
     // Send to Affise
     const affiseResponse = await sendToAffise(payload);
