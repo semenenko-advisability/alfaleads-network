@@ -235,7 +235,7 @@
   .contentContainer {
     width: 100%;
     box-sizing: border-box;
-    padding: 0 34px 0 34px;
+    padding: 0;
   }
 
   .imageContainer {
@@ -263,6 +263,7 @@
 
   .articleSliderContainer {
     margin-top: 60px;
+    height: 264px;
   }
 
   .contentDescription {
@@ -306,7 +307,7 @@
   }
 
   .moreNewsbuttonContainer {
-    margin-left: 32px;
+    margin-left: 0;
     justify-self: start;
     margin-top: 46px;
   }
@@ -365,5 +366,9 @@
         margin-top: 0;
       }
     }
+  }
+
+  .articleSliderContainer {
+    height: 164px;
   }
 }
