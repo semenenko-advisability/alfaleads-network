@@ -13,7 +13,14 @@ export const CEOCard = ({ imagePath, text, who, position }: CEOCardProps) => {
   return (
     <div className={styles.ceoCard}>
       <div className={styles.imageContainer}>
-        <Image src={imagePath} alt="CEO" priority width={315} height={378} />
+        <Image
+          src={imagePath}
+          alt="CEO"
+          priority
+          width={315}
+          height={378}
+          quality={100}
+        />
       </div>
 
       <div className={styles.textContainer}>
@@ -31,12 +38,25 @@ export const CEOCard = ({ imagePath, text, who, position }: CEOCardProps) => {
 export const CEOCardImage = ({ imagePath }: { imagePath: string }) => {
   return (
     <div className={styles.imageContainer}>
-      <Image src={imagePath} alt="CEO" priority width={328} height={394} />
+      <Image
+        src={imagePath}
+        alt="CEO"
+        priority
+        width={328}
+        height={394}
+        quality={100}
+      />
     </div>
   );
 };
 
-export const CEOCardName = ({ text, position }: { text: React.ReactNode, position: string }) => {
+export const CEOCardName = ({
+  text,
+  position,
+}: {
+  text: React.ReactNode;
+  position: string;
+}) => {
   return (
     <div className={styles.whoContainer}>
       <p className={styles.who}>{text}</p>
