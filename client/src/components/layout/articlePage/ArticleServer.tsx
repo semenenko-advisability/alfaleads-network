@@ -50,11 +50,11 @@ export async function ArticleServer({ slug, locale }: ArticleServerProps) {
           </div>
         </div>
 
-        <div className={styles.articleSliderContainer}>
-          {article.sliderImages && (
+        {article.sliderImages!.length > 0 && (
+          <div className={styles.articleSliderContainer}>
             <ArticleSlider slug={slug} locale={locale} />
-          )}
-        </div>
+          </div>
+        )}
 
         <div className={styles.marginSidesWrapper}>
           <div className={styles.moreNewsbuttonContainer}>
