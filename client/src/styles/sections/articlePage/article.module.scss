@@ -100,6 +100,9 @@
   img,
   video {
     margin-top: 72px;
+    width: 648px;
+    height: 324px;
+    object-fit: cover;
   }
 
   em {
@@ -213,7 +216,7 @@
     img {
       margin-top: 50px;
       width: 100%;
-      height: 350px;
+      height: 324px;
       object-fit: cover;
     }
   }
