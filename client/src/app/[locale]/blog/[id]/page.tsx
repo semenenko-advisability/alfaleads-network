@@ -11,13 +11,13 @@ import styles from "@/styles/sections/articlePage/page.module.scss";
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: string; id: string }>;
+  params: { locale: string; id: string };
 }): Promise<Metadata> {
-  const { locale, id: slug } = await params;
+  const { locale, id: slug } = params;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const article = await fetchArticleBySlug(slug, locale);
-  console.log("article", article);
-  const t = await getTranslations();
+
+  const t = await getTranslations({ locale });
   const titleSuffix = "Alfaleads Network";
   const defaultImage = `${baseUrl}/an_preview.png`;
   return {
