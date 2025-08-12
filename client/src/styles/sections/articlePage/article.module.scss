@@ -60,7 +60,8 @@
   }
 
   h3 {
-    font-size: 16px;
+    margin-top: 30px;
+    font-size: 21px;
     font-weight: 700;
     line-height: 160%;
     font-family: "RFDewi", sans-serif;
@@ -68,6 +69,7 @@
   }
 
   h4 {
+    margin-top: 16px;
     font-size: 16px;
     font-weight: 400;
     line-height: 160%;
@@ -138,6 +140,10 @@
     line-height: 160%;
     font-family: "RFDewi", sans-serif;
     color: $color-text;
+  }
+
+  li {
+    margin-left: 20px;
   }
 }
 
@@ -279,15 +285,6 @@
       margin-left: 0;
     }
 
-    h3 {
-      margin-left: 0;
-    }
-
-    p {
-      margin-top: 20px;
-      line-height: 140%;
-    }
-
     img,
     video {
       margin-top: 30px;
@@ -310,7 +307,11 @@
     }
 
     ul {
-      margin: 0 16px;
+      margin: 10px 16px;
+    }
+
+    li {
+      margin-left: 0;
     }
   }
 
@@ -373,6 +374,14 @@
       p {
         margin-top: 0;
       }
+    }
+
+    li {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 140%;
+      font-family: "RFDewi", sans-serif;
+      color: $color-text;
     }
   }
 

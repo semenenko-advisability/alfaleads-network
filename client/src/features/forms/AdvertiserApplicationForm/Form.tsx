@@ -16,7 +16,7 @@ import { AdvertiserApplicationFormValues } from "./types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createAdvertiserApplicationFormSchema } from "./schema";
 import { postAdvertiserApplicationFormData } from "@/lib/postAdvertiserApplicationFormData";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 
 export const Form = observer(() => {
   const locale = useLocale();
@@ -27,6 +27,15 @@ export const Form = observer(() => {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const totalSteps = 2;
+
+  const scrollToTop = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  }, []);
 
   const {
     control,
@@ -112,6 +121,8 @@ export const Form = observer(() => {
       setIsSuccess(true);
       stepStore.setIsFormSubmitted(true);
 
+      scrollToTop();
+
       setTimeout(() => {
         setIsSuccess(false);
       }, 3000);
@@ -137,12 +148,14 @@ export const Form = observer(() => {
 
     if (isValid && currentStep < totalSteps) {
       stepStore.setCurrentStep(currentStep + 1);
+      scrollToTop();
     }
   };
 
   const prevStep = () => {
     if (currentStep > 1) {
       stepStore.setCurrentStep(currentStep - 1);
+      scrollToTop();
     }
   };
 
