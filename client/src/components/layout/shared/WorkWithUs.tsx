@@ -44,8 +44,8 @@ export const WorkWithUs = () => {
           disablePictureInPicture
           controlsList="nodownload nofullscreen noremoteplayback"
         >
-          <source src="/videos/waves.webm" type="video/webm" />
           <source src="/videos/waves.mp4" type="video/mp4" />
+          <source src="/videos/waves.webm" type="video/webm" />
           {t("video_not_supported")}
         </video>
       </div>

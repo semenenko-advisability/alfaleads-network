@@ -40,8 +40,8 @@ export const SEO = async () => {
               disablePictureInPicture
               controlsList="nodownload nofullscreen noremoteplayback"
             >
-              <source src="/videos/loop.webm" type="video/webm" />
               <source src="/videos/loop.mp4" type="video/mp4" />
+              <source src="/videos/loop.webm" type="video/webm" />
               {t("video_not_supported")}
             </video>
           </div>

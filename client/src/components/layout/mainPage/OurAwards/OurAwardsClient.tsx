@@ -106,11 +106,11 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
               >
                 {videoUrl.endsWith(".webm") ? (
                   <>
-                    <source src={videoUrl} type="video/webm" />
                     <source
                       src={videoUrl.replace(/\.webm$/, ".mp4")}
                       type="video/mp4"
                     />
+                    <source src={videoUrl} type="video/webm" />
                   </>
                 ) : (
                   <source
@@ -184,17 +184,18 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                       autoPlay
                       muted
                       loop
+                      poster=""
+                      preload="auto"
                       playsInline
                       className={styles.desktopVideo}
-                      preload="auto"
                     >
                       {videoUrl.endsWith(".webm") ? (
                         <>
-                          <source src={videoUrl} type="video/webm" />
                           <source
                             src={videoUrl.replace(/\.webm$/, ".mp4")}
                             type="video/mp4"
                           />
+                          <source src={videoUrl} type="video/webm" />
                         </>
                       ) : (
                         <source
