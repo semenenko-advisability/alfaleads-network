@@ -40,7 +40,7 @@ export const WordFromCEO = () => {
             onSlideChange={handleSlideChange}
             autoplay={{
               delay: 5000,
-              disableOnInteraction: false,
+              disableOnInteraction: true,
               pauseOnMouseEnter: true,
             }}
             loop={true}
@@ -73,8 +73,8 @@ export const WordFromCEO = () => {
             controller={{ control: swiperTop }}
             onSlideChange={handleSlideChange}
             autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
+              delay: 7000,
+              disableOnInteraction: true,
               pauseOnMouseEnter: true,
             }}
             loop={true}

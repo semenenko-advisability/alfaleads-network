@@ -1,10 +1,8 @@
 "use client";
 import Marquee from "react-fast-marquee";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { fetchMediaPartners } from "@/lib/fetchMediaPartners";
 import styles from "@/styles/sections/mainPage/mediaPartners.module.scss";
 import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MediaPartnerTypes } from "@/types/MediaPartnerTypes";
 
@@ -16,7 +14,6 @@ export const MediaPartnersClient = ({
   initialMediaPartners,
 }: MediaPartnersClientProps) => {
   const t = useTranslations();
-  const isMobile = useMediaQuery("(max-width: 576px)");
 
   const {
     data: mediaPartners,
@@ -43,6 +40,20 @@ export const MediaPartnersClient = ({
     return null;
   }
 
+  console.log(mediaPartners.map((mediaPartner) => mediaPartner.name));
+
+  const getMediaPartnerClassName = (mediaPartnerName: string) => {
+    const cleanName = mediaPartnerName
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "")
+      .replace(/\s+/g, "");
+
+    const customClass = styles[`mediaPartner${cleanName}`];
+    const finalClassName = `${styles.mediaPartnerLogo} ${customClass || ""}`;
+
+    return finalClassName;
+  };
+
   const modifiedMediaPartners = Array.from(
     { length: 5 },
     () => mediaPartners
@@ -51,18 +62,18 @@ export const MediaPartnersClient = ({
   return (
     <section className={styles.mediaPartners}>
       <h2 className="visually-hidden">{t("media_partners_title")}</h2>
-      <Marquee speed={40} gradient={false} pauseOnHover={false}>
+      <Marquee
+        speed={40}
+        gradient={false}
+        pauseOnHover={false}
+        className={styles.marquee}
+      >
         {modifiedMediaPartners.map((mediaPartner, index) => (
           <div
             key={mediaPartner.id + index}
-            className={styles.mediaPartnerLogo}
+            className={getMediaPartnerClassName(mediaPartner.name)}
           >
-            <Image
-              src={mediaPartner.iconUrl || ""}
-              alt={mediaPartner.name}
-              width={isMobile ? 120 : 170}
-              height={isMobile ? 60 : 60}
-            />
+            <img src={mediaPartner.iconUrl ?? ""} alt={mediaPartner.name} />
           </div>
         ))}
       </Marquee>

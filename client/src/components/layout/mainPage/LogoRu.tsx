@@ -23,8 +23,8 @@ export const LogoRu = () => {
       <span className={styles.logo_igaming_ru}>{t("igaming")}</span>
 
       <div className={styles.affiliateAndNetworkContainer}>
-        <span className={styles.logo_affiliate_ru}> {t("affiliate")}</span>
-        <span className={styles.logo_network_ru}> {t("network")}</span>
+        <span className={styles.logo_affiliate_ru}>{t("affiliate")}</span>
+        <span className={styles.logo_network_ru}>{t("network")}</span>
       </div>
     </h1>
   );

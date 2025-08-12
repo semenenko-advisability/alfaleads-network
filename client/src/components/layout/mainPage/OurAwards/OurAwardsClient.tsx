@@ -136,7 +136,7 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
           loop={false}
           autoplay={{
             delay: 5000,
-            disableOnInteraction: false,
+            disableOnInteraction: true,
             pauseOnMouseEnter: true,
           }}
           onProgress={(_, p) => {

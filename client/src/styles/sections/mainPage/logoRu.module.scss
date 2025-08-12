@@ -35,9 +35,10 @@
 .affiliateAndNetworkContainer {
   display: flex;
   flex-direction: row;
+  gap: 30px;
 }
 
-@media (max-width: 1439px) {
+@media (max-width: 1281px) {
   //1201
   .logo_global_ru,
   .logo_igaming_ru,
@@ -60,6 +61,10 @@
   .logo_network_ru {
     font-size: 70px;
   }
+
+  .affiliateAndNetworkContainer {
+    gap: 20px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -74,6 +79,10 @@
   .logo_affiliate_ru,
   .logo_network_ru {
     font-size: 52px;
+  }
+
+  .affiliateAndNetworkContainer {
+    gap: 15px;
   }
 }
 

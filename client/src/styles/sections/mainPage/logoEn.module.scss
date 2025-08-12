@@ -27,12 +27,14 @@
 }
 
 .logo_global {
+  margin-bottom: 10px;
   align-self: flex-end;
   padding-right: 20px;
   margin-right: calc(1249px - 525px - 20px - 245px);
 }
 
 .logo_network {
+  margin-top: 10px;
   padding-right: 20px;
   align-self: flex-end;
 }
@@ -45,7 +47,7 @@
   align-self: flex-end;
 }
 
-@media (max-width: 1439px) {
+@media (max-width: 1281px) {
   //1201
   .logo_global,
   .logo_igaming,
@@ -93,6 +95,7 @@
   }
 
   .logo_global {
+    margin-bottom: 0;
     align-self: flex-end;
     padding-right: 20px;
     margin-right: calc(729px - 318px - 141px);
@@ -100,6 +103,10 @@
 
   .logo_igaming {
     position: relative;
+  }
+
+  .logo_network {
+    margin-top: 0;
   }
 }
 

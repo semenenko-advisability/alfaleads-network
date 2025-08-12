@@ -24,7 +24,7 @@ export const MeetConnectBuild = () => {
         modules={[Autoplay]}
         autoplay={{
           delay: 3000,
-          disableOnInteraction: false,
+          disableOnInteraction: true,
           pauseOnMouseEnter: true,
         }}
         allowTouchMove={true}

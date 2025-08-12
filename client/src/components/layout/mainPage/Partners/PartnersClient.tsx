@@ -65,7 +65,7 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
     <section className={styles.partners}>
       <h2 className="visually-hidden">{t("partners_title")}</h2>
       <Marquee
-        speed={20}
+        speed={40}
         gradient={false}
         pauseOnHover={false}
         className={styles.marquee}
@@ -81,7 +81,7 @@ export const PartnersClient = ({ initialPartners }: PartnersClientProps) => {
       </Marquee>
 
       <Marquee
-        speed={20}
+        speed={40}
         gradient={false}
         pauseOnHover={false}
         className={styles.marquee}

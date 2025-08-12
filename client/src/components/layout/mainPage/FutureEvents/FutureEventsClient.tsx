@@ -68,7 +68,7 @@ export const FutureEventsClient = ({
         modules={[Autoplay]}
         autoplay={{
           delay: 3000,
-          disableOnInteraction: false,
+          disableOnInteraction: true,
           pauseOnMouseEnter: true,
         }}
       >

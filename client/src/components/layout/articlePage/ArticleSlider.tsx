@@ -80,7 +80,7 @@ export const ArticleSlider = ({ slug, locale }: ArticleSliderProps) => {
         modules={[Autoplay]}
         autoplay={{
           delay: 8000,
-          disableOnInteraction: false,
+          disableOnInteraction: true,
           pauseOnMouseEnter: false,
         }}
       >
