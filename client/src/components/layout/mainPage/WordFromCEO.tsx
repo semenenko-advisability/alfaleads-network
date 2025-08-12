@@ -23,6 +23,11 @@ export const WordFromCEO = () => {
   const [swiperTop, setSwiperTop] = useState<SwiperType | null>(null);
   const [swiperBottom, setSwiperBottom] = useState<SwiperType | null>(null);
 
+  const handleSlideChange = (swiper: SwiperType) => {
+    const realIndex = swiper.realIndex;
+    setActiveIndex(realIndex);
+  };
+
   return (
     <section className={styles.wordFromCEO}>
       {isMobile ? (
@@ -32,7 +37,7 @@ export const WordFromCEO = () => {
             slidesPerView={1}
             onSwiper={setSwiperTop}
             controller={{ control: swiperBottom }}
-            onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            onSlideChange={handleSlideChange}
             autoplay={{
               delay: 5000,
               disableOnInteraction: false,
@@ -66,7 +71,7 @@ export const WordFromCEO = () => {
             slidesPerView={1}
             onSwiper={setSwiperBottom}
             controller={{ control: swiperTop }}
-            onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            onSlideChange={handleSlideChange}
             autoplay={{
               delay: 5000,
               disableOnInteraction: false,
@@ -117,7 +122,7 @@ export const WordFromCEO = () => {
             allowTouchMove={true}
             touchRatio={2}
             threshold={10}
-            onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+            onSlideChange={(s) => setActiveIndex(s.realIndex)}
             autoplay={{
               delay: 5000,
               disableOnInteraction: false,

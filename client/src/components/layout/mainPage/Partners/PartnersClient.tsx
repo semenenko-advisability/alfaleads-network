@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import Marquee from "react-fast-marquee";
 import { fetchPartners } from "@/lib/fetchPartners";
