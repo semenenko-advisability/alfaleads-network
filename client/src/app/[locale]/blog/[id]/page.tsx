@@ -16,12 +16,13 @@ export async function generateMetadata({
   const { locale, id: slug } = await params;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const article = await fetchArticleBySlug(slug, locale);
-
+  console.log("article", article);
+  const t = await getTranslations();
   const titleSuffix = "Alfaleads Network";
   const defaultImage = `${baseUrl}/an_preview.png`;
   return {
-    title: article!.seoTitle,
-    description: article!.seoDescription,
+    title: article?.seoTitle || article?.title,
+    description: article?.seoDescription || t("read_the_article"),
     keywords: article?.seoTags?.split(",") || [
       "iGaming",
       "affiliate marketing",
@@ -31,8 +32,8 @@ export async function generateMetadata({
       "betting",
     ],
     openGraph: {
-      title: article?.seoTitle,
-      description: article?.seoDescription,
+      title: article?.seoTitle || article?.title,
+      description: article?.seoDescription || t("read_the_article"),
       type: "article",
       locale,
       siteName: titleSuffix,

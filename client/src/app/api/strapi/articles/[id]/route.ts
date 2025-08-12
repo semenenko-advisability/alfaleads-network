@@ -44,6 +44,8 @@ export async function GET(
 
     const { data } = await strapiRes.json();
 
+    console.log("Raw Strapi response:", await strapiRes.clone().json());
+
     if (!data) {
       return NextResponse.json({ article: null });
     }
