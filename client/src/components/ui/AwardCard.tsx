@@ -35,7 +35,16 @@ export const AwardCard = ({ from, title, year, media }: AwardCardProps) => {
 
       {!isMobile && media && (
         <div className={styles.videoContainer}>
-          <video autoPlay muted loop playsInline className={styles.video}>
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className={styles.video}
+            disablePictureInPicture
+            controlsList="nodownload nofullscreen noremoteplayback"
+            onContextMenu={(e) => e.preventDefault()}
+          >
             <source src={media} type="video/webm" />
             Your browser does not support the video tag.
           </video>

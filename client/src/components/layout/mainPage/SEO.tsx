@@ -37,6 +37,8 @@ export const SEO = async () => {
               className={styles.video}
               preload="auto"
               poster="/images/stubChain.png"
+              disablePictureInPicture
+              controlsList="nodownload nofullscreen noremoteplayback"
             >
               <source src="/videos/loop.webm" type="video/webm" />
               <source src="/videos/loop.mp4" type="video/mp4" />

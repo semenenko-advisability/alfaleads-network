@@ -41,6 +41,8 @@ export const WorkWithUs = () => {
           className={styles.video}
           preload="auto"
           poster="/images/mainVideo.png"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
         >
           <source src="/videos/waves.webm" type="video/webm" />
           <source src="/videos/waves.mp4" type="video/mp4" />
