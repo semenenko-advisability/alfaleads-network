@@ -21,27 +21,6 @@
   margin: 0 40px;
 }
 
-.marquee {
-  margin-top: 80px;
-  min-height: 45px; // Изменяю height на min-height
-}
-
-@media (max-width: 576px) {
-  .partners,
-  .partnersLoading {
-    margin-top: 0;
-  }
-
-  .partnerLogo {
-    min-width: 65px;
-    margin: 0 20px;
-  }
-
-  .marquee {
-    margin-top: 40px;
-  }
-}
-
 .partnersLoading {
   width: 100%;
   height: 220px;
@@ -51,9 +30,9 @@
 }
 
 .marquee {
+  margin-top: 80px;
   height: 45px;
 }
-
 
 // Стили для партнера "247"
 .partner247 {
@@ -167,5 +146,138 @@
 .partnerunoaffiliates {
   img {
     height: 109px;
+  }
+}
+
+@media (max-width: 576px) {
+  .partners,
+  .partnersLoading {
+    margin-top: 0;
+  }
+
+  .partnerLogo {
+    min-width: 65px;
+    margin: 0 20px;
+  }
+
+  .marquee {
+    margin-top: 40px;
+    height: 25px;
+    overflow: hidden;
+  }
+
+  // Стили для партнера "247"
+  .partner247 {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "BetmenAffiliates"
+  .partnerbetmenaffiliates {
+    img {
+      height: 27px;
+    }
+  }
+
+  // Стили для партнера "Boss"
+  .partnerboss {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "Chilli"
+  .partnerchilli {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "Crashino"
+  .partnercrashino {
+    img {
+      height: 39px;
+      width: 127px;
+    }
+  }
+
+  // Стили для партнера "Diversum"
+  .partnerdiversum {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "Mate"
+  .partnermate {
+    img {
+      height: 41px;
+    }
+  }
+
+  // Стили для партнера "MiomedAffiliati"
+  .partnermiomedaffiliati {
+    img {
+      height: 57px;
+    }
+  }
+
+  // Стили для партнера "N1"
+  .partnern1 {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "NeatAffiliates"
+  .partnerneataffiliates {
+    img {
+      height: 24px;
+      width: 100%;
+    }
+  }
+
+  // Стили для партнера "Peakgamble"
+  .partnerpeakgamble {
+    img {
+      height: 33px;
+      width: 100%;
+    }
+  }
+
+  // Стили для партнера "Royal"
+  .partnerroyal {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "Samurai"
+  .partnersamurai {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "Shark"
+  .partnershark {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "toTheMoon"
+  .partnertothemoon {
+    img {
+      height: 25px;
+    }
+  }
+
+  // Стили для партнера "UnoAffiliates"
+  .partnerunoaffiliates {
+    img {
+      height: 89px;
+    }
   }
 }
