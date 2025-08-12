@@ -23,6 +23,7 @@
 
 .marquee {
   margin-top: 80px;
+  min-height: 45px; // Изменяю height на min-height
 }
 
 @media (max-width: 576px) {
@@ -47,4 +48,124 @@
   background-color: #2a2a2a;
   border-radius: 5px;
   @include skeleton;
+}
+
+.marquee {
+  height: 45px;
+}
+
+
+// Стили для партнера "247"
+.partner247 {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "BetmenAffiliates"
+.partnerbetmenaffiliates {
+  img {
+    height: 47px;
+  }
+}
+
+// Стили для партнера "Boss"
+.partnerboss {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "Chilli"
+.partnerchilli {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "Crashino"
+.partnercrashino {
+  img {
+    height: 59px;
+    width: 227px;
+  }
+}
+
+// Стили для партнера "Diversum"
+.partnerdiversum {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "Mate"
+.partnermate {
+  img {
+    height: 61px;
+  }
+}
+
+// Стили для партнера "MiomedAffiliati"
+.partnermiomedaffiliati {
+  img {
+    height: 77px;
+  }
+}
+
+// Стили для партнера "N1"
+.partnern1 {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "NeatAffiliates"
+.partnerneataffiliates {
+  img {
+    height: 44px;
+    width: 100%;
+  }
+}
+
+// Стили для партнера "Peakgamble"
+.partnerpeakgamble {
+  img {
+    height: 53px;
+    width: 100%;
+  }
+}
+
+// Стили для партнера "Royal"
+.partnerroyal {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "Samurai"
+.partnersamurai {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "Shark"
+.partnershark {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "toTheMoon"
+.partnertothemoon {
+  img {
+    height: 45px;
+  }
+}
+
+// Стили для партнера "UnoAffiliates"
+.partnerunoaffiliates {
+  img {
+    height: 109px;
+  }
 }
