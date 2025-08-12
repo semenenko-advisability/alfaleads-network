@@ -11,9 +11,9 @@ import styles from "@/styles/sections/articlePage/page.module.scss";
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: string; id: string };
+  params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
-  const { locale, id: slug } = params;
+  const { locale, id: slug } = await params;
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
   const article = await fetchArticleBySlug(slug, locale);
 
