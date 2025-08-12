@@ -16,11 +16,15 @@ import { AdvertiserApplicationFormValues } from "./types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createAdvertiserApplicationFormSchema } from "./schema";
 import { postAdvertiserApplicationFormData } from "@/lib/postAdvertiserApplicationFormData";
+import { useState } from "react";
 
 export const Form = observer(() => {
   const locale = useLocale();
   const t = useTranslations();
   const isEn = locale === "en";
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const totalSteps = 2;
 
@@ -96,10 +100,31 @@ export const Form = observer(() => {
     ? `${process.env.NEXT_PUBLIC_HS_FORM_ID_EN}`
     : `${process.env.NEXT_PUBLIC_HS_FORM_ID_RU}`;
 
-  const onSubmit = (data: AdvertiserApplicationFormValues) => {
-    console.log("Form submitted:", data);
-    postAdvertiserApplicationFormData(data, formId);
-    stepStore.setIsFormSubmitted(true);
+  const onSubmit = async (data: AdvertiserApplicationFormValues) => {
+    try {
+      setIsLoading(true);
+      setHasError(false);
+      setIsSuccess(false);
+
+      console.log("Form submitted:", data);
+      await postAdvertiserApplicationFormData(data, formId);
+
+      setIsSuccess(true);
+      stepStore.setIsFormSubmitted(true);
+
+      setTimeout(() => {
+        setIsSuccess(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Form submission failed:", error);
+      setHasError(true);
+
+      setTimeout(() => {
+        setHasError(false);
+      }, 5000);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const nextStep = async () => {
@@ -142,6 +167,9 @@ export const Form = observer(() => {
           nextStep={nextStep}
           isCurrentStepValid={isCurrentStepValid}
           onSubmit={() => handleSubmit(onSubmit)()}
+          isLoading={isLoading}
+          hasError={hasError}
+          isSuccess={isSuccess}
         />
 
         {currentStep === totalSteps && (

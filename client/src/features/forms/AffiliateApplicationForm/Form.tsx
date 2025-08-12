@@ -17,11 +17,15 @@ import { FormStepCounter } from "@/components/ui/FormStepCounter";
 import { FormCheckbox } from "@/components/ui/FormCheckbox";
 import { useLocale, useTranslations } from "next-intl";
 import { postAffiliateApplicationFormData } from "@/lib/postAffiliateApplicationFormData";
+import { useState } from "react";
 
 export const Form = observer(() => {
   const locale = useLocale();
   const t = useTranslations();
   const isEn = locale === "en";
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const totalSteps = 3;
 
@@ -117,16 +121,33 @@ export const Form = observer(() => {
   );
 
   const onSubmit = async (data: AffiliateApplicationFormValues) => {
-    console.log("Form submitted:", data);
-    
     try {
+      setIsLoading(true);
+      setHasError(false);
+      setIsSuccess(false);
+
+      console.log("Form submitted:", data);
+
       await postAffiliateApplicationFormData(data, locale);
+
+      setIsSuccess(true);
       stepStore.setIsFormSubmitted(true);
+
+      setTimeout(() => {
+        setIsSuccess(false);
+      }, 3000);
     } catch (error) {
       console.error("Form submission failed", error);
+      setHasError(true);
+
+      setTimeout(() => {
+        setHasError(false);
+      }, 5000);
+    } finally {
+      setIsLoading(false);
     }
   };
-  
+
   const nextStep = async () => {
     const currentStepFields =
       validationConfig.stepFields[
@@ -169,6 +190,9 @@ export const Form = observer(() => {
           nextStep={nextStep}
           isCurrentStepValid={isCurrentStepValid}
           onSubmit={() => handleSubmit(onSubmit)()}
+          isLoading={isLoading}
+          hasError={hasError}
+          isSuccess={isSuccess}
         />
 
         {currentStep === totalSteps && (

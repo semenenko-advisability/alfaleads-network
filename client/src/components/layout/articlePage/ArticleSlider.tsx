@@ -27,15 +27,6 @@ export const ArticleSlider = ({ slug, locale }: ArticleSliderProps) => {
   });
 
   useEffect(() => {
-    console.log("ArticleSlider render:", {
-      slug,
-      locale,
-      isLoading,
-      hasArticle: !!article,
-      error,
-      articleData: article,
-      sliderImagesCount: article?.sliderImages?.length || 0,
-    });
   }, [slug, locale, isLoading, article, error]);
 
   if (error) {

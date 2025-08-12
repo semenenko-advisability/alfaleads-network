@@ -466,6 +466,8 @@
   "back_button": "Back",
   "next_button": "Next",
   "submit_button": "Submit application",
+  "form_submitting": "Submitting...",
+  "form_error_retry": "Error!",
   "advertisers_title": "Big products deserve\nreliable traffic",
   "advertisers_action_highlight": "You know your offer.",
   "advertisers_action_text": "We know how to scale it.",

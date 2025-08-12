@@ -469,6 +469,8 @@
   "back_button": "Назад",
   "next_button": "Далее",
   "submit_button": "Зарегистрироваться",
+  "form_submitting": "Отправка...",
+  "form_error_retry": "Ошибка!",
   "advertisers_title": "Для сильного продукта —\nкачественный трафик",
   "advertisers_action_highlight": "Вы знаете свой оффер.",
   "advertisers_action_text": "Мы знаем, как его масштабировать.",

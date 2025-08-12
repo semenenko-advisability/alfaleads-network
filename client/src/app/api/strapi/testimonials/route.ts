@@ -1,3 +1,4 @@
+import { getStrapiMediaUrl } from "@/lib/getStrapiMediaUrl";
 import { FetchingTestimonialTypes } from "@/types/TestimonialTypes";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -35,14 +36,8 @@ export async function GET(request: NextRequest) {
 
     const testimonials = (data.data || []).map(
       (item: FetchingTestimonialTypes) => {
-        const iconPath: string | undefined = item?.organization_icon?.url;
-        const logoUrl = iconPath
-          ? iconPath.startsWith("http")
-            ? iconPath
-            : `${BASE_URL}${
-                iconPath.startsWith("/") ? iconPath : `/${iconPath}`
-              }`
-          : "";
+        const iconUrl = item?.organization_icon?.url;
+        const logoUrl = getStrapiMediaUrl(iconUrl) ?? "";
 
         return {
           id: item.id,

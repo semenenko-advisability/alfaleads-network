@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { useTranslations, useLocale } from "next-intl";
 import { FutureEventTypes } from "@/types/FutureEventTypes";
 import { Autoplay } from "swiper/modules";
+import { Swiper as SwiperType } from "swiper/types";
 
 interface FutureEventsClientProps {
   initialFutureEvents: FutureEventTypes[];
@@ -54,6 +55,11 @@ export const FutureEventsClient = ({
     return <div>You dont have future events to show</div>;
   }
 
+  const handleSlideChange = (swiper: SwiperType) => {
+    const realIndex = swiper.realIndex;
+    setActiveIndex(realIndex);
+  };
+
   const duplicatedEvents = [...futureEvents, ...futureEvents, ...futureEvents];
 
   return (
@@ -63,7 +69,7 @@ export const FutureEventsClient = ({
         slidesPerView={"auto"}
         spaceBetween={20}
         allowTouchMove={true}
-        onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+        onSlideChange={handleSlideChange}
         loop={true}
         modules={[Autoplay]}
         autoplay={{

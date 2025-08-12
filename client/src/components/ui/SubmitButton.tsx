@@ -2,12 +2,17 @@ import { stepStore } from "@/store/stepStore";
 import styles from "@/styles/ui/submitButton.module.scss";
 import { observer } from "mobx-react-lite";
 import { useTranslations } from "next-intl";
+import { LoadingSpinner } from "./LoadingSpinner";
+import { motion } from "framer-motion";
 
 interface SubmitButtonProps {
   nextStep: () => void;
   totalSteps: number;
   isCurrentStepValid: boolean;
   onSubmit?: () => void;
+  isLoading?: boolean;
+  hasError?: boolean;
+  isSuccess?: boolean;
 }
 
 export const SubmitButton = observer(
@@ -16,6 +21,9 @@ export const SubmitButton = observer(
     nextStep,
     isCurrentStepValid,
     onSubmit,
+    isLoading = false,
+    hasError = false,
+    isSuccess = false,
   }: SubmitButtonProps) => {
     const currentStep = stepStore.currentStep;
     const isLastStep = currentStep === totalSteps;
@@ -24,7 +32,7 @@ export const SubmitButton = observer(
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
 
-      if (!isCurrentStepValid) {
+      if (!isCurrentStepValid || isLoading) {
         return;
       }
 
@@ -35,16 +43,41 @@ export const SubmitButton = observer(
       }
     };
 
+    const getButtonText = () => {
+      if (isLoading) {
+        return t("form_submitting");
+      }
+      if (hasError) {
+        return t("form_error_retry");
+      }
+      return isLastStep ? t("submit_button") : t("next_button");
+    };
+
+    const getButtonClass = () => {
+      if (isLoading) return styles.loading;
+      if (hasError) return styles.error;
+      if (isSuccess) return styles.success;
+      return isCurrentStepValid && !isLoading ? styles.valid : styles.invalid;
+    };
+
     return (
-      <button
-        className={`${styles.submitButton} ${
-          isCurrentStepValid ? styles.valid : styles.invalid
-        }`}
+      <motion.button
+        className={`${styles.submitButton} ${getButtonClass()}`}
         onClick={handleClick}
         type={isLastStep ? "submit" : "button"}
+        disabled={isLoading}
+        animate={hasError ? { x: [-5, 5, -5, 5, 0] } : {}}
+        transition={hasError ? { duration: 0.5, ease: "easeInOut" } : {}}
       >
-        {isLastStep ? t("submit_button") : t("next_button")}
-      </button>
+        {isLoading ? (
+          <div className={styles.loadingContent}>
+            <LoadingSpinner size="small" color="#ffffff" />
+            <span>{t("form_submitting")}</span>
+          </div>
+        ) : (
+          getButtonText()
+        )}
+      </motion.button>
     );
   }
 );

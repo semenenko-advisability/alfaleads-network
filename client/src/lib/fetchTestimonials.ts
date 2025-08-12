@@ -18,6 +18,8 @@ export const fetchTestimonials = async (
       const { data } = await axios.get<TestimonialTypes[]>(
         `/api/strapi/testimonials?locale=${locale}`
       );
+      console.log("CSR fetched testimonials:", data);
+
       return data;
     } catch (error) {
       console.error("Error fetching testimonials from client:", error);

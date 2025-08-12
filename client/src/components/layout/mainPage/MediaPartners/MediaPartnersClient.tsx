@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import Marquee from "react-fast-marquee";
 import { fetchMediaPartners } from "@/lib/fetchMediaPartners";
@@ -39,8 +40,6 @@ export const MediaPartnersClient = ({
   if (!mediaPartners || mediaPartners.length === 0) {
     return null;
   }
-
-  console.log(mediaPartners.map((mediaPartner) => mediaPartner.name));
 
   const getMediaPartnerClassName = (mediaPartnerName: string) => {
     const cleanName = mediaPartnerName
