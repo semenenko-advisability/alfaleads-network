@@ -38,7 +38,9 @@ export async function generateMetadata({
       siteName: titleSuffix,
       images: [
         {
-          url: article?.imageUrl || defaultImage,
+          url: article?.imageUrl?.startsWith("http")
+            ? article.imageUrl
+            : `${baseUrl}${article?.imageUrl || "/an_preview.png"}`,
           width: 1200,
           height: 630,
           alt: article?.title || titleSuffix,
