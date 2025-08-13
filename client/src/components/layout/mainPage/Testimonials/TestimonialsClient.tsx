@@ -73,6 +73,7 @@ export const TestimonialsClient = ({
         </div>
 
         <Swiper
+          key={isMobile768 ? "mobile" : "desktop"}
           slidesPerView={1}
           spaceBetween={67}
           style={{ width: isMobile ? "100%" : "710px", margin: "0" }}
@@ -84,7 +85,6 @@ export const TestimonialsClient = ({
           {testimonials?.map((testimonial) => (
             <SwiperSlide key={testimonial.id}>
               <TestimonialCard
-                key={testimonial.id}
                 id={testimonial.id}
                 text={testimonial.text}
                 organization_name={testimonial.organization_name}

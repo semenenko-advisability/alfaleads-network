@@ -32,8 +32,9 @@ export const TestimonialCard = ({
   return (
     <div className={styles.testimonialCard} key={id}>
       <p
-        className={styles.testimonialCardText}
-        style={{ fontSize: isMobile ? "16px" : "20px" }}
+        className={`${styles.testimonialCardText} ${
+          isMobile ? styles.mobile : ""
+        }`}
       >
         <span style={{ marginLeft: "55px" }}>{firtWord} </span>
         {otherPart}

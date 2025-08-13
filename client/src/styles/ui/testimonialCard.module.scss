@@ -15,6 +15,10 @@
   line-height: 160%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
+
+  &.mobile {
+    font-size: 16px !important;
+  }
 }
 
 .fromOrganizationContainer {
@@ -62,6 +66,6 @@
 @media (max-width: 576px) {
   .testimonialCardText {
     font-weight: 400 !important;
-    font-size: 14px !important;
+    font-size: 16px !important;
   }
 }
