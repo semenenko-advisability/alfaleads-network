@@ -26,7 +26,7 @@ export const TestimonialCard = ({
 
   return (
     <div className={styles.testimonialCard} key={id}>
-      <p className={styles.text}>
+      <p className={styles.testimonialCardText}>
         <span style={{ marginLeft: "55px" }}>{firtWord} </span>
         {otherPart}
       </p>
