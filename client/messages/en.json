@@ -574,5 +574,6 @@
   "validation_documents_max_size": "File size must be less than",
   "link_copied": "Link copied",
   "read_the_article": "Read the article | Alfaleads Network",
-  "more_news": "More news"
+  "more_news": "More news",
+  "advertiser_validation_website_link_invalid": "Invalid website link"
 }

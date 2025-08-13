@@ -18,7 +18,6 @@ interface SelectProps {
   isMultiple?: boolean;
   allowCustomInput?: boolean;
   customInputValidator?: (value: string) => boolean;
-  showTagsBelow?: boolean;
 }
 
 export const Select = ({
@@ -32,10 +31,10 @@ export const Select = ({
   isMultiple = false,
   allowCustomInput = false,
   customInputValidator,
-  showTagsBelow = false,
 }: SelectProps) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedValues = Array.isArray(value) ? value : value ? [value] : [];
@@ -66,6 +65,7 @@ export const Select = ({
     } else {
       onChange(option.value);
       setIsOpen(false);
+      setIsFocused(false);
     }
     setSearchTerm("");
   };
@@ -79,6 +79,7 @@ export const Select = ({
       } else {
         onChange(trimmedValue);
         setIsOpen(false);
+        setIsFocused(false);
       }
       setSearchTerm("");
     }
@@ -105,21 +106,21 @@ export const Select = ({
 
   const handleFocus = () => {
     setIsOpen(true);
+    setIsFocused(true);
     if (!isMultiple && selectedOptions.length > 0) {
       setSearchTerm("");
     }
   };
 
+  const handleBlur = () => {
+    setIsFocused(false);
+  };
+
   const handleChevronClick = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsOpen(!isOpen);
-  };
-
-  const handleRemoveOption = (optionValue: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (isMultiple) {
-      const newSelectedValues = selectedValues.filter((v) => v !== optionValue);
-      onChange(newSelectedValues);
+    if (!isOpen) {
+      setIsFocused(true);
     }
   };
 
@@ -130,6 +131,7 @@ export const Select = ({
         !containerRef.current.contains(event.target as Node)
       ) {
         setIsOpen(false);
+        setIsFocused(false);
         setSearchTerm("");
       }
     };
@@ -139,7 +141,10 @@ export const Select = ({
   }, []);
 
   const getPlaceholder = () => {
-    if (!isMultiple && selectedOptions.length > 0) {
+    if (isMultiple) {
+      return selectedOptions.length === 0 ? placeholder : "";
+    }
+    if (selectedOptions.length > 0) {
       return selectedOptions[0].label;
     }
     return placeholder;
@@ -152,55 +157,78 @@ export const Select = ({
       classes.push(styles.inputError);
     }
 
-    if (isMultiple && selectedOptions.length > 0 && !showTagsBelow) {
-      classes.push(styles.inputWithTags);
-    }
-
     return classes.join(" ");
   };
 
   return (
     <div className={styles.selectContainer} ref={containerRef}>
-      <label className={styles.label}>{label}</label>
+      <label className={styles.label} htmlFor="select-input">
+        {label}
+      </label>
       <div className={styles.inputContainer}>
-        {isMultiple && selectedOptions.length > 0 && !showTagsBelow && (
-          <div className={styles.selectedTags}>
+        {isMultiple && selectedOptions.length > 0 && (
+          <div
+            className={styles.selectedTags}
+            style={{
+              border: isFocused ? "1px solid #f5f5f5" : undefined,
+              zIndex: 1,
+              position: "relative",
+              pointerEvents: "auto",
+            }}
+          >
             {selectedOptions.map((option) => (
               <span key={option.value} className={styles.tag}>
                 {option.label}
-                <button
-                  type="button"
-                  onClick={(e) => handleRemoveOption(option.value, e)}
-                  className={styles.tagRemove}
-                  aria-label={`Remove ${option.label}`}
-                >
-                  ×
-                </button>
               </span>
             ))}
+            <input
+              id="select-input"
+              type="text"
+              placeholder={getPlaceholder()}
+              value={searchTerm}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
+              required={required && !isMultiple}
+              autoComplete="off"
+              className={styles.input}
+              style={{
+                backgroundColor: "transparent",
+                color: "inherit",
+                caretColor: "inherit",
+                border: "none",
+                outline: "none",
+                padding: "0",
+                margin: "0",
+                width: "auto",
+                minWidth: "100px",
+                fontSize: "inherit",
+                fontFamily: "inherit",
+              }}
+            />
           </div>
         )}
 
-        <input
-          type="text"
-          placeholder={getPlaceholder()}
-          value={
-            isMultiple
-              ? searchTerm
-              : selectedOptions.length > 0
-              ? selectedOptions[0].label
-              : searchTerm
-          }
-          onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          onFocus={handleFocus}
-          required={required && !isMultiple}
-          autoComplete="off"
-          className={getInputClasses()}
-        />
+        {(!isMultiple || selectedOptions.length === 0) && (
+          <input
+            id="input-select"
+            type="text"
+            placeholder={getPlaceholder()}
+            value={searchTerm}
+            onChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
+            required={required && !isMultiple}
+            autoComplete="off"
+            className={getInputClasses()}
+          />
+        )}
 
         {isMultiple && required && (
           <input
+            id="input-selected"
             type="hidden"
             value={selectedValues.length > 0 ? "valid" : ""}
             required={true}
@@ -212,11 +240,19 @@ export const Select = ({
           className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ""}`}
           tabIndex={-1}
           aria-label={isOpen ? "Close dropdown" : "Open dropdown"}
+          style={{
+            zIndex: 3,
+          }}
         >
           <ChevronDownIcon />
         </button>
         {isOpen && (filteredOptions.length > 0 || canAddCustomValue) && (
-          <div className={styles.optionsList}>
+          <div
+            className={styles.optionsList}
+            style={{
+              zIndex: 4,
+            }}
+          >
             {filteredOptions.map((option) => (
               <div
                 key={option.value}
@@ -247,24 +283,6 @@ export const Select = ({
           </div>
         )}
       </div>
-
-      {isMultiple && selectedOptions.length > 0 && showTagsBelow && (
-        <div className={styles.tagsBelow}>
-          {selectedOptions.map((option) => (
-            <span key={option.value} className={styles.tagBelow}>
-              {option.label}
-              <button
-                type="button"
-                onClick={(e) => handleRemoveOption(option.value, e)}
-                className={styles.tagRemoveBelow}
-                aria-label={`Remove ${option.label}`}
-              >
-                ×
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
 
       {errorMessage && (
         <span className={styles.errorMessage}>{errorMessage}</span>

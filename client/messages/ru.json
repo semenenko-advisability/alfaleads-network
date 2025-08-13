@@ -577,5 +577,6 @@
   "validation_documents_max_size": "Файл должен быть меньше",
   "link_copied": "Ссылка скопирована",
   "read_the_article": "Читайте статью | Alfaleads Network",
-  "more_news": "Больше новостей"
+  "more_news": "Больше новостей",
+  "advertiser_validation_website_link_invalid": "Некорректная ссылка на сайт"
 }

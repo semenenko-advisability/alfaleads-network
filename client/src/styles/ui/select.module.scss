@@ -19,22 +19,31 @@
 .inputContainer {
   position: relative;
   min-height: 42px;
+  display: flex;
+  flex-direction: column;
 }
 
 .selectedTags {
-  position: absolute;
-  top: 9px;
-  left: 18px;
-  right: 52px;
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   z-index: 1;
-  pointer-events: none;
-}
+  padding: 8px 48px 8px 24px;
+  min-height: 42px;
+  align-items: center;
+  border: 1px solid #393939;
+  border-radius: 5px;
+  background-color: #0b0b0b;
+  transition: all 0.3s ease;
 
-.selectedTags .tag {
-  pointer-events: auto;
+  &:hover {
+    background-color: #151515;
+    border: 1px solid #434343;
+  }
 }
 
 .tag {
@@ -49,73 +58,8 @@
   color: $color-text;
   font-family: "RFDewi", sans-serif;
   gap: 7px;
-}
-
-.tagRemove {
-  background: none;
-  border: none;
-  color: #bc0003;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 1;
-  padding: 0;
-  width: 14px;
-  height: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background-color 0.3s ease;
-
-  &:hover {
-    color: $color-text;
-  }
-}
-
-.tagsBelow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-  margin-left: 18px;
-}
-
-.tagBelow {
-  display: inline-flex;
-  align-items: center;
-  background-color: #2a2a2a;
-  border: 1px solid #434343;
-  border-radius: 3px;
-  padding: 4px 8px;
-  font-size: 14px;
-  font-weight: 400;
-  color: $color-text;
-  font-family: "RFDewi", sans-serif;
-  gap: 6px;
-}
-
-.tagRemoveBelow {
-  background: none;
-  border: none;
-  color: #bc0003;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 1;
-  padding: 0;
-  width: 14px;
-  height: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background-color 0.3s ease;
-
-  &:hover {
-    background-color: #bc0003;
-    color: #fff;
-  }
+  pointer-events: auto;
+  flex-shrink: 0;
 }
 
 .input {
@@ -133,6 +77,11 @@
   outline: none;
   transition: all 0.3s ease;
   resize: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 
   &::placeholder {
     color: #7e7e7e;
@@ -148,11 +97,6 @@
   }
 }
 
-.inputWithTags {
-  min-height: 70px;
-  padding-top: 35px;
-}
-
 .inputError {
   border: 1px solid #bc0003;
 }
@@ -160,7 +104,7 @@
 .chevron {
   position: absolute;
   right: 24px;
-  top: 21px;
+  top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
@@ -170,6 +114,7 @@
   justify-content: center;
   transition: transform 0.3s ease;
   color: #7e7e7e;
+  z-index: 9998;
 
   &:hover {
     color: #f5f5f5;
@@ -207,7 +152,7 @@
   border-radius: 0 0 5px 5px;
   max-height: 200px;
   overflow-y: auto;
-  z-index: 1000;
+  z-index: 9999;
   animation: slideDown 0.2s ease-out;
 }
 

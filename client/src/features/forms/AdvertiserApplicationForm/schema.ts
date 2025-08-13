@@ -19,6 +19,7 @@ export const createAdvertiserApplicationFormSchema = (
       .min(1, { message: t("advertiser_validation_target_geos_required") }),
     websiteLink: z
       .string()
+      .url({ message: t("advertiser_validation_website_link_invalid") })
       .min(1, { message: t("advertiser_validation_website_link_required") }),
     reference: z
       .string()
