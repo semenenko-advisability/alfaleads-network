@@ -1,6 +1,7 @@
 import styles from "@/styles/ui/testimonialCard.module.scss";
 import { TestimonialTypes } from "@/types/TestimonialTypes";
 import Image from "next/image";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 interface TestimonialCardProps extends TestimonialTypes {
   showingCard?: () => void;
@@ -22,11 +23,16 @@ export const TestimonialCard = ({
     };
   };
 
+  const isMobile = useMediaQuery("(max-width: 768px)");
+
   const { firtWord, otherPart } = modifyText(text);
 
   return (
     <div className={styles.testimonialCard} key={id}>
-      <p className={styles.testimonialCardText}>
+      <p
+        className={styles.testimonialCardText}
+        style={{ fontSize: isMobile ? "16px" : "20px" }}
+      >
         <span style={{ marginLeft: "55px" }}>{firtWord} </span>
         {otherPart}
       </p>
