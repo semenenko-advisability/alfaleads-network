@@ -6,6 +6,7 @@ import styles from "@/styles/sections/articlePage/article.module.scss";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { ReadMoreButton } from "@/components/ui/ReadMoreButton";
 import { ArticleSlider } from "./ArticleSlider";
+import { getTranslations } from "next-intl/server";
 
 interface ArticleServerProps {
   slug: string;
@@ -15,7 +16,7 @@ interface ArticleServerProps {
 export async function ArticleServer({ slug, locale }: ArticleServerProps) {
   try {
     const article = await fetchArticleBySlug(slug, locale);
-
+    const t = await getTranslations({ locale });
     if (!article) {
       return null;
     }
@@ -58,7 +59,7 @@ export async function ArticleServer({ slug, locale }: ArticleServerProps) {
 
         <div className={styles.marginSidesWrapper}>
           <div className={styles.moreNewsbuttonContainer}>
-            <ReadMoreButton text="More news" />
+            <ReadMoreButton text={t("more_news")} />
           </div>
         </div>
       </section>

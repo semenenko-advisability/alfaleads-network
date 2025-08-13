@@ -53,14 +53,14 @@ export const FutureEventCard = ({
       const sameYear = startYear === endYear;
 
       if (sameMonth && sameYear) {
-        return `${startDay}–${endDay} ${startMonth} ${startYear} г.`;
+        return `${startDay}–${endDay} ${startMonth} ${startYear}`;
       }
 
       if (!sameMonth && sameYear) {
         return `${startDay} ${startMonth} – ${endDay} ${endMonth} ${startYear} г.`;
       }
 
-      return `${startDay} ${startMonth} ${startYear} г. – ${endDay} ${endMonth} ${endYear} г.`;
+      return `${startDay} ${startMonth} ${startYear} – ${endDay} ${endMonth} ${endYear}`;
     }
 
     const sameMonth = start.getMonth() === end.getMonth();

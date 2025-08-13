@@ -1,4 +1,5 @@
 import ArrowRight from "@/assets/icons/arrow-right.svg";
+import ArrowRightSmall from "@/assets/icons/arrow-right-12.5.svg";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
@@ -32,7 +33,13 @@ export const Main = async () => {
 
       <div className={styles.callToActionContainer}>
         <div className={styles.readyToJoinContainer}>
-          <ArrowRight width={24} height={24} />
+          <div className={styles.arrowDesktop}>
+            <ArrowRight width={24} height={24} />
+          </div>
+          <div className={styles.arrowMobile}>
+            <ArrowRightSmall width={12.5} height={12.5} />
+          </div>
+
           <p className={styles.readyToJoin}>{t("ready_to_join")}</p>
         </div>
         <h2 className={styles.readyToJoin_subtitle}>

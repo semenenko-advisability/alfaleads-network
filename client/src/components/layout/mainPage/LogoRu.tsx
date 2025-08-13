@@ -1,11 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { motion } from "framer-motion";
 import styles from "@/styles/sections/mainPage/logoRu.module.scss";
 
 export const LogoRu = () => {
-  const isMobile = useMediaQuery("(max-width: 768px)");
   const t = useTranslations("");
 
   return (
@@ -19,18 +17,7 @@ export const LogoRu = () => {
         ease: "easeOut",
       }}
     >
-      {isMobile ? (
-        <>
-          <span className={styles.logo_global_ru}>
-            {t("global_ru_first_part_mobile")}
-          </span>
-          <span className={styles.logo_global_ru}>
-            {t("global_ru_second_part_mobile")}
-          </span>
-        </>
-      ) : (
-        <span className={styles.logo_global_ru}>{t("global")}</span>
-      )}
+      <span className={styles.logo_global_ru}>{t("global")}</span>
 
       <span className={styles.logo_igaming_ru}>{t("igaming")}</span>
 

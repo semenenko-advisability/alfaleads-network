@@ -98,6 +98,14 @@
   display: none;
 }
 
+.arrowDesktop {
+  display: block;
+}
+
+.arrowMobile {
+  display: none;
+}
+
 @media (max-width: 1281px) {
   //1201
 
@@ -210,6 +218,14 @@
 }
 
 @media (max-width: 576px) {
+  .arrowDesktop {
+    display: none;
+  }
+
+  .arrowMobile {
+    display: block;
+  }
+
   .logosContainer {
     top: 41%;
   }
@@ -254,6 +270,10 @@
     grid-template-columns: 1fr;
     grid-template-rows: repeat(4, auto);
     row-gap: 32px;
+  }
+
+  .readyToJoin_subtitle {
+    width: 202px;
   }
 
   .verticalLinesContainer {
