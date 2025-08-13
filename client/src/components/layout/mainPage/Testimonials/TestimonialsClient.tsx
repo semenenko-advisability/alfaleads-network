@@ -21,6 +21,7 @@ export const TestimonialsClient = ({
   const t = useTranslations("");
   const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
+  const isMobile768 = useMediaQuery("(max-width: 768px)");
 
   const {
     data: testimonials,
@@ -88,6 +89,7 @@ export const TestimonialsClient = ({
                 text={testimonial.text}
                 organization_name={testimonial.organization_name}
                 logoUrl={testimonial.logoUrl}
+                isMobile={isMobile768}
               />
             </SwiperSlide>
           ))}

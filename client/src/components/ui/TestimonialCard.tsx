@@ -7,6 +7,7 @@ import Image from "next/image";
 
 interface TestimonialCardProps extends TestimonialTypes {
   showingCard?: () => void;
+  isMobile?: boolean;
 }
 
 export const TestimonialCard = ({
@@ -14,12 +15,8 @@ export const TestimonialCard = ({
   text,
   organization_name,
   logoUrl,
+  isMobile,
 }: TestimonialCardProps) => {
-  // const [isClient, setIsClient] = useState(false);
-  // useEffect(() => setIsClient(true), []);
-
-  // const isMobile = useMediaQuery("(max-width: 768px)");
-
   const modifyText = (text: string) => {
     const splited = text.split(" ");
     const firtWord = splited[0];
@@ -32,13 +29,11 @@ export const TestimonialCard = ({
 
   const { firtWord, otherPart } = modifyText(text);
 
-  // if (!isClient) return null;
-
   return (
     <div className={styles.testimonialCard} key={id}>
       <p
         className={styles.testimonialCardText}
-        // style={{ fontSize: isMobile ? "16px" : "20px" }}
+        style={{ fontSize: isMobile ? "16px" : "20px" }}
       >
         <span style={{ marginLeft: "55px" }}>{firtWord} </span>
         {otherPart}
