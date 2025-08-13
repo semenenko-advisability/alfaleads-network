@@ -1,3 +1,4 @@
+"use client";
 import styles from "@/styles/ui/testimonialCard.module.scss";
 import { TestimonialTypes } from "@/types/TestimonialTypes";
 import Image from "next/image";
