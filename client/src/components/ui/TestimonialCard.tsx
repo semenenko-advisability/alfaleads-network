@@ -2,8 +2,8 @@
 import styles from "@/styles/ui/testimonialCard.module.scss";
 import { TestimonialTypes } from "@/types/TestimonialTypes";
 import Image from "next/image";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useEffect, useState } from "react";
+// import { useMediaQuery } from "@/hooks/useMediaQuery";
+// import { useEffect, useState } from "react";
 
 interface TestimonialCardProps extends TestimonialTypes {
   showingCard?: () => void;
@@ -15,10 +15,10 @@ export const TestimonialCard = ({
   organization_name,
   logoUrl,
 }: TestimonialCardProps) => {
-  const [isClient, setIsClient] = useState(false);
-  useEffect(() => setIsClient(true), []);
+  // const [isClient, setIsClient] = useState(false);
+  // useEffect(() => setIsClient(true), []);
 
-  const isMobile = useMediaQuery("(max-width: 768px)");
+  // const isMobile = useMediaQuery("(max-width: 768px)");
 
   const modifyText = (text: string) => {
     const splited = text.split(" ");
@@ -32,13 +32,13 @@ export const TestimonialCard = ({
 
   const { firtWord, otherPart } = modifyText(text);
 
-  if (!isClient) return null;
+  // if (!isClient) return null;
 
   return (
     <div className={styles.testimonialCard} key={id}>
       <p
         className={styles.testimonialCardText}
-        style={{ fontSize: isMobile ? "16px" : "20px" }}
+        // style={{ fontSize: isMobile ? "16px" : "20px" }}
       >
         <span style={{ marginLeft: "55px" }}>{firtWord} </span>
         {otherPart}

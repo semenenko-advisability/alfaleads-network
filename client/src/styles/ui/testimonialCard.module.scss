@@ -15,15 +15,6 @@
   line-height: 160%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
-
-  @media (max-width: 768px) {
-    font-size: 16px !important;
-  }
-
-  @media (max-width: 576px) {
-    font-weight: 400 !important;
-    font-size: 16px !important;
-  }
 }
 
 .fromOrganizationContainer {
@@ -61,16 +52,16 @@
   }
 }
 
-// @media (max-width: 768px) {
-//   //577
-//   .text {
-//     font-size: 16px !important;
-//   }
-// }
+@media (max-width: 768px) {
+  //577
+  .testimonialCardText {
+    font-size: 16px !important;
+  }
+}
 
-// @media (max-width: 576px) {
-//   .text {
-//     font-weight: 400 !important;
-//     font-size: 14px !important;
-//   }
-// }
+@media (max-width: 576px) {
+  .testimonialCardText {
+    font-weight: 400 !important;
+    font-size: 14px !important;
+  }
+}
