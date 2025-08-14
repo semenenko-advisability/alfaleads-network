@@ -6,6 +6,7 @@ import FormData from "form-data";
 const affiseUrl = process.env.AFFISE_URL;
 const affiseToken = process.env.AFFISE_TOKEN;
 const xAlfaSecret = process.env.AFFISE_X_ALFA_SECRET;
+const originUrl = process.env.ORIGIN_URL;
 
 async function uploadDocument(doc: File): Promise<string> {
   try {
@@ -62,8 +63,7 @@ async function sendToAffise(payload: any) {
           Accept: "application/json",
           Authorization: `Bearer ${affiseToken}`,
           "x-alfa-secret": `${xAlfaSecret}`,
-          Origin:
-            "https://alfaleads-network-mirror-git-develop-alfaleads-network.vercel.app",
+          Origin: `${originUrl}`,
         },
         timeout: 30000,
       }
@@ -81,8 +81,7 @@ async function sendToAffise(payload: any) {
             Accept: "application/json",
             Authorization: `Bearer ${affiseToken}`,
             "x-alfa-secret": `${xAlfaSecret}`,
-            Origin:
-              "https://alfaleads-network-mirror-git-develop-alfaleads-network.vercel.app",
+            Origin: `${originUrl}`,
           },
           timeout: 30000,
         }
