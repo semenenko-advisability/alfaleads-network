@@ -102,7 +102,7 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                 loop
                 playsInline
                 className={styles.video}
-                preload="auto"
+                preload="metadata"
               >
                 {videoUrl.endsWith(".webm") ? (
                   <>
