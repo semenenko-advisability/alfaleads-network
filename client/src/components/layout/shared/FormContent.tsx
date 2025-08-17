@@ -41,8 +41,8 @@ export const FormContent = observer(
             disablePictureInPicture
             controlsList="nodownload nofullscreen noremoteplayback"
           >
-            <source src="/videos/wave_form.mp4" type="video/mp4" />
             <source src="/videos/wave_form.webm" type="video/webm" />
+            <source src="/videos/wave_form.mp4" type="video/mp4" />
             {t("video_not_supported")}
           </video>
         </div>

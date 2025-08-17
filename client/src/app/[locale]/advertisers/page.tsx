@@ -80,11 +80,7 @@ export default async function AdvertisersPage({
     <article itemScope itemType="https://schema.org/WebPage">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={
-          locale === "en"
-            ? `${baseUrl}/advertisers`
-            : `${baseUrl}/${locale}/advertisers`
-        }
+        pageUrl={locale === "en" ? `/advertisers` : `/${locale}/advertisers`}
         nameKey="seo_advertisers_structured_data_name"
         descriptionKey="seo_advertisers_structured_data_description"
       />

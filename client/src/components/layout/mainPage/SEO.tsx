@@ -35,13 +35,13 @@ export const SEO = async () => {
               loop
               playsInline
               className={styles.video}
-              preload="auto"
+              preload="metadata"
               poster="/images/stubChain.png"
               disablePictureInPicture
               controlsList="nodownload nofullscreen noremoteplayback"
             >
-              <source src="/videos/loop.mp4" type="video/mp4" />
               <source src="/videos/loop.webm" type="video/webm" />
+              <source src="/videos/loop.mp4" type="video/mp4" />
               {t("video_not_supported")}
             </video>
           </div>

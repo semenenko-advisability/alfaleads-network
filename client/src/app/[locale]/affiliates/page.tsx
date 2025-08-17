@@ -156,11 +156,7 @@ export default async function AffiliatesPage({
       <Breadcrumb locale={locale} items={breadcrumbItems} />
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={
-          locale === "en"
-            ? `${baseUrl}/affiliates`
-            : `${baseUrl}/${locale}/affiliates`
-        }
+        pageUrl={locale === "en" ? `/affiliates` : `/${locale}/affiliates`}
         nameKey="seo_affiliates_structured_data_name"
         descriptionKey="seo_affiliates_structured_data_description"
         aggregateRating={{

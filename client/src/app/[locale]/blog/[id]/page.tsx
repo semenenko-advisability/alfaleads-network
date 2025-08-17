@@ -103,11 +103,7 @@ export default async function ArticlePage({
     <article itemScope itemType="https://schema.org/Article">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={
-          locale === "en"
-            ? `${baseUrl}/blog/${slug}`
-            : `${baseUrl}/${locale}/blog/${slug}`
-        }
+        pageUrl={locale === "en" ? `/blog/${slug}` : `/${locale}/blog/${slug}`}
         nameKey="seo_blog_structured_data_name"
         descriptionKey="seo_blog_structured_data_description"
       />

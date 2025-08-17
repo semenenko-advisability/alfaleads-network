@@ -78,7 +78,7 @@ export default async function BlogPage({
       <OrganizationStructuredData
         locale={locale}
         pageUrl={
-          locale === "en" ? `${baseUrl}/blog` : `${baseUrl}/${locale}/blog`
+          locale === "en" ? `/blog` : `/${locale}/blog`
         }
         nameKey="seo_blog_structured_data_name"
         descriptionKey="seo_blog_structured_data_description"

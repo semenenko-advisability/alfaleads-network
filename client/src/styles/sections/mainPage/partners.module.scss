@@ -19,6 +19,10 @@
   width: auto;
   height: auto;
   margin: 0 40px;
+
+  img {
+    object-fit: contain;
+  }
 }
 
 .partnersLoading {

@@ -165,7 +165,6 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                   from={award.from}
                   title={award.title}
                   year={award.year}
-                  media={undefined}
                 />
               </SwiperSlide>
             );
@@ -184,7 +183,6 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
                       autoPlay
                       muted
                       loop
-                      poster=""
                       preload="auto"
                       playsInline
                       className={styles.desktopVideo}

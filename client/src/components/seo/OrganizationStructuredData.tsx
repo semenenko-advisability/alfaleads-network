@@ -20,25 +20,34 @@ export async function OrganizationStructuredData({
 }: OrganizationStructuredDataProps) {
   const t = await getTranslations({ locale });
 
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: t(nameKey),
     description: t(descriptionKey),
-    url: `https://alfaleads.network${pageUrl}`,
+    url: `${baseUrl}${pageUrl}`,
     logo: {
       "@type": "ImageObject",
-      url: "https://alfaleads.network/images/logo.png",
-      width: 1200,
-      height: 630,
+      url: `${baseUrl}/icons/logo.svg`,
+      width: 120,
+      height: 120,
     },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "support@alfaleads.info",
+      email: "support@alfaleads.net",
       availableLanguage: ["English", "Russian"],
     },
-    sameAs: ["https://t.me/alfaleads", "https://www.instagram.com/alfaleads"],
+    sameAs: [
+      "https://t.me/alfaleads_updates",
+      "https://www.instagram.com/alfaleads_ww?igsh=Y3VmbW4ycXdseWZz",
+      "https://www.instagram.com/alfaleads_cis?igsh=MXg4emNyMzVlazN5dA==",
+      "https://www.linkedin.com/company/alfaleads",
+      "https://alfaleadsgroup.com/career",
+      "https://alfaleadsgroup.com",
+    ],
     foundingDate: "2016",
     numberOfEmployees: "50-200",
     industry: "iGaming Affiliate Marketing",

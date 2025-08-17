@@ -77,9 +77,7 @@ export default async function FAQPage({
     <article itemScope itemType="https://schema.org/FAQPage">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={
-          locale === "en" ? `${baseUrl}/faq` : `${baseUrl}/${locale}/faq`
-        }
+        pageUrl={locale === "en" ? `/faq` : `/${locale}/faq`}
         nameKey="seo_faq_structured_data_name"
         descriptionKey="seo_faq_structured_data_description"
       />
