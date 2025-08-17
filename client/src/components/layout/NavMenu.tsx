@@ -84,9 +84,15 @@ export const NavMenu = observer(() => {
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <div className={styles.navMenu}>
-          <div className={styles.mobile_navMenuHeader}>
+          <motion.div
+            className={styles.mobile_navMenuHeader}
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 5 }}
+            transition={{ duration: 0.2, ease: "easeInOut", delay: 0.15 }}
+          >
             <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
-          </div>
+          </motion.div>
 
           <div className={styles.navButtons}>
             <NavButton
