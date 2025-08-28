@@ -14,7 +14,7 @@ const toSlug = (str: string) =>
 
 type SlimArticle = Pick<
   FetchingArticleType,
-  "documentId" | "main_title" | "preview_image"
+  "documentId" | "main_title" | "preview_image" | "createdAt"
 >;
 
 const isServer = typeof window === "undefined";
@@ -23,7 +23,6 @@ export const fetchTwoLatestArticles = async (
   locale: string = "en"
 ): Promise<ArticleTypes[]> => {
   if (!isServer) {
-    // On the client, call the secure proxy API route (no token needed on client)
     try {
       const { data } = await axios.get<ArticleTypes[]>(
         `/api/strapi/articles?locale=${locale}&limit=2`
@@ -60,6 +59,7 @@ export const fetchTwoLatestArticles = async (
         documentId: item.documentId,
         title: item.main_title,
         imageUrl,
+        createdAt: item.createdAt || new Date().toISOString(),
       };
     });
 
@@ -93,6 +93,7 @@ export const fetchArticles = async (
   try {
     const response = await axios.get(
       `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&locale=${locale}`,
+      // &fields[0]=documentId&fields[1]=main_title&fields[2]=createdAt
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -110,6 +111,7 @@ export const fetchArticles = async (
         documentId: item.documentId,
         title: item.main_title,
         imageUrl,
+        createdAt: item.createdAt || new Date().toISOString(),
       };
     });
 

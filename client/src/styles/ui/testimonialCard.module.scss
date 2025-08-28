@@ -1,28 +1,51 @@
 @use "@/styles/variables" as *;
 
 .testimonialCard {
+  position: relative;
   padding: 40px 64px;
-  width: 710px;
+  width: 406px;
+  min-height: 510px;
   height: auto;
   background-color: transparent;
-  border: 1px solid #393939;
   border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0.5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #030303, #f5f5f5, #030303);
+    opacity: 0.3;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 0.5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #030303, #f5f5f5, #030303);
+    opacity: 0.3;
+  }
 }
 
 .testimonialCardText {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 160%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
-
-  &.mobile {
-    font-size: 16px !important;
-  }
 }
 
 .fromOrganizationContainer {
-  margin-top: 80px;
+  margin-top: auto;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -45,19 +68,29 @@
 
 @media (max-width: 992px) {
   //769
+
   .testimonialCard {
     padding: 40px;
     width: 100%;
     height: auto;
     box-sizing: border-box;
     background-color: transparent;
-    border: 1px solid #393939;
     border-radius: 5px;
   }
 }
 
 @media (max-width: 768px) {
   //577
+
+  .testimonialCard {
+    padding: 40px;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background-color: transparent;
+    border-radius: 5px;
+  }
+
   .testimonialCardText {
     font-size: 16px !important;
   }

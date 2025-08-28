@@ -1,7 +1,6 @@
 @use "@/styles/variables" as *;
 
 .main {
-  margin: 0 138px 0 138px;
   display: flex;
   flex-direction: row;
   align-content: center;
@@ -10,14 +9,16 @@
 
 .title {
   width: 927px;
-  font-size: 58px;
-  font-weight: 400;
-  line-height: 100%;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
 
 .shareContainer {
+  position: relative;
+  bottom: -156px;
   margin-top: 27px;
   display: flex;
   flex-direction: column;
@@ -31,34 +32,35 @@
   font-weight: 400;
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
-  color: #393939;
+  color: #9d9d9d;
 }
 
 @media (max-width: 1439px) {
   //1201
+
   .main {
-    margin: 0 100px 0 100px;
+    gap: 40px;
   }
 
   .title {
     width: 800px;
-    font-size: 52px;
+  }
+
+  .shareContainer {
+    bottom: -215px;
   }
 }
 
 @media (max-width: 1200px) {
   //993
 
-  .main {
-    margin: 0 90px 0 90px;
-  }
-
   .title {
     width: 670px;
-    font-size: 46px;
   }
 
   .shareContainer {
+    position: inherit;
+    bottom: 0;
     gap: 10px;
   }
 
@@ -71,7 +73,6 @@
   //769
 
   .main {
-    margin: 0 20px 0 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -85,9 +86,6 @@
 
 @media (max-width: 768px) {
   //577
-  .main {
-    margin: 0 16px 0 16px;
-  }
   .title {
     width: 100%;
     font-size: 38px;

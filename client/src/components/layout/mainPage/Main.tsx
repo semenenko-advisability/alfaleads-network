@@ -5,7 +5,6 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import { StatisticBanner } from "@/components/ui/StatisticBanner";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
-import { VerticalLine } from "@/components/ui/VerticalLine";
 import styles from "@/styles/sections/mainPage/main.module.scss";
 import { LogoRu } from "./LogoRu";
 import { LogoEn } from "./LogoEn";
@@ -83,14 +82,6 @@ export const Main = async () => {
       </div>
 
       <LayoutWrapper>
-        <div className={styles.verticalLinesContainer}>
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-        </div>
-
         <div className={styles.statisticsBannersContainer}>
           <StatisticBanner count="1000+" text={t("direct_advertisers")} />
 
@@ -99,16 +90,6 @@ export const Main = async () => {
           <StatisticBanner count="220" text={t("average_growth")} percentage />
 
           <StatisticBanner count="60" text={t("traffic_from_seo")} percentage />
-        </div>
-
-        <div
-          className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
-        >
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
-          <VerticalLine height={60} />
         </div>
       </LayoutWrapper>
     </section>

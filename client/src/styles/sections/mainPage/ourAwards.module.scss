@@ -1,7 +1,17 @@
 @use "@/styles/animations.scss" as *;
+@use "@/styles/variables" as *;
 
 .text {
   @include skeleton;
+}
+
+.awardsTitle {
+  margin: 0;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 120%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
 }
 
 .sliderContainer {
@@ -96,6 +106,10 @@
     object-fit: cover;
     top: 0;
     left: 0;
+  }
+
+  .awardsTitle {
+    display: none;
   }
 }
 

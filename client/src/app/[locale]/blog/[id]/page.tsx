@@ -7,6 +7,7 @@ import { ArticleServer } from "@/components/layout/articlePage/ArticleServer";
 import { SuggestionsServer } from "@/components/layout/articlePage/SuggestionsServer";
 import { ArticlePageServer } from "@/components/layout/articlePage/ArticlePageServer";
 import styles from "@/styles/sections/articlePage/page.module.scss";
+import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 
 export async function generateMetadata({
   params,
@@ -111,12 +112,14 @@ export default async function ArticlePage({
       <Breadcrumb locale={locale} items={breadcrumbItems} />
 
       <ArticlePageServer locale={locale} slug={slug} />
-      <div className={styles.articlePage}>
+      <LayoutWrapper>
         <ArticleServer slug={slug} locale={locale} />
-      </div>
-      <div className={styles.suggestionsContainer}>
-        <SuggestionsServer currentSlug={slug} locale={locale} />
-      </div>
+      </LayoutWrapper>
+      <LayoutWrapper>
+        <div className={styles.suggestionsContainer}>
+          <SuggestionsServer currentSlug={slug} locale={locale} />
+        </div>
+      </LayoutWrapper>
     </article>
   );
 }

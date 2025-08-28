@@ -23,6 +23,13 @@
   }
 }
 
+.white {
+  color: $color-text;
+  &:hover {
+    color: $color-pink;
+  }
+}
+
 @media (hover: none) {
   .socialMediaIcon {
     &:hover {

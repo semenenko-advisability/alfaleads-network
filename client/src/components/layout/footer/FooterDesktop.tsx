@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import styles from "@/styles/sections/footer.module.scss";
 import { useLocale, useTranslations } from "next-intl";
 import { NavButton } from "@/components/ui/NavButton";
 import { useDocumentLink } from "@/hooks/useDocumentLink";
+import styles from "@/styles/sections/footer.module.scss";
 
 export const FooterDesktop = () => {
   const locale = useLocale();
@@ -14,7 +14,7 @@ export const FooterDesktop = () => {
   const { getDocumentLink } = useDocumentLink();
 
   return (
-    <>
+    <div className={styles.footerDesktop}>
       <div>
         <Link href={`/${locale}`}>
           <Image
@@ -54,17 +54,6 @@ export const FooterDesktop = () => {
                 />
               </li>
             </ul>
-
-            <div className={styles.columnExtraContent}>
-              <p className={styles.columnTitle}>
-                [ {t("footer_general_inquiries")} ]
-              </p>
-              <NavButton
-                text="support@alfaleads.net"
-                position="footer"
-                link="mailto:support@alfaleads.net"
-              />
-            </div>
           </nav>
         </div>
 
@@ -104,27 +93,6 @@ export const FooterDesktop = () => {
                 />
               </li>
             </ul>
-
-            <div style={{ marginTop: "76px" }}>
-              <ul className={styles.columnExtraContent}>
-                <li>
-                  <NavButton
-                    text={t("terms_of_use")}
-                    position="footer"
-                    link={getDocumentLink("terms")}
-                    dark
-                  />
-                </li>
-                <li>
-                  <NavButton
-                    text={t("manage_cookies")}
-                    position="footer"
-                    link={getDocumentLink("cookies")}
-                    dark
-                  />
-                </li>
-              </ul>
-            </div>
           </nav>
         </div>
 
@@ -168,6 +136,50 @@ export const FooterDesktop = () => {
                 </li>
               )}
             </ul>
+
+            <div style={{ marginTop: "76px" }}>
+              <ul className={styles.columnExtraContent}>
+                <li>
+                  <NavButton
+                    text={t("terms_of_use")}
+                    position="footer"
+                    link={getDocumentLink("terms")}
+                    dark
+                  />
+                </li>
+                <li>
+                  <NavButton
+                    text={t("manage_cookies")}
+                    position="footer"
+                    link={getDocumentLink("cookies")}
+                    dark
+                  />
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <div className={styles.columnContainer}>
+          <nav
+            aria-label="General inquiries"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              flexGrow: 1,
+            }}
+          >
+            <p className={styles.columnTitle}>
+              [ {t("footer_general_inquiries")} ]
+            </p>
+            <div className={styles.columnContent}>
+              <NavButton
+                text="support@alfaleads.net"
+                position="footer"
+                link="mailto:support@alfaleads.net"
+              />
+            </div>
+
             <div className={styles.columnExtraContent}>
               <ul>
                 <li>
@@ -186,6 +198,6 @@ export const FooterDesktop = () => {
           </nav>
         </div>
       </div>
-    </>
+    </div>
   );
 };

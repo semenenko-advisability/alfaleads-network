@@ -5,6 +5,7 @@ import { OrganizationStructuredData } from "@/components/seo/OrganizationStructu
 import { BlogServer } from "@/components/layout/blogPage/BlogServer";
 import { BlogPageServer } from "@/components/layout/blogPage/BlogPageServer";
 import { GoUpButton } from "@/components/ui/GoUpButton";
+import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 
 export async function generateMetadata({
   params,
@@ -77,9 +78,7 @@ export default async function BlogPage({
     <article itemScope itemType="https://schema.org/Blog">
       <OrganizationStructuredData
         locale={locale}
-        pageUrl={
-          locale === "en" ? `/blog` : `/${locale}/blog`
-        }
+        pageUrl={locale === "en" ? `/blog` : `/${locale}/blog`}
         nameKey="seo_blog_structured_data_name"
         descriptionKey="seo_blog_structured_data_description"
       />
@@ -88,7 +87,9 @@ export default async function BlogPage({
 
       <main>
         <BlogPageServer locale={locale} />
-        <BlogServer locale={locale} />
+        <LayoutWrapper>
+          <BlogServer locale={locale} />
+        </LayoutWrapper>
         <GoUpButton />
       </main>
     </article>

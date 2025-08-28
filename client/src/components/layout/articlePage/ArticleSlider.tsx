@@ -26,8 +26,7 @@ export const ArticleSlider = ({ slug, locale }: ArticleSliderProps) => {
     refetchOnMount: false,
   });
 
-  useEffect(() => {
-  }, [slug, locale, isLoading, article, error]);
+  useEffect(() => {}, [slug, locale, isLoading, article, error]);
 
   if (error) {
     console.error("ArticleSlider error:", error);
@@ -39,11 +38,6 @@ export const ArticleSlider = ({ slug, locale }: ArticleSliderProps) => {
   }
 
   if (!article?.sliderImages || article.sliderImages.length === 0) {
-    console.log("No slider images available:", {
-      originalSliderImages: article.sliderImages,
-      hasSliderImages: !!article.sliderImages,
-      sliderImagesLength: article.sliderImages?.length || 0,
-    });
     return (
       <div className={styles.articleSlider}>
         <div className={styles.loading}>No slider images available</div>

@@ -1,8 +1,7 @@
 @use "@/styles/variables" as *;
 
-.faq {
-  margin: 0 20px 0 20px;
-}
+// .faq {
+// }
 
 .contentContainer {
   display: grid;
@@ -11,65 +10,64 @@
 }
 
 .descrContainer {
-  width: 237px;
+  width: 298px;
+}
+
+.faqTitle {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
 }
 
 .descr {
-  margin: 0;
-  font-size: 16px;
+  margin-top: 24px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 130%;
+  line-height: 140%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
   opacity: 50%;
 }
 
 .faqFooter {
-  margin: 90px 0 0 138px;
+  margin-top: 127px;
   display: flex;
   flex-direction: row;
   align-items: flex-end;
-  gap: 184px;
+  gap: 64px;
 }
 
 .faqFooterText {
-  width: 550px;
   margin: 0;
-  font-size: 78px;
-  font-weight: 400;
-  line-height: 100%;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
 
 @media (max-width: 1439px) {
   //1201
-
-  .faqFooter {
-    justify-content: center;
-    margin: 90px 0 0 0;
-  }
 }
 
 @media (max-width: 1200px) {
   //993
-
-  .faqFooter {
-    margin: 90px 0 0 0;
-    gap: 84px;
-  }
 }
 
 @media (max-width: 992px) {
   //769
+  .descrContainer {
+    width: 220px;
+  }
 
-  .faqFooterText {
-    width: 450px;
-    font-size: 63px;
+  .descr {
+    font-size: 18px;
   }
 
   .faqFooter {
-    margin: 90px 0 0 0;
+    margin-top: 90px;
     gap: 60px;
   }
 }
@@ -82,7 +80,19 @@
     gap: 20px;
   }
 
+  .faqTitle {
+    display: none;
+  }
+
+  .descr {
+    margin: 0;
+    font-size: 16px;
+    line-height: 130%;
+    font-weight: 400;
+  }
+
   .faqFooter {
+    margin-top: 60px;
     flex-direction: column;
     align-items: flex-start;
     gap: 30px;
@@ -92,17 +102,12 @@
     align-self: start;
   }
 
-  .faq {
-    margin: 0 16px 0 16px;
-  }
-
   .faqFooterText {
-    font-size: 46px;
+    font-size: 38px;
     font-weight: 600;
   }
 
   .buttonContainer {
-    margin: 0 auto;
     width: 328px;
   }
 }
@@ -115,5 +120,10 @@
   .faqFooterText {
     font-size: 32px;
     font-weight: 600;
+  }
+
+  .buttonContainer {
+    margin: 0 auto;
+    width: 100%;
   }
 }

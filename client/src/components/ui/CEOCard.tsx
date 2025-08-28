@@ -17,8 +17,8 @@ export const CEOCard = ({ imagePath, text, who, position }: CEOCardProps) => {
           src={imagePath}
           alt="CEO"
           priority
-          width={315}
-          height={378}
+          width={326}
+          height={392}
           quality={100}
         />
       </div>

@@ -22,6 +22,8 @@ export const TestimonialsClient = ({
   const locale = useLocale();
   const isMobile = useMediaQuery("(max-width: 992px)");
   const isMobile768 = useMediaQuery("(max-width: 768px)");
+  const isTablet = useMediaQuery("(max-width: 1200px) and (min-width: 993px)");
+  const isLargeDesktop = useMediaQuery("(min-width: 1440px)");
 
   const {
     data: testimonials,
@@ -54,12 +56,25 @@ export const TestimonialsClient = ({
     return <div>Error: {error.message}</div>;
   }
 
+  if (!testimonials) {
+    return <div>No testimonials found</div>;
+  }
+
+  const testimonialsDuplicated = [
+    ...testimonials,
+    ...testimonials,
+    ...testimonials,
+  ];
+  console.log(testimonialsDuplicated);
+
   return (
     <section className={styles.testimonials}>
-      <h2 className={styles.testimonialsTitle}>{t("testimonials_title")}</h2>
+      <div className={styles.testimonialsHeader}>
+        <h2 className={styles.testimonialsTitle}>{t("testimonials_title")}</h2>
 
-      <div className={styles.testimonialsContainer}>
-        <div className={styles.mobileDisabled}>
+        <div
+          className={`${styles.progressButtonsContainer} ${styles.mobileDisabled}`}
+        >
           <button
             className={styles.testimonialButton}
             onClick={() => {
@@ -70,32 +85,7 @@ export const TestimonialsClient = ({
           >
             <ChevronLeft className={styles.iconLeft} />
           </button>
-        </div>
 
-        <Swiper
-          key={isMobile768 ? "mobile" : "desktop"}
-          slidesPerView={1}
-          spaceBetween={67}
-          style={{ width: isMobile ? "100%" : "710px", margin: "0" }}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          loop={true}
-        >
-          {testimonials?.map((testimonial) => (
-            <SwiperSlide key={testimonial.id}>
-              <TestimonialCard
-                id={testimonial.id}
-                text={testimonial.text}
-                organization_name={testimonial.organization_name}
-                logoUrl={testimonial.logoUrl}
-                isMobile={isMobile768}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        <div className={styles.mobileDisabled}>
           <button
             className={styles.testimonialButton}
             onClick={() => {
@@ -107,8 +97,89 @@ export const TestimonialsClient = ({
             <ChevronRight className={styles.iconRight} />
           </button>
         </div>
+      </div>
 
-        <div className={styles.mobileProgressButtonsContainer}>
+      <div className={styles.testimonialsContainer}>
+        <Swiper
+          key={`${isMobile768 ? "mobile" : ""}${isTablet ? "tablet" : ""}${
+            isLargeDesktop ? "large" : "desktop"
+          }`}
+          slidesPerView={
+            isMobile768
+              ? 1
+              : isMobile
+              ? 1.2
+              : isTablet
+              ? 2
+              : isLargeDesktop
+              ? 4
+              : 3
+          }
+          spaceBetween={
+            isMobile768
+              ? 20
+              : isMobile
+              ? 30
+              : isTablet
+              ? 40
+              : isLargeDesktop
+              ? 31
+              : 31
+          }
+          centeredSlides={isMobile}
+          style={{
+            width: "100%",
+            margin: "0",
+          }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          loop={true}
+          breakpoints={{
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 20,
+            },
+            768: {
+              slidesPerView: 1.2,
+              spaceBetween: 30,
+              centeredSlides: true,
+            },
+            993: {
+              slidesPerView: 2,
+              spaceBetween: 40,
+              centeredSlides: false,
+            },
+            1201: {
+              slidesPerView: 3,
+              spaceBetween: 31,
+            },
+            1440: {
+              slidesPerView: 3,
+              spaceBetween: 31,
+            },
+            1600: {
+              slidesPerView: 4,
+              spaceBetween: 31,
+            },
+          }}
+        >
+          {testimonialsDuplicated?.map((testimonial, index) => (
+            <SwiperSlide key={testimonial.id + index}>
+              <TestimonialCard
+                id={testimonial.id}
+                text={testimonial.text}
+                organization_name={testimonial.organization_name}
+                logoUrl={testimonial.logoUrl}
+                isMobile={isMobile768}
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        <div
+          className={`${styles.progressButtonsContainer} ${styles.desktopDisabled}`}
+        >
           <button
             className={styles.testimonialButton}
             onClick={() => {

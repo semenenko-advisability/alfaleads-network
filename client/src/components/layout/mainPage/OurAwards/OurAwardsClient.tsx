@@ -13,12 +13,15 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "swiper/css/navigation";
 import { Autoplay } from "swiper/modules";
+import { useTranslations } from "next-intl";
+import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 
 interface OurAwardsClientProps {
   initialAwards: AwardsTypes[];
 }
 
 export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
+  const t = useTranslations();
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [, setActiveIndex] = useState(0);
   const [slidesPerView, setSlidesPerView] = useState(6);
@@ -92,6 +95,14 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
 
   return (
     <section className={styles.ourAwards}>
+      <LayoutWrapper>
+        <h2 className={styles.awardsTitle}>{t("awards_title")}</h2>
+      </LayoutWrapper>
+
+      <div className={styles.horizontalLine}>
+        <HorizontalLine />
+      </div>
+
       {isMobile && (
         <>
           <div className={styles.mobile_awardsHeader}>

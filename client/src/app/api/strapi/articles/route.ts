@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     const locale = searchParams.get("locale") ?? "en";
     const limit = searchParams.get("limit");
 
-    let url = `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&locale=${locale}`;
+    let url = `${BASE_URL}/api/articles?populate=preview_image&sort=createdAt:desc&locale=${locale}&fields[0]=documentId&fields[1]=main_title&fields[2]=createdAt&fields[3]=content_description`;
     if (limit) {
       url += `&pagination[limit]=${limit}`;
     }
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
         documentId: item.documentId,
         title: item.main_title,
         imageUrl,
-        createdAt: item.createdAt ?? undefined,
+        createdAt: item.createdAt || new Date().toISOString(),
         contentDescription: item.content_description ?? undefined,
       };
     });

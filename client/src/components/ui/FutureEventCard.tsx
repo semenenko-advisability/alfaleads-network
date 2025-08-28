@@ -108,10 +108,11 @@ export const FutureEventCard = ({
 
   return (
     <div
-      className={styles.futureEventCard}
+      className={`${styles.futureEventCard} ${
+        !bg_image ? styles.noBgImage : ""
+      }`}
       style={{
         backgroundImage: bg_image ? `url(${bg_image})` : "none",
-        border: bg_image ? "none" : "1px solid #f5f5f520",
       }}
     >
       <h2 className={styles.eventName}>

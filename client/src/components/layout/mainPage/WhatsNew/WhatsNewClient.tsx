@@ -45,23 +45,23 @@ export const WhatsNewClient = ({ initialArticles }: WhatsNewClientProps) => {
 
   return (
     <section className={styles.whatsNew}>
-      <ArticlesHeaderServer latest={latest} second={second} />
+      <ArticlesHeaderServer locale={locale} latest={latest} second={second} />
 
-      <ReadMoreButton text={t("whats_new_read_more")} />
+      <div className={styles.readMoreButtonContainer}>
+        <ReadMoreButton text={t("whats_new_read_more")} />
+      </div>
 
-      <div className={styles.layoutWrapper}>
-        <div className={styles.actionSectionContainer}>
-          <h3 className={styles.actionSectionTitle}>
-            {t("whats_new_start_earning")} {t("whats_new_today")}
-          </h3>
-          <div className={styles.actionButtonsContainer}>
-            <ActionButton href="/affiliates" text={t("affiliates")} />
-            <ActionButton
-              href="/advertisers"
-              text={t("advertisers")}
-              secondaryColor
-            />
-          </div>
+      <div className={styles.actionSectionContainer}>
+        <h3 className={styles.actionSectionTitle}>
+          {t("whats_new_start_earning")} {t("whats_new_today")}
+        </h3>
+        <div className={styles.actionButtonsContainer}>
+          <ActionButton href="/affiliates" text={t("affiliates")} />
+          <ActionButton
+            href="/advertisers"
+            text={t("advertisers")}
+            secondaryColor
+          />
         </div>
       </div>
     </section>

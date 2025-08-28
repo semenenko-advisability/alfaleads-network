@@ -1,38 +1,57 @@
 @use "@/styles/variables" as *;
 
 .affiliatesPage {
-  margin: 0 16px 0 138px;
+  position: absolute;
+  top: 220px;
+  left: 80px;
+  margin: 0;
+}
+
+.blogPage {
+  position: inherit;
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+
+.bgVideoContainer {
+  width: 100%;
+  height: 100vh;
+  min-height: 697px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bgVideo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  filter: grayscale(100%);
 }
 
 .contentContainer {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 4px;
-  row-gap: 47px;
+  display: flex;
+  flex-direction: column;
 }
 
 .title {
   font-size: 78px;
   font-weight: 400;
-  line-height: 100%;
+  line-height: 110%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
-  min-width: 809px;
 }
 
 .actionTextContainer {
-  display: flex;
-  flex-direction: row;
-  gap: 3px;
-  align-items: center;
-  width: 100%;
-  align-self: flex-end;
-  grid-column: 1/2;
-  grid-row: 2/3;
+  margin-top: 27px;
 }
 
 .readyTextContainer {
+  margin-top: 177px;
   align-self: flex-end;
 }
 
@@ -57,7 +76,31 @@
 }
 
 .buttonContainer {
+  margin-top: 37px;
   width: fit-content;
+}
+
+.readyToJoinContainer {
+  position: relative;
+  width: calc(100vw - 162px - 53px);
+}
+
+.followUsContainer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.followUsText {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  line-height: 100%;
 }
 
 @media (max-width: 1439px) {
@@ -67,8 +110,8 @@
     column-gap: 4px;
   }
 
-  .affiliatesPage {
-    margin: 0 16px 0 105px;
+  .readyTextContainer {
+    margin-top: 80px;
   }
 
   .title {
@@ -84,7 +127,19 @@
   //993
 
   .affiliatesPage {
-    margin: 0 16px 0 20px;
+    position: absolute;
+    top: 180px;
+    left: 0;
+    margin: 0;
+  }
+
+  .readyToJoinContainer {
+    position: relative;
+    width: calc(100vw - 40px);
+  }
+
+  .bgVideoContainer {
+    height: 690px;
   }
 
   .contentContainer {
@@ -117,21 +172,37 @@
   //769
 
   .affiliatesPage {
-    margin: 0 16px 0 20px;
+    position: absolute;
+    top: 180px;
+    left: 0;
+    margin: 0;
+  }
+
+  .bgVideoContainer {
+    width: 100%;
+    height: 660px;
+    position: relative;
+    overflow: hidden;
   }
 
   .title {
-    width: fit-content;
+    width: 100%;
+    box-sizing: border-box;
     font-size: 55px;
+  }
+
+  .followUsContainer {
+    display: none;
+  }
+
+  .contentContainer {
+    display: flex;
+    flex-direction: column;
   }
 }
 
 @media (max-width: 768px) {
   //577
-
-  .affiliatesPage {
-    margin: 0 16px 0 16px;
-  }
 
   .title {
     font-size: 45px;
@@ -140,11 +211,46 @@
 
 @media (max-width: 576px) {
   .title {
-    font-size: 28px;
+    font-size: 32px;
   }
 
   .actionTextContainer {
     width: 100%;
+  }
+
+  .actionText {
+    margin-top: 26px;
+  }
+
+  .bgVideoContainer {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .affiliatesPage {
+    height: calc(100vh - 180px);
+  }
+
+  .blogPage {
+    height: auto;
+  }
+
+  .contentContainer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .readyToJoinContainer {
+    margin-top: auto;
+    margin-bottom: 50px;
+  }
+
+  .actionTextContainer {
+    margin-top: 0;
+    align-self: flex-start;
   }
 
   .actionText {

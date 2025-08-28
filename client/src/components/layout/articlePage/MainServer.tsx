@@ -1,8 +1,8 @@
-import styles from "@/styles/sections/articlePage/main.module.scss";
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
 import { formatDate } from "@/lib/formatDate";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 import NotFound from "@/app/[locale]/not-found";
+import styles from "@/styles/sections/articlePage/main.module.scss";
 
 interface MainServerProps {
   slug: string;

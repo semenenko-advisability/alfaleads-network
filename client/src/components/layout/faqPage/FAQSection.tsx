@@ -39,7 +39,6 @@ export const FAQSection = observer(() => {
 
   return (
     <section className={styles.faqSection}>
-      <h2 className="sr-only">FAQ Questions</h2>
       <div className={styles.questionsContainer}>
         <div className={styles.titlesContainer}>
           {filteredSections.map((section, idx) => (
@@ -86,7 +85,9 @@ export const FAQSection = observer(() => {
       </div>
 
       <footer className={styles.faqFooter}>
-        <p className={styles.faqFooterText}>{tGeneral("faq_footer_text")}</p>
+        <p className={styles.faqFooterText}>
+          {tGeneral("faq_footer_text_left")}
+        </p>
 
         <div className={styles.linksContainer}>
           <div className={styles.socialWrapper}>

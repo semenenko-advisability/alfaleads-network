@@ -1,20 +1,23 @@
 @use "@/styles/variables" as *;
 
 .layoutWrapper {
-  padding: 0 118px;
+  padding: 0 80px;
   margin: 0 auto;
 }
 
 @media (max-width: 1439px) {
   //1201
 
-  .layoutWrapper {
-    padding: 0 65px;
-  }
+  // .layoutWrapper {
+  //   padding: 0 65px;
+  // }
 }
 
 @media (max-width: 1200px) {
   //993
+  .layoutWrapper {
+    padding: 0 20px;
+  }
 }
 
 @media (max-width: 992px) {

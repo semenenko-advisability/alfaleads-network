@@ -39,7 +39,7 @@ export const WordFromCEO = () => {
             controller={{ control: swiperBottom }}
             onSlideChange={handleSlideChange}
             autoplay={{
-              delay: 5000,
+              delay: 7000,
               disableOnInteraction: true,
               pauseOnMouseEnter: true,
             }}
@@ -125,7 +125,7 @@ export const WordFromCEO = () => {
             onSlideChange={(s) => setActiveIndex(s.realIndex)}
             autoplay={{
               delay: 5000,
-              disableOnInteraction: false,
+              disableOnInteraction: true,
               pauseOnMouseEnter: true,
             }}
             loop={true}

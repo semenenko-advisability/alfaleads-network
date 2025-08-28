@@ -6,11 +6,18 @@
   margin-top: 0;
 }
 
+.testimonialsHeader {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
 .testimonialsTitle {
-  width: 404px;
-  font-size: 38px;
-  font-weight: 400;
-  line-height: 100%;
+  width: 547px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
@@ -25,7 +32,7 @@
   display: flex;
   gap: 56px;
   flex-direction: row;
-  justify-content: end;
+  justify-content: center;
   align-items: flex-start;
 }
 
@@ -63,7 +70,15 @@
   left: 2px;
 }
 
-.mobileProgressButtonsContainer {
+.progressButtonsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.desktopDisabled {
   display: none;
 }
 
@@ -93,17 +108,18 @@
     display: none;
   }
 
+  .desktopDisabled {
+    display: flex;
+  }
+
+  .progressButtonsContainer {
+    margin-bottom: 0;
+  }
+
   .testimonialsContainer {
     flex-direction: column;
     align-items: center;
     gap: 50px;
-  }
-
-  .mobileProgressButtonsContainer {
-    display: flex;
-    flex-direction: row;
-    gap: 50px;
-    justify-content: center;
   }
 }
 

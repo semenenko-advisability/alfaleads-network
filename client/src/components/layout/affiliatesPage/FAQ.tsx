@@ -15,9 +15,8 @@ export const FAQ = () => {
   return (
     <section className={styles.faq}>
       <div className={styles.contentContainer}>
-        <h2 className="visually-hidden">FAQ - Frequently Asked Questions</h2>
-
         <div className={styles.descrContainer}>
+          <h2 className={styles.faqTitle}>FAQ</h2>
           <p className={styles.descr}>{tGeneral("faq_description")}</p>
         </div>
 

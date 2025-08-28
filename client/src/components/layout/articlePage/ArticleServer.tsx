@@ -25,6 +25,10 @@ export async function ArticleServer({ slug, locale }: ArticleServerProps) {
 
     return (
       <section className={styles.article}>
+        <div className={styles.onlyDesktopReadMoreButton}>
+          <ReadMoreButton text={t("more_news")} />
+        </div>
+
         <div className={styles.marginSidesWrapper}>
           <div className={styles.imageContainer}>
             <Image

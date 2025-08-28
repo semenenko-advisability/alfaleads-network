@@ -1,20 +1,41 @@
 @use "@/styles/variables" as *;
 
 .ceoCard {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 117px;
+  gap: 111px;
+  padding: 50px 80px;
+}
+
+.ceoCard::before,
+.ceoCard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, #030303, #f5f5f5, #030303);
+  opacity: 0.3;
+}
+
+.ceoCard::before {
+  top: 0;
+}
+
+.ceoCard::after {
+  bottom: 0;
 }
 
 .imageContainer {
   position: relative;
-  width: 315px;
-  height: 378px;
+  width: 326px;
+  height: 392px;
 }
 
 .textContainer {
   width: 100%;
-  max-width: 643px;
+  max-width: 633px;
   padding: 34px 0 34px 0;
 }
 
@@ -61,6 +82,7 @@
 
   .ceoCard {
     gap: 80px;
+    padding: 50px 0;
   }
 }
 
@@ -85,25 +107,49 @@
   }
 
   .imageContainer {
+    position: relative;
     margin: 0 auto;
     width: 328px;
-    height: 394px;
+    height: 430px;
+    padding-top: 35px;
+  }
+
+  .imageContainer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, #030303, #f5f5f5, #030303);
+    opacity: 0.3;
   }
 
   .whoContainer {
+    margin: 0 auto;
+    width: 328px;
     margin-top: 23px;
-    margin-left: 102px;
   }
 
   .textContainer {
+    position: relative;
     padding: 47px 50px 0 50px;
+  }
+  .textContainer::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, #030303, #f5f5f5, #030303);
+    opacity: 0.3;
   }
 }
 
 @media (max-width: 576px) {
   .whoContainer {
     margin-top: 23px;
-    margin-left: 34px;
   }
 
   .text {

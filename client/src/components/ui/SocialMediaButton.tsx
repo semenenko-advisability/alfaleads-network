@@ -24,12 +24,14 @@ interface SocialMediaButtonProps {
     | "email24";
   link?: string;
   opacity?: string;
+  white?: boolean;
 }
 
 export const SocialMediaButton = ({
   variant,
   link,
   opacity,
+  white,
 }: SocialMediaButtonProps) => {
   const isMobile = useMediaQuery("(max-width: 768px)");
   const locale = useLocale();
@@ -107,21 +109,35 @@ export const SocialMediaButton = ({
   const iconVariant = () => {
     switch (variant) {
       case "instagram":
-        return <Instagram className={styles.socialMediaIcon} />;
+        return (
+          <Instagram
+            className={`${styles.socialMediaIcon} ${white ? styles.white : ""}`}
+          />
+        );
       case "telegram":
         return (
           <Telegram
-            className={`${styles.socialMediaIcon} ${styles.telegram}`}
+            className={`${styles.socialMediaIcon} ${styles.telegram} ${
+              white ? styles.white : ""
+            }`}
           />
         );
       case "telegram36":
-        return <Telegram36 className={`${styles.socialMediaIcon}`} />;
+        return (
+          <Telegram36
+            className={`${styles.socialMediaIcon} ${white ? styles.white : ""}`}
+          />
+        );
       case "telegram24":
         return <Telegram24 className={`${styles.socialMediaIcon}`} />;
       case "email24":
         return <Email24 className={`${styles.socialMediaIcon}`} />;
       case "linkedIn":
-        return <LinkedIn className={styles.socialMediaIcon} />;
+        return (
+          <LinkedIn
+            className={`${styles.socialMediaIcon} ${white ? styles.white : ""}`}
+          />
+        );
       case "email":
         return (
           <Email className={`${styles.socialMediaIcon} ${styles.email}`} />

@@ -29,11 +29,13 @@
   //577
   .articleSmallImage {
     height: 324px;
+    width: calc(100vw - 40px);
   }
 }
 
 @media (max-width: 576px) {
   .articleSmallImage {
     height: 164px;
+    width: calc(100vw - 32px);
   }
 }

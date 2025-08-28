@@ -41,7 +41,6 @@ export const TestimonialCard = ({
       </p>
 
       <div className={styles.fromOrganizationContainer}>
-        <div className={styles.image} />
         <Image
           className={styles.image}
           src={logoUrl}

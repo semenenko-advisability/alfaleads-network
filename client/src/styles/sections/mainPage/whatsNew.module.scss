@@ -2,7 +2,6 @@
 
 .whatsNew {
   margin-top: 0;
-  padding: 0 20px;
   width: 100%;
 }
 
@@ -23,19 +22,18 @@
 }
 
 .actionSectionContainer {
-  margin-top: 71px;
+  margin-top: 97px;
   display: flex;
   flex-direction: row;
-  gap: 130px;
+  gap: 81px;
 }
 
 .actionSectionTitle {
-  font-size: 78px;
-  font-weight: 400;
-  line-height: 100%;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
-  width: 586px;
 }
 
 .newLine {
@@ -43,30 +41,24 @@
 }
 
 .actionButtonsContainer {
-  margin-top: 29px;
   display: flex;
   flex-direction: row;
   gap: 20px;
+  align-items: center;
 }
 
-.layoutWrapper {
-  padding: 0 118px;
-  margin: 0 auto;
+.readMoreButtonContainer {
+  position: relative;
+  right: 0;
+  bottom: 55px;
 }
 
 @media (max-width: 1439px) {
   //1201
-  .layoutWrapper {
-    padding: 0 65px;
-  }
 }
 
 @media (max-width: 1200px) {
   //993
-  .layoutWrapper {
-    padding: 0;
-    margin: 0 auto;
-  }
 
   .actionSectionContainer {
     gap: 70px;
@@ -74,7 +66,6 @@
 
   .actionSectionTitle {
     font-size: 60px;
-    width: 440px;
   }
 }
 
@@ -107,6 +98,12 @@
     width: 100%;
     text-align: center;
   }
+
+  .readMoreButtonContainer {
+    position: relative;
+    right: 0;
+    bottom: 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -117,7 +114,7 @@
   }
 
   .actionSectionContainer {
-    margin-top: 79px;
+    margin-top: 59px;
     gap: 32px;
   }
 
@@ -145,9 +142,5 @@
     flex-direction: column;
     gap: 20px;
     width: 100%;
-  }
-
-  .layoutWrapper {
-    padding: 0;
   }
 }

@@ -1,20 +1,21 @@
 @use "@/styles/variables" as *;
 
-.whatWeOffer {
-  margin: 0 118px 0 118px;
-}
+// .whatWeOffer {
+// }
 
 .title {
-  margin-bottom: 83px;
-  font-size: 78px;
-  font-weight: 400;
-  line-height: 100%;
+  margin-bottom: 50px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
 
 .cardsContainer {
-  padding: 48px 0 38px 0;
+  margin: 0 auto;
+  padding: 48px 0 54px 0;
+  max-width: 1133px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -26,14 +27,9 @@
 
 @media (max-width: 1200px) {
   //993
-  .whatWeOffer {
-    margin: 0 20px 0 20px;
-  }
-
-  .title {
-    margin-bottom: 83px;
-    font-size: 54px;
-  }
+  // .whatWeOffer {
+  //   margin: 0 20px 0 20px;
+  // }
 }
 
 @media (max-width: 992px) {
@@ -56,30 +52,29 @@
 @media (max-width: 768px) {
   //577
 
-  .whatWeOffer {
-    margin: 0 16px 0 16px;
-  }
+  // .whatWeOffer {
+  //   margin: 0 16px 0 16px;
+  // }
 
   .title {
-    margin-bottom: 83px;
     font-size: 40px;
   }
 }
 
 @media (max-width: 576px) {
-  .whatWeOffer {
-    margin: 0 16px 0 16px;
-  }
+  // .whatWeOffer {
+  //   margin: 0 16px 0 16px;
+  // }
 
   .title {
-    margin-bottom: 44px;
-    font-size: 31px;
+    margin-bottom: 40px;
+    font-size: 32px;
   }
 
   .mobile_offerBunnersContainer {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: repeat(6, auto);
-    row-gap: 48px;
+    row-gap: 40px;
   }
 }

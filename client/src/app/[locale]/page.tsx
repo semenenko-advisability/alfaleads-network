@@ -3,7 +3,6 @@ import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import { About } from "@/components/layout/mainPage/About";
 import { WhatWeOffer } from "@/components/layout/mainPage/WhatWeOffer";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
-import { VerticalLine } from "@/components/ui/VerticalLine";
 import { WordFromCEO } from "@/components/layout/mainPage/WordFromCEO";
 import { SEO } from "@/components/layout/mainPage/SEO";
 import { OrganizationStructuredData } from "@/components/seo/OrganizationStructuredData";
@@ -92,13 +91,6 @@ export default async function Home({
           </div>
           <LayoutWrapper>
             <About />
-            <div
-              className={`${styles.verticalLinesContainer} ${styles.mobileDisabled}`}
-            >
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-            </div>
           </LayoutWrapper>
         </>
 
@@ -106,7 +98,9 @@ export default async function Home({
           <div className={styles.sectionNameWhatWeOfferContainer}>
             <SectionName sectionTitle={t("what_we_offer_section_title")} />
           </div>
-          <HorizontalLine />
+          <div className={styles.mobileDisabled}>
+            <HorizontalLine />
+          </div>
           <LayoutWrapper>
             <WhatWeOffer />
           </LayoutWrapper>
@@ -115,33 +109,12 @@ export default async function Home({
         <div className={styles.mobileDisabled}>
           <HorizontalLine />
         </div>
-
-        <div
-          className={`${styles.verticalLinesContainerCEOHeader} ${styles.mobileDisabled}`}
-        >
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-          <VerticalLine height={122} />
-        </div>
-
         <>
           <div className={styles.sectionNameCEOContainer}>
             <SectionName sectionTitle={t("ceo_section_title")} />
           </div>
           <LayoutWrapper>
             <WordFromCEO />
-
-            <div
-              className={`${styles.verticalLinesContainerCEOFooter} ${styles.mobileDisabled}`}
-            >
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-            </div>
           </LayoutWrapper>
         </>
 
@@ -151,15 +124,6 @@ export default async function Home({
           </div>
           <LayoutWrapper>
             <SEO />
-            <div
-              className={`${styles.verticalLinesContainerSEO} ${styles.mobileDisabled}`}
-            >
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-              <VerticalLine height={122} />
-            </div>
           </LayoutWrapper>
         </>
 
@@ -167,9 +131,7 @@ export default async function Home({
           <div className={styles.sectionNameAwardsContainer}>
             <SectionName sectionTitle={t("awards_section_title")} />
           </div>
-          <div className={styles.mobileDisabled}>
-            <HorizontalLine />
-          </div>
+
           <OurAwards />
         </>
 
@@ -193,14 +155,18 @@ export default async function Home({
           <div className={styles.sectionNameMeetConnectBuildContainer}>
             <SectionName sectionTitle={t("meet_connect_build_section_title")} />
           </div>
-          <MeetConnectBuild />
+          <LayoutWrapper>
+            <MeetConnectBuild />
+          </LayoutWrapper>
         </>
 
         <>
           <div className={styles.sectionNameFutureEventsContainer}>
             <SectionName sectionTitle={t("future_events_section_title")} />
           </div>
-          <FutureEvents />
+          <LayoutWrapper>
+            <FutureEvents />
+          </LayoutWrapper>
         </>
 
         <>
@@ -214,7 +180,9 @@ export default async function Home({
           <div className={styles.sectionNameWhatsNewContainer}>
             <SectionName sectionTitle={t("whats_new_section_title")} />
           </div>
-          <WhatsNew />
+          <LayoutWrapper>
+            <WhatsNew />
+          </LayoutWrapper>
         </>
 
         <GoUpButton />

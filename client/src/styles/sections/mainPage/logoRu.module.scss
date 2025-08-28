@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding-right: 20px;
+  padding-right: 80px;
   gap: 20px;
   width: 100%;
   position: absolute;
@@ -15,7 +15,7 @@
 .logo_igaming_ru,
 .logo_affiliate_ru,
 .logo_network_ru {
-  font-size: 97px;
+  font-size: 100px;
   font-weight: 700;
   font-family: "RFDewi Expanded", sans-serif;
   color: $color-text;
@@ -37,6 +37,15 @@
   gap: 30px;
 }
 
+@media (max-width: 1400px) {
+  .logo_global_ru,
+  .logo_igaming_ru,
+  .logo_affiliate_ru,
+  .logo_network_ru {
+    font-size: 89px;
+  }
+}
+
 @media (max-width: 1281px) {
   //1201
   .logo_global_ru,
@@ -52,6 +61,7 @@
 
   .logosContainer {
     top: 45%;
+    padding-right: 20px;
   }
 
   .logo_global_ru,
@@ -113,6 +123,7 @@
   .logosContainer {
     top: 40%;
     gap: 7px;
+    padding-right: 16px;
   }
 
   .logo_global_ru,

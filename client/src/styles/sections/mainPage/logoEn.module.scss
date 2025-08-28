@@ -7,6 +7,7 @@
   width: 100%;
   position: absolute;
   top: 50%;
+  padding-right: 80px;
 }
 
 .relativeContainer {
@@ -29,13 +30,11 @@
 .logo_global {
   margin-bottom: 10px;
   align-self: flex-end;
-  padding-right: 20px;
   margin-right: calc(1249px - 525px - 20px - 245px);
 }
 
 .logo_network {
   margin-top: 10px;
-  padding-right: 20px;
   align-self: flex-end;
 }
 
@@ -43,8 +42,20 @@
   display: flex;
   flex-direction: row;
   gap: 20px;
-  padding-right: 20px;
   align-self: flex-end;
+}
+
+@media (max-width: 1400px) {
+  .logo_global,
+  .logo_igaming,
+  .logo_affiliate,
+  .logo_network {
+    font-size: 92px;
+  }
+
+  .logo_global {
+    margin-right: 423px;
+  }
 }
 
 @media (max-width: 1281px) {
@@ -58,7 +69,7 @@
 
   .logo_global {
     align-self: flex-end;
-    padding-right: 20px;
+    padding-right: 0;
     margin-right: calc(1027px - 439px - 217px);
   }
 }
@@ -68,6 +79,7 @@
 
   .logosContainer {
     top: 45%;
+    padding-right: 20px;
   }
 
   .logo_global,
@@ -79,7 +91,7 @@
 
   .logo_global {
     align-self: flex-end;
-    padding-right: 20px;
+    padding-right: 0;
     margin-right: calc(894px - 381px - 189px);
   }
 }
@@ -97,7 +109,7 @@
   .logo_global {
     margin-bottom: 0;
     align-self: flex-end;
-    padding-right: 20px;
+    padding-right: 0;
     margin-right: calc(729px - 318px - 141px);
   }
 
@@ -121,6 +133,10 @@
     gap: 0;
   }
 
+  .logosContainer {
+    padding-right: 16px;
+  }
+
   .logo_global,
   .logo_igaming,
   .logo_affiliate,
@@ -131,7 +147,7 @@
   .logo_global {
     align-self: flex-end;
     padding-right: 0;
-    margin-right: 37px;
+    margin-right: 17px;
   }
 
   .logo_igaming {
@@ -146,6 +162,7 @@
 @media (max-width: 576px) {
   .logosContainer {
     top: 41%;
+    padding-right: 0;
   }
 
   .logo_global,
@@ -153,6 +170,10 @@
   .logo_affiliate,
   .logo_network {
     font-size: 40px;
+  }
+
+  .logo_global {
+    padding-right: 20px;
   }
 
   .logo_igaming {

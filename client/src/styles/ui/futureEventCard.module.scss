@@ -3,15 +3,38 @@
 .futureEventCard {
   display: flex;
   flex-direction: column;
-  width: 454px;
+  width: 407px;
   height: 205px;
-  padding: 39px 67px 39px 71px;
+  padding: 40px 50px 38px 50px;
   background-color: transparent;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 5px;
   cursor: pointer;
+}
+
+.noBgImage {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 0.5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #030303, #f5f5f5, #030303);
+    opacity: 0.3;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
 }
 
 .eventName {

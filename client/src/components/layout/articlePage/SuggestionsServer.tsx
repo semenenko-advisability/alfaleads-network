@@ -2,6 +2,7 @@ import { ArticleSmallImage } from "@/components/ui/ArticleSmallImage";
 import { fetchArticles } from "@/lib/fetchArticles";
 import Link from "next/link";
 import styles from "@/styles/sections/articlePage/suggestions.module.scss";
+import { formatDate } from "@/lib/formatDate";
 
 interface SuggestionsServerProps {
   currentSlug: string;
@@ -36,6 +37,13 @@ export async function SuggestionsServer({
             className={styles.articleLink}
           >
             <ArticleSmallImage src={article.imageUrl} />
+
+            <p className={styles.articleDate}>
+              {locale === "en"
+                ? formatDate(article.createdAt).en
+                : formatDate(article.createdAt).ru}
+            </p>
+
             <h2 className={styles.articleTitle}>{article.title}</h2>
           </Link>
         ))}

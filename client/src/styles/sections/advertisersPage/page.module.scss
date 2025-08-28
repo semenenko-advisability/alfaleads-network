@@ -1,25 +1,11 @@
-.verticalLinesContainer {
-  margin: 0 auto;
-  margin-top: 71px;
-  display: flex;
-  flex-direction: row;
-  gap: 233px;
-  width: fit-content;
-}
-
-.sectionNameAdvertisersContainer {
-  margin-top: 161px;
+.sectionNameWorkWithUsContainer {
+  margin-top: 109px;
   margin-bottom: 40px;
 }
 
-.sectionNameWorkWithUsContainer {
-  margin-top: 60px;
-  margin-bottom: 74px;
-}
-
 .sectionNameWhatWeOfferContainer {
-  margin-top: 28px;
-  margin-bottom: 112px;
+  margin-top: 99px;
+  margin-bottom: 40px;
 }
 
 @media (max-width: 1200px) {
@@ -33,25 +19,16 @@
   }
 
   .sectionNameWorkWithUsContainer {
-    margin-top: 62px;
-    margin-bottom: 60px;
+    margin-top: 42px;
+    margin-bottom: 40px;
   }
 
   .sectionNameWhatWeOfferContainer {
-    margin-top: 100px;
-    margin-bottom: 60px;
-  }
-
-  .sectionNameAdvertisersContainer {
-    margin-top: 120px;
-    margin-bottom: 18px;
+    margin-top: 80px;
+    margin-bottom: 55px;
   }
 }
 
 @media (max-width: 768px) {
   //577
-  .sectionNameAdvertisersContainer {
-    margin-top: 88px;
-    margin-bottom: 18px;
-  }
 }

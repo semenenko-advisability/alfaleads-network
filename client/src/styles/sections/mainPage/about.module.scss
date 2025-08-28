@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .about {
-  margin-top: 5px;
+  margin-top: 0;
 }
 
 .aboutSectionTitle {
@@ -15,6 +15,14 @@
   font-family: "RFDewi", sans-serif;
   color: $color-text;
   opacity: 50%;
+}
+
+.aboutButtonsContainer {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .poweredByButton {
@@ -48,36 +56,24 @@
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
-  width: 83%;
+  width: 100%;
 }
 
 .translatedText {
   margin-left: 98px;
 }
 
-.aboutContainer {
-  margin-top: 73px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
 .actionButtonsContainer {
   display: flex;
+  margin-right: 113px;
   flex-direction: row;
   gap: 20px;
   align-items: flex-end;
 }
 
-.aboutSourcesContainer {
-  padding: 19px 20px 22px 20px;
-  background-color: transparent;
-  border: 1px solid #f5f5f520;
-  border-radius: 5px;
-}
-
 .sourcesTitle {
   margin: 0;
+  margin-top: 81px;
   font-size: 16px;
   line-height: 100%;
   font-weight: 400;
@@ -86,13 +82,17 @@
   opacity: 50%;
 }
 
-.sources {
-  margin-top: 24px;
-  font-size: 28px;
-  line-height: 100%;
-  font-weight: 400;
-  font-family: "RFDewi", sans-serif;
-  color: $color-text;
+.sourcesContainer {
+  margin-top: 50px;
+  position: relative;
+  width: 150vw;
+  left: -20%;
+  overflow: hidden;
+}
+
+.sourcesMarquee {
+  position: absolute;
+  width: 100%;
 }
 
 .mobile_actionButtonsContainer {
@@ -101,12 +101,6 @@
 
 @media (max-width: 1439px) {
   //1201
-  .aboutContainer {
-    margin-top: 73px;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-  }
 
   .aboutText {
     width: 97%;
@@ -125,7 +119,7 @@
   //769
 
   .aboutText {
-    font-size: 33px;
+    font-size: 30px;
   }
 
   .aboutSourcesContainer {
@@ -143,18 +137,13 @@
     left: 60px;
   }
 
-  .aboutContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .actionButtonsContainer {
     display: flex;
     flex-direction: row;
     gap: 20px;
     align-items: flex-end;
     justify-content: end;
+    margin-right: 0;
   }
 }
 
@@ -163,6 +152,10 @@
 
   .about {
     margin-top: 39px;
+  }
+
+  .aboutButtonsContainer {
+    margin-top: 0;
   }
 
   .aboutText {
@@ -184,16 +177,12 @@
     line-height: 120%;
   }
 
-  .aboutContainer {
-    margin-top: 50px;
-    gap: 42px;
-  }
-
   .actionButtonsContainer {
     display: none;
   }
 
   .mobile_actionButtonsContainer {
+    margin-top: 50px;
     display: block;
     display: flex;
     flex-direction: column;
@@ -208,16 +197,23 @@
     justify-content: center;
   }
 
-  .translatedText {
-    margin-left: 30px;
+  .sourcesTitle {
+    margin-top: 36px;
   }
 
-  .aboutContainer {
-    margin-top: 24px;
+  .sourcesContainer {
+    margin-top: 28px;
+  }
+
+  .mobile_actionButtonsContainer {
+    margin-top: 54px;
   }
 
   .aboutText {
     font-size: 22px;
+  }
+  .translatedText {
+    margin-left: 60px;
   }
 
   .sources {

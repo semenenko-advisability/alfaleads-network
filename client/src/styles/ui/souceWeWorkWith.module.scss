@@ -1,0 +1,14 @@
+@use "@/styles/variables" as *;
+
+.source {
+  border-radius: 50px;
+  background-color: transparent;
+  border: 1px solid #242426;
+  padding: 16px 58px;
+  font-size: 28px;
+  line-height: 100%;
+  font-weight: 400;
+  font-family: "RFDewi", sans-serif;
+  color: $color-text;
+  margin-right: 20px;
+}

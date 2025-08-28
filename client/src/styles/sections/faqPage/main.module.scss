@@ -1,16 +1,15 @@
 @use "@/styles/variables" as *;
 
 .main {
-  margin: 0 138px 0 138px;
   display: flex;
   flex-direction: row;
-  gap: 257px;
+  justify-content: space-between;
 }
 
 .title {
   font-size: 78px;
-  font-weight: 400;
-  line-height: 100%;
+  font-weight: 600;
+  line-height: 110%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
@@ -42,7 +41,7 @@
   border: none;
   font-size: 14px;
   line-height: 100%;
-  width: 166px;
+  width: 298px;
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
@@ -58,17 +57,12 @@
 
 @media (max-width: 1439px) {
   //1201
-  .main {
-    margin: 0 105px 0 105px;
-    gap: 123px;
-  }
 }
 
 @media (max-width: 1200px) {
   //993
-  .main {
-    margin: 0 65px 0 65px;
-    gap: 56px;
+  .title {
+    font-size: 70px;
   }
 
   .input {
@@ -88,8 +82,7 @@
   //577
 
   .main {
-    margin: 0 16px 0 16px;
-    gap: 39px;
+    gap: 30px;
   }
 
   .title {
@@ -102,10 +95,6 @@
 }
 
 @media (max-width: 576px) {
-  .main {
-    margin: 0 16px 0 16px;
-  }
-
   .title {
     font-size: 32px;
     font-weight: 600;

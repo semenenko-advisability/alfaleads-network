@@ -1,16 +1,24 @@
 @use "@/styles/variables" as *;
 
 .footer {
-  margin: 164px 164px 88px 20px;
+  margin: 113px 108px 88px 80px;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
 
+.footerDesktop {
+  display: flex;
+  flex-direction: column;
+  gap: 73px;
+  width: 100%;
+}
+
 .linksContainer {
   display: flex;
   flex-direction: row;
-  gap: 70px;
+  width: 100%;
+  justify-content: space-between;
 }
 
 .columnContainer {
@@ -26,9 +34,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 11px;
+  gap: 3px;
   // max-width: 194px;
   width: auto;
+}
+
+.columnContent {
+  gap: 11px;
 }
 
 .columnExtraContent {
@@ -43,19 +55,27 @@
   font-family: "RFDewi", sans-serif;
   color: $color-text;
   opacity: 50%;
+  flex-wrap: nowrap;
 }
 
 @media (max-width: 1439px) {
   //1201
   .footer {
-    margin: 164px 82px 88px 20px;
+    margin: 113px 80px 88px 80px;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .footer {
+    margin: 113px 20px 88px 20px;
   }
 }
 
 @media (max-width: 992px) {
   //769
   .footer {
-    margin: 164px 20px 88px 20px;
+    margin: 113px 20px 88px 20px;
   }
   .linksContainer {
     gap: 24px;
@@ -72,7 +92,7 @@
   //577
 
   .footer {
-    margin: 108px 16px 89px 16px;
+    margin: 84px 16px 89px 16px;
     display: flex;
     justify-content: center;
   }
@@ -96,6 +116,10 @@
 }
 
 @media (max-width: 576px) {
+  .footer {
+    justify-content: flex-start;
+  }
+
   .rowContainer {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

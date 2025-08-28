@@ -10,7 +10,7 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
+  padding: 0 80px;
   z-index: 1000;
   background: linear-gradient(
     to bottom,
@@ -89,12 +89,18 @@
     transform-origin: left;
     opacity: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
-
   }
 
   &:hover::after {
     transform: scaleX(1);
     opacity: 1;
+  }
+}
+
+@media (max-width: 1200px) {
+  //993
+  .header {
+    padding: 0 20px;
   }
 }
 

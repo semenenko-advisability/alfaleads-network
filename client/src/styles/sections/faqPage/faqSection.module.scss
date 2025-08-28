@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .faqSection {
-  margin: 181px 16px 0 16px;
+  margin-top: 104px;
 }
 
 .questionsContainer {
@@ -14,7 +14,7 @@
   align-self: flex-start;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 11px;
   z-index: 2;
 }
 
@@ -32,7 +32,7 @@
 .button,
 .activeButton {
   position: relative;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
@@ -77,26 +77,26 @@
 }
 
 .faqFooter {
-  margin: 90px 198px 0 138px;
+  margin-top: 135px;
   display: flex;
   flex-direction: row;
-  align-items: center;
-  gap: 60px;
+  align-items: flex-end;
+  gap: 109px;
 }
 
 .faqFooterText {
-  width: 586px;
-  font-size: 78px;
-  font-weight: 400;
-  line-height: 100%;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 120%;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 }
 
 .linksContainer {
+  margin-bottom: 5px;
   display: flex;
   flex-direction: row;
-  gap: 142px;
+  gap: 114px;
 }
 
 .socialWrapper {
@@ -115,6 +115,7 @@
   color: $color-text;
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  margin-bottom: 7px;
 
   &::after {
     content: "";
@@ -136,45 +137,38 @@
 
 @media (max-width: 1439px) {
   //1201
-  .faqFooter {
-    margin: 90px 20px 0 20px;
-    gap: 50px;
-  }
 }
 
 @media (max-width: 1200px) {
   //993
   .faqFooter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 50px;
-  }
-
-  .faqFooterText {
-    width: 100%;
-    text-align: center;
+    gap: 30px;
   }
 }
 
 @media (max-width: 992px) {
   //769
   .faqSection {
-    margin: 60px 16px 0 16px;
+    margin-top: 50px;
+  }
+
+  .faqFooter {
+    margin-top: 73px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 50px;
+  }
+
+  .faqFooterText {
+    width: 100%;
+    text-align: left;
   }
 
   .questionsContainer {
     display: flex;
     flex-direction: column;
-    gap: 60px;
-  }
-
-  .faqFooter {
-    margin: 73px 16px 0 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 50px;
+    gap: 58px;
   }
 
   .notFound {
@@ -201,13 +195,20 @@
   }
 
   .faqFooter {
-    margin: 73px 0 0 0;
+    margin-top: 73px;
     display: flex;
     flex-direction: column;
     gap: 33px;
   }
 
+  .activeButton {
+    font-size: 18px;
+  }
+
   .faqFooterText {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 100%;
     align-self: flex-start;
   }
 

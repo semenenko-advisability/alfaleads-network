@@ -1,13 +1,13 @@
 @use "@/styles/variables" as *;
 
-.blog {
-  margin: 0 20px 0 20px;
-}
+// .blog {
+
+// }
 
 .othersContainer {
   margin-top: 120px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(454px, 454px));
+  grid-template-columns: repeat(auto-fit, minmax(434px, auto));
   gap: 40px 20px;
 }
 
@@ -19,8 +19,17 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-.secondTitle {
+.articleDate {
   margin-top: 40px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 120%;
+  color: #9d9d9d;
+  font-family: "RFDewi", sans-serif;
+}
+
+.secondTitle {
+  margin-top: 16px;
   font-size: 28px;
   font-weight: 400;
   line-height: 120%;
@@ -37,31 +46,12 @@
   }
 }
 
-@media (max-width: 992px) {
-  //769
-
-  .secondTitle {
-    margin-top: 25px;
-    margin-bottom: 45px;
-  }
-}
-
-@media (max-width: 576px) {
-  .secondTitle {
-    font-size: 22px;
-    line-height: 120%;
-  }
-}
-
 @media (max-width: 1200px) {
   //993
 }
 
 @media (max-width: 992px) {
   //769
-  .blog {
-    margin: 0 20px 0 20px;
-  }
 
   .othersContainer {
     margin-top: 0;
@@ -76,14 +66,20 @@
     height: 100%;
     justify-self: center;
   }
+
+  .secondTitle {
+    margin-top: 25px;
+    margin-bottom: 45px;
+  }
 }
 
 @media (max-width: 768px) {
   //577
-  .blog {
-    margin: 0 16px 0 16px;
-  }
 }
 
 @media (max-width: 576px) {
+  .secondTitle {
+    font-size: 22px;
+    line-height: 120%;
+  }
 }

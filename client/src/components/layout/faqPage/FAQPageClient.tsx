@@ -5,6 +5,7 @@ import { GoUpButton } from "@/components/ui/GoUpButton";
 import { SectionName } from "@/components/ui/SectionName";
 import { useTranslations } from "next-intl";
 import styles from "@/styles/sections/faqPage/page.module.scss";
+import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 
 export function FAQPageClient() {
   const t = useTranslations();
@@ -15,10 +16,14 @@ export function FAQPageClient() {
         <div className={styles.sectionNameFAQContainer}>
           <SectionName sectionTitle={t("faq_section_title")} />
         </div>
-        <Main />
+        <LayoutWrapper>
+          <Main />
+        </LayoutWrapper>
       </>
-      <FAQSection />
-      <GoUpButton />
+      <LayoutWrapper>
+        <FAQSection />
+        <GoUpButton />
+      </LayoutWrapper>
     </>
   );
 }

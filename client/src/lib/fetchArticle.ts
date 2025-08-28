@@ -67,7 +67,6 @@ export const fetchArticleBySlug = async (
       seoDescription: item.seo_description,
       seoTags: item.seo_tags ?? "",
     };
-
     return article;
   } catch (error) {
     if (axios.isAxiosError(error) && error.response?.status === 404) {

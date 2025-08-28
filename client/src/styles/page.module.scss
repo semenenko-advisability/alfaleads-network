@@ -1,85 +1,58 @@
 @use "@/styles/variables" as *;
 
-.verticalLinesContainer,
-.verticalLinesContainerCEOHeader,
-.verticalLinesContainerCEOFooter,
-.verticalLinesContainerSEO {
-  margin: 0 auto;
-  display: flex;
-  flex-direction: row;
-  gap: 233px;
-  width: fit-content;
-}
-
-.verticalLinesContainer:nth-child(2) {
-  margin: 70px 138px 12px 0;
-  justify-self: end;
-}
-
-.verticalLinesContainerCEOHeader {
-  margin: 73px auto 0 auto;
-}
-
-.verticalLinesContainerCEOFooter {
-  margin: 22px auto 0 auto;
-}
-
-.verticalLinesContainerSEO {
-  margin: 72px auto 0 auto;
-}
+// .sectionNameAboutContainer {
+//   position: relative;
+//   top: 21px;
+// }
 
 .sectionNameWhatWeOfferContainer {
-  margin-bottom: 42px;
-}
-
-.sectionNameAboutContainer {
-  position: relative;
-  top: 21px;
+  margin-top: 120px;
+  margin-bottom: 40px;
 }
 
 .sectionNameCEOContainer {
-  margin-top: 46px;
-  margin-bottom: 71px;
+  margin-top: 78px;
+  margin-bottom: 39px;
 }
 
 .sectionNameSEOContainer {
-  margin-top: 20px;
-  margin-bottom: 58px;
+  margin-top: 70px;
+  margin-bottom: 40px;
 }
 
 .sectionNameAwardsContainer {
-  margin-top: 65px;
-  margin-bottom: 57px;
+  margin-top: 118px;
+  margin-bottom: 40px;
 }
 
 .sectionNameTestimonialsContainer {
-  margin-top: 76px;
-  margin-bottom: 44px;
+  margin-top: 108px;
+  margin-bottom: 40px;
 }
 
 .sectionNamePartnersContainer {
-  margin-top: 88px;
-  margin-bottom: 63px;
+  margin-top: 74px;
+  margin-bottom: 17px;
 }
 
 .sectionNameMeetConnectBuildContainer {
-  margin-top: 197px;
-  margin-bottom: 65px;
+  margin-top: 142px;
+  margin-bottom: 60px;
 }
 
 .sectionNameFutureEventsContainer {
-  margin-top: 161px;
-  margin-bottom: 65px;
+  margin-top: 119px;
+  margin-bottom: 60px;
 }
 
 .sectionNameMediaPartnersContainer {
-  margin-top: 78px;
-  margin-bottom: 95px;
+  margin-top: 118px;
+  margin-bottom: 100px;
 }
 
 .sectionNameWhatsNewContainer {
-  margin-top: 167px;
-  margin-bottom: 49px;
+  margin-top: 156px;
+  margin-bottom: 60px;
 }
 
 @media (max-width: 992px) {
@@ -95,7 +68,7 @@
 
   .sectionNameCEOContainer {
     margin-top: 100px;
-    margin-bottom: 60px;
+    margin-bottom: 25px;
   }
 
   .sectionNameSEOContainer {
@@ -116,27 +89,27 @@
   }
 
   .sectionNamePartnersContainer {
-    margin-top: 107px;
+    margin-top: 81px;
     margin-bottom: 60px;
   }
 
   .sectionNameMeetConnectBuildContainer {
-    margin-top: 110px;
+    margin-top: 80px;
     margin-bottom: 60px;
   }
 
   .sectionNameFutureEventsContainer {
-    margin-top: 100px;
+    margin-top: 80px;
     margin-bottom: 60px;
   }
 
   .sectionNameMediaPartnersContainer {
-    margin-top: 100px;
+    margin-top: 80px;
     margin-bottom: 70px;
   }
 
   .sectionNameWhatsNewContainer {
-    margin-top: 100px;
+    margin-top: 70px;
     margin-bottom: 60px;
   }
 }

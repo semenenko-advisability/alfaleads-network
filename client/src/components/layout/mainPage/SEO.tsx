@@ -1,5 +1,4 @@
 import { ActionButton } from "@/components/ui/ActionButton";
-import { SEOCard } from "@/components/ui/SEOCard";
 import styles from "@/styles/sections/mainPage/seo.module.scss";
 import { getTranslations } from "next-intl/server";
 
@@ -8,24 +7,52 @@ export const SEO = async () => {
 
   return (
     <section className={styles.seo}>
-      <h2 className={`${styles.seoTitle} ${styles.mobileDisabled}`}>
-        {t("seo_title")}
-      </h2>
+      <div className={`${styles.seoTitleContainer} ${styles.mobileDisabled}`}>
+        <h2 className={`${styles.seoTitle}`}>{t("seo_title")}</h2>
+
+        <ActionButton href="/affiliates" text={t("affiliates")} width="142px" />
+      </div>
 
       <div className={styles.contentContainer}>
         <div className={styles.cardsContainer}>
-          <SEOCard text={t("seo_text")} />
+          <div className={styles.seoCard}>
+            <span className={styles.dot} />
 
-          <SEOCard text={t("seo_text_2")} />
+            <h3 className={styles.text}>{t("seo_text")}</h3>
+          </div>
 
-          <SEOCard text={t("seo_text_3")} />
+          <div className={styles.seoCard}>
+            <span className={styles.dot} />
 
-          <SEOCard text={t("seo_text_4")} />
+            <h3 className={styles.text}>{t("seo_text_2")}</h3>
+          </div>
+
+          <div className={styles.seoCard}>
+            <span className={styles.dot} />
+
+            <h3 className={styles.text}>{t("seo_text_3")}</h3>
+          </div>
+
+          <div className={styles.seoCard}>
+            <span className={styles.dot} />
+
+            <h3 className={styles.text}>{t("seo_text_4")}</h3>
+          </div>
         </div>
 
-        <h2 className={`${styles.seoTitle} ${styles.desktopDisabled}`}>
-          {t("seo_title")}
-        </h2>
+        <div
+          className={`${styles.seoTitleContainer} ${styles.desktopDisabled}`}
+        >
+          <h2 className={`${styles.seoTitle}`}>{t("seo_title")}</h2>
+
+          <div className={styles.topActionButton}>
+            <ActionButton
+              href="/affiliates"
+              text={t("affiliates")}
+              width="142px"
+            />
+          </div>
+        </div>
 
         <>
           <div className={styles.videoContainer}>
