@@ -1,14 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NextConfig } from "next";
 import path from "path";
+import crypto from "crypto";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
   async headers() {
+    // Generate a unique nonce for each request
+    const nonce = crypto.randomBytes(16).toString("base64");
+
     return [
       {
         source: "/(.*)",
         headers: [
+          {
+            key: "x-csp-nonce",
+            value: nonce,
+          },
           {
             key: "Strict-Transport-Security",
             value: "max-age=31536000; includeSubDomains; preload",
@@ -28,7 +36,7 @@ const nextConfig: NextConfig = {
               `script-src 'self'${
                 process.env.NODE_ENV === "development"
                   ? " 'unsafe-eval' 'unsafe-inline'"
-                  : ""
+                  : ` 'nonce-${nonce}'`
               }`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com",

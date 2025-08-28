@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getCSPNonce } from "@/hooks/useCSPNonce";
 
 interface OrganizationStructuredDataProps {
   locale: string;
@@ -19,6 +20,7 @@ export async function OrganizationStructuredData({
   aggregateRating,
 }: OrganizationStructuredDataProps) {
   const t = await getTranslations({ locale });
+  const nonce = await getCSPNonce();
 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -67,6 +69,7 @@ export async function OrganizationStructuredData({
   return (
     <script
       type="application/ld+json"
+      nonce={nonce}
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(structuredData),
       }}

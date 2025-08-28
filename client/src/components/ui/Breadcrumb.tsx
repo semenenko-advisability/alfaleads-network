@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getCSPNonce } from "@/hooks/useCSPNonce";
 
 interface BreadcrumbItem {
   name: string;
@@ -13,6 +14,7 @@ interface BreadcrumbProps {
 
 export async function Breadcrumb({ locale, items }: BreadcrumbProps) {
   const t = await getTranslations({ locale });
+  const nonce = await getCSPNonce();
 
   const breadcrumbData = {
     "@context": "https://schema.org",
@@ -28,6 +30,7 @@ export async function Breadcrumb({ locale, items }: BreadcrumbProps) {
   return (
     <script
       type="application/ld+json"
+      nonce={nonce}
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(breadcrumbData),
       }}
