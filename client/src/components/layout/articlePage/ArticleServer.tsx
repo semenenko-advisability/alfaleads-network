@@ -25,6 +25,11 @@ export async function ArticleServer({ slug, locale }: ArticleServerProps) {
 
     return (
       <section className={styles.article}>
+        <div className={styles.shareContainer}>
+          <p className={styles.createdAt}>{locale === "en" ? en : ru}</p>
+          <SocialMediaButton variant="share" />
+        </div>
+
         <div className={styles.onlyDesktopReadMoreButton}>
           <ReadMoreButton text={t("more_news")} />
         </div>

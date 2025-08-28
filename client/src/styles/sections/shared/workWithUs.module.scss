@@ -22,6 +22,12 @@
   grid-column: 1/2;
 }
 
+@media (min-width: 1600px) {
+  .cardsContainer {
+    margin-left: 235px;
+  }
+}
+
 @media (max-width: 1439px) {
   //1201
 

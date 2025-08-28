@@ -55,6 +55,12 @@
   align-self: flex-end;
 }
 
+@media (min-width: 1600px) {
+  .readyTextContainer {
+    margin-top: 237px;
+  }
+}
+
 .actionText {
   font-size: 28px;
   font-weight: 400;

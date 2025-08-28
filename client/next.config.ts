@@ -4,6 +4,48 @@ import path from "path";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              `script-src 'self'${
+                process.env.NODE_ENV === "development"
+                  ? " 'unsafe-eval' 'unsafe-inline'"
+                  : ""
+              }`,
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com",
+              "font-src 'self' data:",
+              "connect-src 'self' https://ingenious-birthday-f607c6cbd8.strapiapp.com https://dev-automation.alfaprojects.net https://api.hsforms.com",
+              "media-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self'",
+              "frame-ancestors 'self'",
+              "upgrade-insecure-requests",
+            ].join("; "),
+          },
+        ],
+      },
+    ];
+  },
   images: {
     domains: ["localhost"],
     remotePatterns: [
