@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { NavButton } from "@/components/ui/NavButton";
 import { useDocumentLink } from "@/hooks/useDocumentLink";
@@ -16,7 +16,7 @@ export const FooterDesktop = () => {
   return (
     <div className={styles.footerDesktop}>
       <div>
-        <Link href={`/${locale}`}>
+        <Link href="/">
           <Image
             src="/icons/logo.svg"
             alt="Alfaleads Network"

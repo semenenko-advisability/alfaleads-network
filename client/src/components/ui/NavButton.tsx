@@ -3,9 +3,8 @@ import { cookiesModalStore } from "@/store/cookiesModal";
 import { navMenuStore } from "@/store/navMenuStore";
 import styles from "@/styles/ui/navButton.module.scss";
 import { observer } from "mobx-react-lite";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import React from "react";
-import { useLocale } from "next-intl";
 
 interface NavButtonProps {
   text: string;
@@ -19,22 +18,18 @@ export const NavButton = observer(
   ({ text, position, dark, link, manageCookies }: NavButtonProps) => {
     const isNavMenuOpen = navMenuStore.isOpen;
 
-    const locale = useLocale();
-
     const getLocalizedHref = (href: string) => {
       if (
         href.startsWith("http") ||
         href.startsWith("mailto:") ||
         href.includes(".pdf") ||
         href.includes(".docx") ||
-        href.includes("/documents/") ||
-        href.startsWith(`/${locale}`)
+        href.includes("/documents/")
       ) {
         return href;
       }
 
-      const normalizedHref = href.startsWith("/") ? href : `/${href}`;
-      return `/${locale}${normalizedHref}`;
+      return href.startsWith("/") ? href : `/${href}`;
     };
 
     const handleLinkClick = () => {

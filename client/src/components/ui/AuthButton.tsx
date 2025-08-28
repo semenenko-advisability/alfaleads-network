@@ -2,8 +2,7 @@
 import { useState } from "react";
 import styles from "@/styles/ui/authButton.module.scss";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { stepStore } from "@/store/stepStore";
 import { observer } from "mobx-react-lite";
 
@@ -15,18 +14,14 @@ export const AuthButton = observer(({ text }: AuthButtonProps) => {
   const t = useTranslations("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const locale = useLocale();
-
-  const getHref = (path: string) => `/${locale}${path}`;
-
   const handleClickAffiliatesForm = () => {
     stepStore.setCurrentStep(1);
-    return getHref("/affiliates/form");
+    return "/affiliates/form";
   };
 
   const handleClickAdvertisersForm = () => {
     stepStore.setCurrentStep(1);
-    return getHref("/advertisers/form");
+    return "/advertisers/form";
   };
 
   return (

@@ -2,9 +2,7 @@
 import Image from "next/image";
 import styles from "@/styles/ui/languageSwitcher.module.scss";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
-import Cookies from "js-cookie";
-import Link from "next/link";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 
 interface LanguageSwitcherProps {
@@ -16,15 +14,10 @@ export const LanguageSwitcher = ({ nextLocale }: LanguageSwitcherProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const currentLocale = useLocale();
+  const router = useRouter();
 
-  const getLocalizedPath = (locale: string) => {
-    return pathname.startsWith(`/${currentLocale}`)
-      ? `/${locale}${pathname.substring(`/${currentLocale}`.length)}`
-      : `/${locale}${pathname}`;
-  };
-
-  const handleLanguageChange = (locale: string) => {
-    Cookies.set("NEXT_LOCALE", locale, { path: "/" });
+  const handleLanguageChange = (locale: "en" | "ru") => {
+    router.replace(pathname, { locale });
     setIsMenuOpen(false);
     setHover(false);
   };
@@ -70,26 +63,22 @@ export const LanguageSwitcher = ({ nextLocale }: LanguageSwitcherProps) => {
       </button>
       {isMenuOpen && (
         <div className={styles.dropdownMenu}>
-          <Link href={getLocalizedPath("en")}>
-            <button
-              className={`${styles.dropdownButton} ${
-                currentLocale === "en" ? styles.active : ""
-              }`}
-              onClick={() => handleLanguageChange("en")}
-            >
-              EN
-            </button>
-          </Link>
-          <Link href={getLocalizedPath("ru")}>
-            <button
-              className={`${styles.dropdownButton} ${
-                currentLocale === "ru" ? styles.active : ""
-              }`}
-              onClick={() => handleLanguageChange("ru")}
-            >
-              RU
-            </button>
-          </Link>
+          <button
+            className={`${styles.dropdownButton} ${
+              currentLocale === "en" ? styles.active : ""
+            }`}
+            onClick={() => handleLanguageChange("en")}
+          >
+            EN
+          </button>
+          <button
+            className={`${styles.dropdownButton} ${
+              currentLocale === "ru" ? styles.active : ""
+            }`}
+            onClick={() => handleLanguageChange("ru")}
+          >
+            RU
+          </button>
         </div>
       )}
     </div>

@@ -4,8 +4,7 @@ import styles from "@/styles/ui/registerNavButton.module.scss";
 import { useTranslations } from "next-intl";
 import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
-import Link from "next/link";
-import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 interface RegisterNavButtonProps {
   text: string;
@@ -17,13 +16,6 @@ export const RegisterNavButton = observer(
   ({ text, position, dark }: RegisterNavButtonProps) => {
     const t = useTranslations("");
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    const locale = useLocale();
-
-    const prefixLocale = (path: string) => {
-      if (path.startsWith(`/${locale}`)) return path;
-      return `/${locale}${path.startsWith("/") ? "" : "/"}${path}`;
-    };
 
     const isNavMenuOpen = navMenuStore.isOpen;
 
@@ -47,7 +39,7 @@ export const RegisterNavButton = observer(
 
         {isMenuOpen && (
           <div className={styles.dropdownMenu}>
-            <Link href={prefixLocale("/affiliates/form")}>
+            <Link href="/affiliates/form">
               <button
                 className={styles.dropdownButton}
                 onClick={handleLinkClick}
@@ -55,7 +47,7 @@ export const RegisterNavButton = observer(
                 {t("nav_menu_affiliates")}
               </button>
             </Link>
-            <Link href={prefixLocale("/advertisers/form")}>
+            <Link href="/advertisers/form">
               <button
                 className={styles.dropdownButton}
                 onClick={handleLinkClick}

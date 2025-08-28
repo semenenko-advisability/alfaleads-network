@@ -1,8 +1,7 @@
 "use client";
 import styles from "@/styles/ui/actionButton.module.scss";
 import clsx from "clsx";
-import Link from "next/link";
-import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { stepStore } from "@/store/stepStore";
 import { observer } from "mobx-react-lite";
 
@@ -15,16 +14,9 @@ interface ActionButtonProps {
 
 export const ActionButton = observer(
   ({ text, secondaryColor, width, href }: ActionButtonProps) => {
-    const locale = useLocale();
-
-    const localizedHref =
-      href.startsWith("/") && !href.startsWith(`/${locale}`)
-        ? `/${locale}${href}`
-        : href;
-
     const handleClick = () => {
       stepStore.setCurrentStep(1);
-      return localizedHref;
+      return href;
     };
 
     return (

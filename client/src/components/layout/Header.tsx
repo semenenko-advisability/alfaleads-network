@@ -5,26 +5,26 @@ import { AuthButton } from "../ui/AuthButton";
 import { Burger } from "../ui/Burger";
 import Image from "next/image";
 import { NavMenu } from "./NavMenu";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
 
 export const Header = observer(() => {
   const t = useTranslations("");
   const pathname = usePathname();
+  const currentLocale = useLocale();
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
   const isNavMenuOpen = navMenuStore.isOpen;
 
-  const currentLocale = pathname.split("/")[1] || "en";
   const nextLocale = currentLocale === "en" ? "ru" : "en";
   const isFormPage = pathname.includes("/form");
-  const welcomePage = currentLocale === "ru" ? "/ru" : "/";
+  const welcomePage = "/";
 
   const handleScroll = useCallback(() => {
     if (isNavMenuOpen) {
