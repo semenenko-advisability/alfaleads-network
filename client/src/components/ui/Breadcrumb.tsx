@@ -31,6 +31,7 @@ export async function Breadcrumb({ locale, items }: BreadcrumbProps) {
     <script
       type="application/ld+json"
       nonce={nonce}
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(breadcrumbData),
       }}

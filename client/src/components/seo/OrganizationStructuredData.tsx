@@ -70,6 +70,7 @@ export async function OrganizationStructuredData({
     <script
       type="application/ld+json"
       nonce={nonce}
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(structuredData),
       }}
