@@ -181,6 +181,7 @@
     position: absolute;
     top: 606px;
     height: 100%;
+    width: 348px;
   }
 
   .callToActionContainer {
@@ -241,8 +242,7 @@
   .mobile_actionButtonsContainer {
     position: absolute;
     top: 75%;
-    width: 100%;
-    max-width: 348px;
+    width: calc(100% - 32px);
   }
 
   .statisticsBannersContainer {
