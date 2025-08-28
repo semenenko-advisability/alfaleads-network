@@ -59,8 +59,6 @@ export const Main = ({
         }`}
         style={{
           position: pathname.includes("/blog") ? "inherit" : "absolute",
-          top: pathname.includes("/blog") ? "0" : "220px",
-          left: pathname.includes("/blog") ? "0" : "80px",
         }}
       >
         <div className={styles.contentContainer}>

@@ -135,7 +135,7 @@
   .affiliatesPage {
     position: absolute;
     top: 180px;
-    left: 0;
+    left: 20px;
     margin: 0;
   }
 
@@ -180,7 +180,7 @@
   .affiliatesPage {
     position: absolute;
     top: 180px;
-    left: 0;
+    left: 20px;
     margin: 0;
   }
 
@@ -217,7 +217,7 @@
 
 @media (max-width: 576px) {
   .title {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .actionTextContainer {
@@ -236,6 +236,7 @@
   }
 
   .affiliatesPage {
+    left: 16px;
     height: calc(100vh - 180px);
   }
 
@@ -251,7 +252,7 @@
 
   .readyToJoinContainer {
     margin-top: auto;
-    margin-bottom: 50px;
+    margin-bottom: 200px;
   }
 
   .actionTextContainer {
