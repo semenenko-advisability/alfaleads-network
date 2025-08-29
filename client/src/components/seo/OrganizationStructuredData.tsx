@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getCSPNonce } from "@/hooks/useCSPNonce";
+import Script from "next/script";
 
 interface OrganizationStructuredDataProps {
   locale: string;
@@ -67,10 +68,11 @@ export async function OrganizationStructuredData({
   };
 
   return (
-    <script
+    <Script
+      id="organization-structured-data"
       type="application/ld+json"
       nonce={nonce}
-      suppressHydrationWarning
+      strategy="afterInteractive"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(structuredData),
       }}

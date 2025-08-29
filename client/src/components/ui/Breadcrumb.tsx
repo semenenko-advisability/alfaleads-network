@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getCSPNonce } from "@/hooks/useCSPNonce";
+import Script from "next/script";
 
 interface BreadcrumbItem {
   name: string;
@@ -28,10 +29,11 @@ export async function Breadcrumb({ locale, items }: BreadcrumbProps) {
   };
 
   return (
-    <script
+    <Script
+      id="breadcrumb-structured-data"
       type="application/ld+json"
       nonce={nonce}
-      suppressHydrationWarning
+      strategy="afterInteractive"
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(breadcrumbData),
       }}
