@@ -1,7 +1,7 @@
 @use "@/styles/variables" as *;
 
 .offerBunner {
-  width: 308px;
+  width: 260px;
   height: auto;
 }
 
@@ -35,9 +35,6 @@
 
 @media (max-width: 1200px) {
   //993
-  .offerBunner {
-    width: 282px;
-  }
 
   .title {
     font-size: 21px;
