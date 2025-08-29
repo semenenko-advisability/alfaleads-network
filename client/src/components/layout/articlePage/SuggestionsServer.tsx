@@ -29,7 +29,11 @@ export async function SuggestionsServer({
     }
 
     return (
-      <section className={styles.suggestions}>
+      <section
+        className={`${styles.suggestions} ${
+          suggestions.length < 3 ? styles.lessThanThree : styles.moreThanThree
+        }`}
+      >
         {suggestions.map((article) => (
           <Link
             key={article.slug}

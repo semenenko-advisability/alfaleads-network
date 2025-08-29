@@ -7,6 +7,11 @@
   height: 324px !important;
 }
 
+.image {
+  object-fit: cover;
+  border-radius: 5px;
+}
+
 @media (max-width: 1439px) {
   //1201
 
@@ -18,7 +23,11 @@
 @media (max-width: 768px) {
   //577
   .meetConnectBuild {
-    padding: 0;
+    padding: 0 16px;
+  }
+
+  .image {
+    object-position: top center;
   }
 
   .swiperSlide {

@@ -26,7 +26,11 @@ export async function BlogServer({ locale }: BlogServerProps) {
         <h2 className="sr-only">Blog Articles</h2>
         <ArticlesHeaderServer locale={locale} latest={latest} second={second} />
 
-        <div className={styles.othersContainer}>
+        <div
+          className={`${styles.othersContainer} ${
+            others.length < 3 ? styles.lessThanThree : styles.moreThanThree
+          }`}
+        >
           {others.map((article) => (
             <Link
               key={article.slug}

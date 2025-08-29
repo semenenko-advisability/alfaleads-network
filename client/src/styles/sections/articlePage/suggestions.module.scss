@@ -3,13 +3,19 @@
 .suggestions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(406px, auto));
-  justify-content: left;
   gap: 40px 32px;
+}
+
+.lessThanThree {
+  justify-content: left;
+}
+
+.moreThanThree {
+  justify-content: space-between;
 }
 
 .articleLink {
   width: 100%;
-  max-width: 406px;
   text-decoration: none;
   height: auto;
 }
@@ -34,6 +40,15 @@
 
 @media (max-width: 1439px) {
   //1201
+  .suggestions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, auto));
+    gap: 40px 32px;
+  }
+
+  // .articleLink {
+  //   max-width: 300px;
+  // }
 }
 
 @media (max-width: 1200px) {

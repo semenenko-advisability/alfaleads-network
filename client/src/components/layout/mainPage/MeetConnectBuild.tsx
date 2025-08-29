@@ -35,7 +35,7 @@ export const MeetConnectBuild = () => {
             <Image
               src={image.src}
               alt={image.alt}
-              style={{ objectFit: "cover", borderRadius: "5px" }}
+              className={styles.image}
               fill
               sizes="(max-width: 768px) 328px, 328px"
               unoptimized
