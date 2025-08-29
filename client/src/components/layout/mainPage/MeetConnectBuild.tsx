@@ -19,7 +19,7 @@ export const MeetConnectBuild = () => {
     <section className={styles.meetConnectBuild}>
       <Swiper
         slidesPerView={"auto"}
-        spaceBetween={20}
+        spaceBetween={30}
         loop={true}
         modules={[Autoplay]}
         autoplay={{
