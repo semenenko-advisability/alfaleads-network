@@ -108,7 +108,7 @@ export const TestimonialsClient = ({
             isMobile768
               ? 1
               : isMobile
-              ? 1.2
+              ? 1
               : isTablet
               ? 2
               : isLargeDesktop

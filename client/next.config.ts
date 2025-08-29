@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com",
               "font-src 'self' data:",
-              "connect-src 'self' https://ingenious-birthday-f607c6cbd8.strapiapp.com https://dev-automation.alfaprojects.net https://api.hsforms.com",
+              "connect-src 'self' https://ingenious-birthday-f607c6cbd8.strapiapp.com https://dev-automation.alfaprojects.net https://api.hsforms.com https://staff.alfaleads.tech",
               "media-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com",
               "object-src 'none'",
               "base-uri 'self'",
