@@ -12,6 +12,7 @@ import { LogoEn } from "./LogoEn";
 export const Main = async () => {
   const t = await getTranslations();
   const locale = await getLocale();
+
   return (
     <section>
       <div className={styles.bgVideoContainer}>

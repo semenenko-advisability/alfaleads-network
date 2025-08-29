@@ -32,6 +32,14 @@ export const useCookieConsent = () => {
     localStorage.setItem("cookieChoice", "accepted");
     localStorage.setItem("cookieTimestamp", timestamp);
     setCookieConsent("accepted");
+
+    // Включаем Google Analytics при согласии
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag("consent", "update", {
+        analytics_storage: "granted",
+        ad_storage: "granted",
+      });
+    }
   };
 
   const declineCookies = () => {
@@ -39,6 +47,14 @@ export const useCookieConsent = () => {
     localStorage.setItem("cookieChoice", "declined");
     localStorage.setItem("cookieTimestamp", timestamp);
     setCookieConsent("declined");
+
+    // Отключаем Google Analytics при отказе
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag("consent", "update", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+      });
+    }
   };
 
   const resetCookieChoice = () => {

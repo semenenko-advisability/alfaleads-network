@@ -30,17 +30,27 @@ export const CookieCard = observer(() => {
     acceptCookies();
     toggleModal(false);
 
-    // Можно добавить логику для включения аналитики
-    // Example: gtag('consent', 'update', { analytics_storage: 'granted' });
-    console.log("Cookies accepted - analytics can be enabled");
+    // enable analytics
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag("consent", "update", {
+        analytics_storage: "granted",
+        ad_storage: "granted",
+      });
+    }
+    console.log("Cookies accepted - analytics enabled");
   };
 
   const handleDecline = () => {
     declineCookies();
     toggleModal(false);
 
-    // Логика для отключения аналитики
-    // Example: gtag('consent', 'update', { analytics_storage: 'denied' });
+    // disable analytics
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag("consent", "update", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+      });
+    }
     console.log("Cookies declined - analytics disabled");
   };
 

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieCard } from "@/components/ui/CookieCard";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { routing } from "@/i18n/routing";
 import "@/styles/global.scss";
 import { ClientProviders } from "../providers/ClientProviders";
@@ -28,6 +29,7 @@ export default async function RootLayout(props: {
         <link rel="manifest" href="/favicons/site.webmanifest" />
       </head>
       <body>
+        <GoogleAnalytics />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ClientProviders>
             <Header />
@@ -41,4 +43,3 @@ export default async function RootLayout(props: {
     </html>
   );
 }
-
