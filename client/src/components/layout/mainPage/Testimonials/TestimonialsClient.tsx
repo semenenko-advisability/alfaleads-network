@@ -65,7 +65,6 @@ export const TestimonialsClient = ({
     ...testimonials,
     ...testimonials,
   ];
-  console.log(testimonialsDuplicated);
 
   return (
     <section className={styles.testimonials}>

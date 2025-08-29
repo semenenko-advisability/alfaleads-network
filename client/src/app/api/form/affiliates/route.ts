@@ -48,6 +48,21 @@ async function uploadDocument(doc: File): Promise<string> {
     return fullUrl;
   } catch (error) {
     console.error("Error in uploadDocument:", error);
+
+    // Log detailed error information for document uploads
+    if (axios.isAxiosError(error)) {
+      console.error("Document upload error details:", {
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        data: error.response?.data,
+        message: error.message,
+        config: {
+          url: error.config?.url,
+          method: error.config?.method,
+        },
+      });
+    }
+
     throw error;
   }
 }
@@ -69,23 +84,37 @@ async function sendToAffise(payload: any) {
       }
     );
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response?.status === 429) {
-      console.warn("Rate limit hit, retrying in 2000ms...");
-      await new Promise((res) => setTimeout(res, 2000));
-      return axios.post(
-        `${affiseUrl}/api/alfaleads/affiliate/register`,
-        payload,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            Authorization: `Bearer ${affiseToken}`,
-            "x-alfa-secret": `${xAlfaSecret}`,
-            Origin: `${originUrl}`,
-          },
-          timeout: 30000,
-        }
-      );
+    if (axios.isAxiosError(err)) {
+      console.error("Affise API error details:", {
+        status: err.response?.status,
+        statusText: err.response?.statusText,
+        data: err.response?.data,
+        headers: err.response?.headers,
+        config: {
+          url: err.config?.url,
+          method: err.config?.method,
+          headers: err.config?.headers,
+        },
+      });
+
+      if (err.response?.status === 429) {
+        console.warn("Rate limit hit, retrying in 2000ms...");
+        await new Promise((res) => setTimeout(res, 2000));
+        return axios.post(
+          `${affiseUrl}/api/alfaleads/affiliate/register`,
+          payload,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+              Authorization: `Bearer ${affiseToken}`,
+              "x-alfa-secret": `${xAlfaSecret}`,
+              Origin: `${originUrl}`,
+            },
+            timeout: 30000,
+          }
+        );
+      }
     }
     throw err;
   }
@@ -93,6 +122,17 @@ async function sendToAffise(payload: any) {
 
 export async function POST(request: Request) {
   try {
+    console.log("Environment variables check:", {
+      affiseUrl: !!affiseUrl,
+      affiseToken: !!affiseToken,
+      xAlfaSecret: !!xAlfaSecret,
+      originUrl: !!originUrl,
+      affiseUrlLength: affiseUrl?.length || 0,
+      affiseTokenLength: affiseToken?.length || 0,
+      xAlfaSecretLength: xAlfaSecret?.length || 0,
+      originUrlValue: originUrl,
+    });
+
     if (!affiseUrl || !affiseToken || !xAlfaSecret) {
       return NextResponse.json(
         { error: "AFFISE credentials are not set in environment variables" },
@@ -218,6 +258,67 @@ export async function POST(request: Request) {
     return NextResponse.json(affiseResponse.data);
   } catch (error) {
     console.error("Error in affiliate POST:", error);
-    return NextResponse.json({ error: String(error) }, { status: 500 });
+
+    // Handle Axios errors specifically
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status;
+      const statusText = error.response?.statusText;
+      const errorData = error.response?.data;
+
+      console.error("Detailed error info:", {
+        status,
+        statusText,
+        errorData,
+        message: error.message,
+        code: error.code,
+      });
+
+      // Return appropriate error based on the underlying issue
+      if (status === 403) {
+        return NextResponse.json(
+          {
+            error:
+              "Authentication failed with Affise API. Please check credentials.",
+            details: errorData || error.message,
+          },
+          { status: 403 }
+        );
+      } else if (status === 400) {
+        return NextResponse.json(
+          {
+            error: "Invalid request data sent to Affise API.",
+            details: errorData || error.message,
+          },
+          { status: 400 }
+        );
+      } else if (status && status >= 500) {
+        return NextResponse.json(
+          {
+            error: "Affise API server error. Please try again later.",
+            details: errorData || error.message,
+          },
+          { status: 502 }
+        );
+      } else {
+        return NextResponse.json(
+          {
+            error: `Affise API error: ${status || "Unknown"} ${
+              statusText || ""
+            }`,
+            details: errorData || error.message,
+          },
+          { status: status || 500 }
+        );
+      }
+    }
+
+    // Handle other types of errors
+    return NextResponse.json(
+      {
+        error: "Internal server error",
+        details: error instanceof Error ? error.message : String(error),
+      },
+      { status: 500 }
+    );
   }
 }
