@@ -26,6 +26,7 @@
   align-items: center;
   gap: 10px;
   transition: all 0.3s ease-out;
+  width: 298px;
 
   &:focus-within {
     border: 1px solid $color-button-hover-border;
@@ -41,7 +42,6 @@
   border: none;
   font-size: 14px;
   line-height: 100%;
-  width: calc(298px - 12px - 24px);
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
