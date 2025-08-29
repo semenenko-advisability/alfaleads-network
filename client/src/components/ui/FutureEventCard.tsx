@@ -124,7 +124,10 @@ export const FutureEventCard = ({
             <span> {second}</span>
           ))}
       </h2>
-      <p className={styles.eventDate}>
+      <p
+        className={styles.eventDate}
+        style={{ color: bg_image ? "#fff" : "#9d9d9d" }}
+      >
         {formatEventDateRange(event_start, event_end, locale)}
       </p>
     </div>

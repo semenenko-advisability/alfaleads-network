@@ -2,12 +2,14 @@
 
 .suggestions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(430px, auto));
-  gap: 40px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(406px, auto));
+  justify-content: left;
+  gap: 40px 32px;
 }
 
 .articleLink {
   width: 100%;
+  max-width: 406px;
   text-decoration: none;
   height: auto;
 }

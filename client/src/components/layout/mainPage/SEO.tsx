@@ -8,7 +8,10 @@ export const SEO = async () => {
   return (
     <section className={styles.seo}>
       <div className={`${styles.seoTitleContainer} ${styles.mobileDisabled}`}>
-        <h2 className={`${styles.seoTitle}`}>{t("seo_title")}</h2>
+        <h2 className={`${styles.seoTitle}`}>
+          <span>{t("seo_title_2")}</span>
+          <span style={{ display: "block" }}>{t("seo_title_3")}</span>
+        </h2>
 
         <ActionButton href="/affiliates" text={t("affiliates")} width="142px" />
       </div>

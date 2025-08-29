@@ -41,13 +41,13 @@
   border: none;
   font-size: 14px;
   line-height: 100%;
-  width: 298px;
+  width: calc(298px - 12px - 24px);
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
   color: $color-text;
 
   &::placeholder {
-    color: #7e7e7e;
+    color: #9d9d9d;
   }
 
   &:focus {

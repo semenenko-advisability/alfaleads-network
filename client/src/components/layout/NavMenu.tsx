@@ -10,7 +10,7 @@ import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect } from "react";
 
 export const NavMenu = observer(() => {
   const t = useTranslations("");
@@ -20,36 +20,16 @@ export const NavMenu = observer(() => {
 
   const isNavMenuOpen = navMenuStore.isOpen;
 
-  const scrollYRef = useRef(0);
-
   useLayoutEffect(() => {
     if (isNavMenuOpen) {
-      scrollYRef.current = window.scrollY;
-
+      // Only prevent scrolling without fixing body position
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollYRef.current}px`;
-      document.body.style.width = "100%";
 
       return () => {
-        const html = document.documentElement;
-
-        // Temporarily disable smooth scrolling so the page jumps instantly back
-        const previousScrollBehavior = html.style.scrollBehavior;
-        html.style.scrollBehavior = "auto";
-
-        html.style.overflow = "";
+        // Restore scrolling when menu closes
+        document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
-        document.body.style.position = "";
-        document.body.style.width = "";
-        document.body.style.top = "";
-
-        // Restore scroll position AFTER resetting styles so that scroll takes effect
-        window.scrollTo(0, scrollYRef.current);
-
-        // Restore previous scroll-behavior value (if any)
-        html.style.scrollBehavior = previousScrollBehavior;
       };
     }
   }, [isNavMenuOpen]);
@@ -78,17 +58,17 @@ export const NavMenu = observer(() => {
 
       <motion.nav
         className={styles.navMenuWrapper}
-        initial={{ opacity: 0, y: -20, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -20, scale: 0.95 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
       >
         <div className={styles.navMenu}>
           <motion.div
             className={styles.mobile_navMenuHeader}
-            initial={{ opacity: 0, y: 5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 5 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut", delay: 0.15 }}
           >
             <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />

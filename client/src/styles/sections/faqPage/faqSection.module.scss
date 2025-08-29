@@ -6,8 +6,8 @@
 
 .questionsContainer {
   display: grid;
-  grid-template-columns: 30% 1fr;
-  column-gap: 50px;
+  grid-template-columns: 26% 1fr;
+  column-gap: 20px;
 }
 
 .titlesContainer {
@@ -37,7 +37,7 @@
   line-height: 100%;
   font-family: "RFDewi", sans-serif;
   width: fit-content;
-  color: #7e7e7e;
+  color: #9d9d9d;
   text-align: left;
   background-color: transparent;
   border: none;

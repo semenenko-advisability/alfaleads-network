@@ -67,7 +67,7 @@ export const FutureEventsClient = ({
       <h2 className="visually-hidden">{t("future_events_title")}</h2>
       <Swiper
         slidesPerView={"auto"}
-        spaceBetween={35}
+        spaceBetween={50}
         allowTouchMove={true}
         onSlideChange={handleSlideChange}
         loop={true}

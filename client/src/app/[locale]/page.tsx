@@ -155,9 +155,7 @@ export default async function Home({
           <div className={styles.sectionNameMeetConnectBuildContainer}>
             <SectionName sectionTitle={t("meet_connect_build_section_title")} />
           </div>
-          <LayoutWrapper>
-            <MeetConnectBuild />
-          </LayoutWrapper>
+          <MeetConnectBuild />
         </>
 
         <>

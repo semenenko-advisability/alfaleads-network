@@ -13,8 +13,7 @@
   line-height: 100%;
   font-weight: 400;
   font-family: "RFDewi", sans-serif;
-  color: $color-text;
-  opacity: 50%;
+  color: #9d9d9d;
 }
 
 .aboutButtonsContainer {
@@ -65,10 +64,17 @@
 
 .actionButtonsContainer {
   display: flex;
-  margin-right: 113px;
   flex-direction: row;
   gap: 20px;
   align-items: flex-end;
+}
+
+.RUtranslatedText {
+  margin-right: 129px;
+}
+
+.ENtranslatedText {
+  margin-right: 192px;
 }
 
 .sourcesTitle {
@@ -101,6 +107,14 @@
 
 @media (max-width: 1439px) {
   //1201
+
+  .RUtranslatedText {
+    margin-right: 55px;
+  }
+
+  .ENtranslatedText {
+    margin-right: 117px;
+  }
 
   .aboutText {
     width: 97%;

@@ -1,14 +1,15 @@
-import { ActionButton } from "@/components/ui/ActionButton";
 import React from "react";
+import { ActionButton } from "@/components/ui/ActionButton";
 import { PoweredByButton } from "../../ui/PoweredByButton";
-import { getTranslations } from "next-intl/server";
-import styles from "@/styles/sections/mainPage/about.module.scss";
+import { getLocale, getTranslations } from "next-intl/server";
 import { SOURCES_WE_WORK_WITH } from "@/constants/sourcesWeWorkWith";
 import Marquee from "react-fast-marquee";
 import { SouceWeWorkWith } from "@/components/ui/SouceWeWorkWith";
+import styles from "@/styles/sections/mainPage/about.module.scss";
 
 export const About = async () => {
   const t = await getTranslations();
+  const locale = await getLocale();
 
   const repeat = 3;
   const sources = Array.from(
@@ -20,7 +21,11 @@ export const About = async () => {
     <section className={styles.about}>
       <div className={styles.aboutButtonsContainer}>
         <PoweredByButton />
-        <div className={styles.actionButtonsContainer}>
+        <div
+          className={`${styles.actionButtonsContainer} ${
+            locale === "ru" ? styles.RUtranslatedText : styles.ENtranslatedText
+          }`}
+        >
           <ActionButton href="/affiliates" text={t("affiliates")} />
           <ActionButton
             href="/advertisers"
@@ -39,7 +44,7 @@ export const About = async () => {
 
       <div className={styles.sourcesContainer}>
         <Marquee
-          speed={40}
+          speed={60}
           gradient={false}
           pauseOnHover={false}
           className={styles.sourcesMarquee}
