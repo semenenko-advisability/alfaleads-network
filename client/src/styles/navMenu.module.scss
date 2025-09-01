@@ -10,8 +10,8 @@
 
 .navMenuWrapper {
   position: fixed;
-  top: 43px;
-  right: 15px;
+  top: 24px;
+  right: 60px;
   width: 700px;
   height: 550px;
   padding: 0;
@@ -64,6 +64,14 @@
   display: block;
 }
 
+@media (max-width: 1200px) {
+  //993
+  .navMenuWrapper {
+    top: 24px;
+    right: 0;
+  }
+}
+
 @media (max-width: 992px) {
   //769
   .navMenuWrapper {
@@ -80,7 +88,7 @@
   .navMenu {
     height: 100vh;
     border-radius: 0;
-    padding: 15px 17px 20px 17px;
+    padding: 15px 20px 20px 20px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -89,7 +97,6 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     -ms-overflow-style: none;
-
     &::-webkit-scrollbar {
       display: none;
     }
@@ -98,6 +105,7 @@
   .mobile_navMenuHeader {
     display: block;
     flex-shrink: 0;
+    margin-top: 20px;
     margin-bottom: 20px;
   }
 
@@ -126,8 +134,8 @@
   .mobile_burgerContainer {
     display: block;
     position: absolute;
-    top: 32px;
-    right: 16px;
+    top: 44px;
+    right: 20px;
     z-index: 10001;
   }
 }
@@ -144,6 +152,15 @@
 
   .mobile_navButtonsContainer {
     margin-top: 40px;
+  }
+
+  .mobile_burgerContainer {
+    top: 24px;
+    right: 16px;
+  }
+
+  .mobile_navMenuHeader {
+    margin-top: 0;
   }
 
   .socialButtonsContainer {
