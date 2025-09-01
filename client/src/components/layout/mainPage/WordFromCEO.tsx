@@ -8,7 +8,7 @@ import {
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { ProgressDots } from "@/components/ui/ProgressDots";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Controller, Autoplay } from "swiper/modules";
@@ -17,6 +17,7 @@ import styles from "@/styles/sections/mainPage/wordFromCEO.module.scss";
 
 export const WordFromCEO = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
   const isMobile = useMediaQuery("(max-width: 768px)");
   const t = useTranslations();
 
@@ -26,6 +27,21 @@ export const WordFromCEO = () => {
   const handleSlideChange = (swiper: SwiperType) => {
     const realIndex = swiper.realIndex;
     setActiveIndex(realIndex);
+  };
+
+  const handleDotClick = (index: number) => {
+    if (isMobile) {
+      if (swiperTop) {
+        swiperTop.slideToLoop(index);
+      }
+      if (swiperBottom) {
+        swiperBottom.slideToLoop(index);
+      }
+    } else {
+      if (swiperRef.current) {
+        swiperRef.current.slideToLoop(index);
+      }
+    }
   };
 
   return (
@@ -63,7 +79,11 @@ export const WordFromCEO = () => {
           </Swiper>
 
           <div className={styles.progressDotsMobile}>
-            <ProgressDots length={2} active={activeIndex} />
+            <ProgressDots
+              length={2}
+              active={activeIndex}
+              onDotClick={handleDotClick}
+            />
           </div>
 
           <Swiper
@@ -122,6 +142,9 @@ export const WordFromCEO = () => {
             allowTouchMove={true}
             touchRatio={2}
             threshold={10}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
             onSlideChange={(s) => setActiveIndex(s.realIndex)}
             autoplay={{
               delay: 5000,
@@ -170,7 +193,11 @@ export const WordFromCEO = () => {
           </Swiper>
 
           <div className={styles.progressDotsContainer}>
-            <ProgressDots length={2} active={activeIndex} />
+            <ProgressDots
+              length={2}
+              active={activeIndex}
+              onDotClick={handleDotClick}
+            />
           </div>
         </>
       )}

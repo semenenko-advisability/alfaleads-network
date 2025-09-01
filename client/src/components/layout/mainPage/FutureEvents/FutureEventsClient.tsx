@@ -4,7 +4,7 @@ import { ProgressDots } from "@/components/ui/ProgressDots";
 import { fetchFutureEvents } from "@/lib/fetchFutureEvents";
 import styles from "@/styles/sections/mainPage/futureEvents.module.scss";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useTranslations, useLocale } from "next-intl";
 import { FutureEventTypes } from "@/types/FutureEventTypes";
@@ -22,6 +22,7 @@ export const FutureEventsClient = ({
   const t = useTranslations();
   const locale = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
+  const swiperRef = useRef<SwiperType | null>(null);
   const isMobile = useMediaQuery("(max-width: 992px)");
   const isMobile768 = useMediaQuery("(max-width: 768px)");
   const isTablet = useMediaQuery("(max-width: 1200px) and (min-width: 993px)");
@@ -65,12 +66,21 @@ export const FutureEventsClient = ({
     setActiveIndex(realIndex);
   };
 
+  const handleDotClick = (index: number) => {
+    if (swiperRef.current) {
+      swiperRef.current.slideToLoop(index);
+    }
+  };
+
   const duplicatedEvents = [...futureEvents, ...futureEvents, ...futureEvents];
 
   return (
     <section className={styles.futureEvents}>
       <h2 className="visually-hidden">{t("future_events_title")}</h2>
       <Swiper
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
         slidesPerView={
           isMobile768
             ? 1
@@ -149,6 +159,7 @@ export const FutureEventsClient = ({
         <ProgressDots
           length={futureEvents.length}
           active={activeIndex % futureEvents.length}
+          onDotClick={handleDotClick}
         />
       )}
     </section>
