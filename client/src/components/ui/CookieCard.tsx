@@ -24,34 +24,16 @@ export const CookieCard = observer(() => {
         toggleModal(true);
       }, 1000);
     }
-  }, [isLoading, hasChoice]);
+  }, [isLoading, hasChoice, toggleModal]);
 
   const handleAccept = () => {
-    acceptCookies();
+    acceptCookies(); // Вся логика управления аналитикой уже в хуке
     toggleModal(false);
-
-    // enable analytics
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "granted",
-        ad_storage: "granted",
-      });
-    }
-    console.log("Cookies accepted - analytics enabled");
   };
 
   const handleDecline = () => {
-    declineCookies();
+    declineCookies(); // Вся логика управления аналитикой уже в хуке
     toggleModal(false);
-
-    // disable analytics
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-      });
-    }
-    console.log("Cookies declined - analytics disabled");
   };
 
   const getCookiePolicyLink = () => {

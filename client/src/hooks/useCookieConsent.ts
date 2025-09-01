@@ -33,12 +33,19 @@ export const useCookieConsent = () => {
     localStorage.setItem("cookieTimestamp", timestamp);
     setCookieConsent("accepted");
 
-    // Включаем Google Analytics при согласии
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "granted",
-        ad_storage: "granted",
-      });
+    // Включаем аналитику при согласии
+    if (typeof window !== "undefined") {
+      // Google Analytics
+      if (window.gtag) {
+        window.gtag("consent", "update", {
+          analytics_storage: "granted",
+          ad_storage: "granted",
+        });
+      }
+
+      // Яндекс.Метрика уже включается автоматически при загрузке скриптов
+      // Дополнительных действий не требуется
+      console.log("Analytics enabled: GA and Yandex Metrica");
     }
   };
 
@@ -48,12 +55,20 @@ export const useCookieConsent = () => {
     localStorage.setItem("cookieTimestamp", timestamp);
     setCookieConsent("declined");
 
-    // Отключаем Google Analytics при отказе
-    if (typeof window !== "undefined" && window.gtag) {
-      window.gtag("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-      });
+    // Отключаем аналитику при отказе
+    if (typeof window !== "undefined") {
+      // Google Analytics
+      if (window.gtag) {
+        window.gtag("consent", "update", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+        });
+      }
+
+      // Для Яндекс.Метрики скрипты просто не загружаются при отказе
+      console.log(
+        "Analytics disabled: GA consent denied, YM scripts not loaded"
+      );
     }
   };
 
