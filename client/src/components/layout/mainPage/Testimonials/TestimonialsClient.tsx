@@ -122,8 +122,8 @@ export const TestimonialsClient = ({
               : isTablet
               ? 40
               : isLargeDesktop
-              ? 31
-              : 31
+              ? 30
+              : 30
           }
           centeredSlides={isMobile}
           style={{
@@ -151,15 +151,15 @@ export const TestimonialsClient = ({
             },
             1201: {
               slidesPerView: 3,
-              spaceBetween: 31,
+              spaceBetween: 30,
             },
             1440: {
               slidesPerView: 3,
-              spaceBetween: 31,
+              spaceBetween: 30,
             },
             1600: {
               slidesPerView: 4,
-              spaceBetween: 31,
+              spaceBetween: 30,
             },
           }}
         >

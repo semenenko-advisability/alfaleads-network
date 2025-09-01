@@ -22,6 +22,19 @@
     &:hover {
       background-color: transparent;
       border: 1px solid $color-button-hover-border;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        border-radius: 5px;
+        z-index: 100000;
+        border: 1px solid $color-button-hover-border;
+        pointer-events: none;
+      }
     }
   }
 
@@ -34,13 +47,13 @@
 
 .dropdownMenu {
   position: absolute;
-  top: 97%;
+  top: 100%;
   left: 0;
   min-width: 100%;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 0 0 5px 5px;
   padding: 10px 0;
-  z-index: -1;
+  z-index: 1000;
   display: flex;
   flex-direction: column;
   gap: 5px;

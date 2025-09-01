@@ -56,23 +56,11 @@ export const NavMenu = observer(() => {
     >
       <div className={styles.overlay} onClick={handleCloseMenu} />
 
-      <motion.nav
-        className={styles.navMenuWrapper}
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.95 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-      >
+      <nav className={styles.navMenuWrapper}>
         <div className={styles.navMenu}>
-          <motion.div
-            className={styles.mobile_navMenuHeader}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2, ease: "easeInOut", delay: 0.15 }}
-          >
+          <div className={styles.mobile_navMenuHeader}>
             <Image src="/icons/logo.svg" alt="logo" width={100} height={47} />
-          </motion.div>
+          </div>
 
           <div className={styles.navButtons}>
             <NavButton
@@ -139,7 +127,7 @@ export const NavMenu = observer(() => {
             <Burger isActive={isNavMenuOpen} onClick={handleCloseMenu} />
           </div>
         </div>
-      </motion.nav>
+      </nav>
     </motion.div>,
     modalRoot
   );

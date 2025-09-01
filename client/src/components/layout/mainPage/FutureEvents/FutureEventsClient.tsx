@@ -10,6 +10,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { FutureEventTypes } from "@/types/FutureEventTypes";
 import { Autoplay } from "swiper/modules";
 import { Swiper as SwiperType } from "swiper/types";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 interface FutureEventsClientProps {
   initialFutureEvents: FutureEventTypes[];
@@ -21,6 +22,10 @@ export const FutureEventsClient = ({
   const t = useTranslations();
   const locale = useLocale();
   const [activeIndex, setActiveIndex] = useState(0);
+  const isMobile = useMediaQuery("(max-width: 992px)");
+  const isMobile768 = useMediaQuery("(max-width: 768px)");
+  const isTablet = useMediaQuery("(max-width: 1200px) and (min-width: 993px)");
+  const isLargeDesktop = useMediaQuery("(min-width: 1440px)");
 
   const {
     data: futureEvents,
@@ -66,8 +71,28 @@ export const FutureEventsClient = ({
     <section className={styles.futureEvents}>
       <h2 className="visually-hidden">{t("future_events_title")}</h2>
       <Swiper
-        slidesPerView={"auto"}
-        spaceBetween={50}
+        slidesPerView={
+          isMobile768
+            ? 1
+            : isMobile
+            ? 2.2
+            : isTablet
+            ? 3
+            : isLargeDesktop
+            ? 3
+            : 3
+        }
+        spaceBetween={
+          isMobile768
+            ? 20
+            : isMobile
+            ? 30
+            : isTablet
+            ? 30
+            : isLargeDesktop
+            ? 30
+            : 30
+        }
         allowTouchMove={true}
         onSlideChange={handleSlideChange}
         loop={true}
@@ -76,6 +101,34 @@ export const FutureEventsClient = ({
           delay: 3000,
           disableOnInteraction: true,
           pauseOnMouseEnter: true,
+        }}
+        breakpoints={{
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 1.2,
+            spaceBetween: 30,
+            centeredSlides: true,
+          },
+          993: {
+            slidesPerView: 2,
+            spaceBetween: 30,
+            centeredSlides: false,
+          },
+          1201: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          },
+          1440: {
+            slidesPerView: 3,
+            spaceBetween: 30,
+          },
+          1600: {
+            slidesPerView: 4,
+            spaceBetween: 30,
+          },
         }}
       >
         {duplicatedEvents.map((event, index) => (

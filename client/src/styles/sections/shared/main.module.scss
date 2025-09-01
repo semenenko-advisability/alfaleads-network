@@ -94,10 +94,17 @@
 .followUsContainer {
   position: absolute;
   bottom: 0;
-  right: 0;
   display: flex;
   flex-direction: row;
   gap: 20px;
+}
+
+.ruFollowUsContainer {
+  right: 43px;
+}
+
+.enFollowUsContainer {
+  right: 80px;
 }
 
 .followUsText {
@@ -131,6 +138,11 @@
 
 @media (max-width: 1200px) {
   //993
+
+  .ruFollowUsContainer,
+  .enFollowUsContainer {
+    right: 0;
+  }
 
   .affiliatesPage {
     position: absolute;

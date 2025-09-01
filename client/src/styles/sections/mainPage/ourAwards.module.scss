@@ -16,7 +16,7 @@
 
 .sliderContainer {
   width: 100%;
-  margin: 40px 45px;
+  margin: 40px 80px;
   margin-right: 150px;
   overflow: visible;
 }
@@ -48,12 +48,65 @@
   left: 0;
 }
 
+.awardsTitleContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.progressButtonsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 28px;
+  justify-content: center;
+}
+
+.testimonialButton {
+  margin: auto 0;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  background-color: #ffffff10;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    background-color: #ffffff;
+  }
+
+  @media (hover: none) {
+    &:hover {
+      background-color: #ffffff10;
+    }
+  }
+}
+
+.iconLeft {
+  position: absolute;
+  top: 1px;
+  left: 0;
+}
+
+.iconRight {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+}
+
 @media (max-width: 1439px) {
   //1201
 }
 
 @media (max-width: 1200px) {
   //993
+
+  .sliderContainer {
+    width: 100%;
+    margin: 0 20px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -66,7 +119,7 @@
 
   .sliderContainer {
     width: 100%;
-    margin: 0 45px;
+    margin: 0 20px;
   }
 
   .horizontalLine {
@@ -108,7 +161,7 @@
     left: 0;
   }
 
-  .awardsTitle {
+  .awardsTitleContainer {
     display: none;
   }
 }
@@ -117,7 +170,7 @@
   //577
   .sliderContainer {
     width: 100%;
-    margin: 13px 45px 4px 45px;
+    margin: 13px 40px 4px 20px;
     margin-right: 150px;
     overflow: visible;
   }

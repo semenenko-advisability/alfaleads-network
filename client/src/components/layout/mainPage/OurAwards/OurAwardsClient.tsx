@@ -2,6 +2,8 @@
 import { AwardCard } from "@/components/ui/AwardCard";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useState, useEffect, useRef, useCallback } from "react";
+import ChevronRight from "@/assets/icons/chevron-right.svg";
+import ChevronLeft from "@/assets/icons/chevron-left.svg";
 import { Swiper as SwiperClass } from "swiper";
 import { useQuery } from "@tanstack/react-query";
 import { HorizontalLine } from "@/components/ui/HorizontalLine";
@@ -12,7 +14,6 @@ import "swiper/css";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "swiper/css/navigation";
-import { Autoplay } from "swiper/modules";
 import { useTranslations } from "next-intl";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 
@@ -96,7 +97,33 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   return (
     <section className={styles.ourAwards}>
       <LayoutWrapper>
-        <h2 className={styles.awardsTitle}>{t("awards_title")}</h2>
+        <div className={styles.awardsTitleContainer}>
+          <h2 className={styles.awardsTitle}>{t("awards_title")}</h2>
+
+          <div className={`${styles.progressButtonsContainer}`}>
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current) {
+                  swiperRef.current.slidePrev();
+                }
+              }}
+            >
+              <ChevronLeft className={styles.iconLeft} />
+            </button>
+
+            <button
+              className={styles.testimonialButton}
+              onClick={() => {
+                if (swiperRef.current) {
+                  swiperRef.current.slideNext();
+                }
+              }}
+            >
+              <ChevronRight className={styles.iconRight} />
+            </button>
+          </div>
+        </div>
       </LayoutWrapper>
 
       <div className={styles.horizontalLine}>
@@ -141,7 +168,6 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
 
       <div className={styles.sliderContainer} ref={sectionRef}>
         <Swiper
-          modules={[Autoplay]}
           slidesPerView={"auto"}
           spaceBetween={isMobile ? 35 : 67}
           loop={false}

@@ -99,7 +99,13 @@ export const Main = ({
                 />
               </div>
 
-              <div className={styles.followUsContainer}>
+              <div
+                className={`${styles.followUsContainer} ${
+                  locale === "ru"
+                    ? styles.ruFollowUsContainer
+                    : styles.enFollowUsContainer
+                }`}
+              >
                 <p className={styles.followUsText}>
                   {t("follow_us")}
                   <br />
