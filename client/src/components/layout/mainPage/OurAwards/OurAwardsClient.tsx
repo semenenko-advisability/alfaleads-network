@@ -1,7 +1,7 @@
 "use client";
 import { AwardCard } from "@/components/ui/AwardCard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import ChevronRight from "@/assets/icons/chevron-right.svg";
 import ChevronLeft from "@/assets/icons/chevron-left.svg";
 import { Swiper as SwiperClass } from "swiper";
@@ -24,9 +24,9 @@ interface OurAwardsClientProps {
 export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   const t = useTranslations();
   const isMobile = useMediaQuery("(max-width: 768px)");
-  const [, setActiveIndex] = useState(0);
-  const [slidesPerView, setSlidesPerView] = useState(6);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [slidesPerView, setSlidesPerView] = useState(1);
   const sectionRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperClass | null>(null);
 
@@ -45,32 +45,51 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
   useEffect(() => {
     const updateSlidesPerView = () => {
       const windowWidth = window.innerWidth;
-      const newSlidesPerView = Math.floor(windowWidth / 234 - 1);
-      setSlidesPerView(newSlidesPerView);
+      if (windowWidth <= 768) {
+        setSlidesPerView(1);
+      } else {
+        const cardWidth = 234 + 67;
+        const containerWidth = windowWidth - 200;
+        const calculated = Math.floor(containerWidth / cardWidth);
+        setSlidesPerView(Math.max(calculated, 1));
+      }
     };
 
     updateSlidesPerView();
-
     window.addEventListener("resize", updateSlidesPerView);
-    return () => removeEventListener("resize", updateSlidesPerView);
+    return () => window.removeEventListener("resize", updateSlidesPerView);
   }, []);
 
   const computeProgress = useCallback(
-    (swiperProgress: number) => {
+    (activeIndex: number = 0) => {
       if (!awards) return 0;
 
-      const total = awards.length;
-      const visibleCount =
-        typeof slidesPerView === "number" ? slidesPerView : 1;
-      const baseProgress = Math.min(visibleCount + 1, total) / total;
+      const totalCards = awards.length;
 
-      const overallProgress =
-        baseProgress + (1 - baseProgress) * swiperProgress;
+      if (totalCards <= slidesPerView) {
+        return 100;
+      }
 
-      return Math.min(Math.max(overallProgress * 100, 0), 100);
+      const maxActiveIndex = totalCards - slidesPerView - 1;
+
+      if (activeIndex >= maxActiveIndex) {
+        return 100;
+      }
+
+      const viewedCards = activeIndex + slidesPerView;
+
+      return (viewedCards / totalCards) * 100;
     },
     [awards, slidesPerView]
   );
+
+  useEffect(() => {
+    setProgress(computeProgress(0));
+  }, [computeProgress]);
+
+  useEffect(() => {
+    setProgress(computeProgress(activeIndex));
+  }, [computeProgress, activeIndex, slidesPerView]);
 
   if (isLoading) {
     return (
@@ -176,20 +195,22 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
             disableOnInteraction: true,
             pauseOnMouseEnter: true,
           }}
-          onProgress={(_, p) => {
-            setProgress(computeProgress(p));
-          }}
           onSlideChange={(swiper) => {
             setActiveIndex(swiper.activeIndex);
-            setSlidesPerView(swiper.params.slidesPerView as number);
-            setProgress(computeProgress(swiper.progress));
+            if (
+              swiper.params.slidesPerView &&
+              typeof swiper.params.slidesPerView === "number"
+            ) {
+              setSlidesPerView(swiper.params.slidesPerView);
+            }
+            setProgress(computeProgress(swiper.activeIndex));
           }}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
             if ((swiper as SwiperClass & { isLocked: boolean }).isLocked) {
               setProgress(100);
             } else {
-              setProgress(computeProgress(swiper.progress));
+              setProgress(computeProgress(swiper.activeIndex));
             }
           }}
         >
