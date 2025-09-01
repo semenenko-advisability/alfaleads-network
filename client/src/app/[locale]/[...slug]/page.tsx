@@ -1,14 +1,10 @@
 import { fetchArticleBySlug } from "@/lib/fetchArticle";
 import { notFound } from "next/navigation";
 
-export default async function Page({
-  params,
-}: {
-  params: { locale: string; slug: string[] };
-}) {
-  const { slug, locale } = params;
+export default async function Page({ params }: { params: { slug: string[] } }) {
+  const { slug } = params;
 
-  const pageExists = await fetchArticleBySlug(slug.join("/"), locale);
+  const pageExists = await fetchArticleBySlug(slug.join("/"));
   if (!pageExists) notFound();
 
   return null;
