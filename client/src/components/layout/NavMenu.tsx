@@ -59,7 +59,7 @@ export const NavMenu = observer(() => {
       <nav className={styles.navMenuWrapper}>
         <div className={styles.navMenu}>
           <div className={styles.mobile_navMenuHeader}>
-            <Image src="/icons/logo.svg" alt="logo" width={100} height={49.9} />
+            <Image src="/icons/logo.svg" alt="logo" width={100} height={50} />
           </div>
 
           <div className={styles.navButtons}>
