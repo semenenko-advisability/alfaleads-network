@@ -16,7 +16,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "swiper/css/navigation";
 import { useTranslations } from "next-intl";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
-
+import { LazyVideo } from "./LazyVideo";
 interface OurAwardsClientProps {
   initialAwards: AwardsTypes[];
 }
@@ -153,29 +153,11 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
         <>
           <div className={styles.mobile_awardsHeader}>
             <div className={styles.videoContainer}>
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
+              <LazyVideo
+                src={videoUrl}
                 className={styles.video}
-                preload="metadata"
-              >
-                {videoUrl.endsWith(".webm") ? (
-                  <>
-                    <source
-                      src={videoUrl.replace(/\.webm$/, ".mp4")}
-                      type="video/mp4"
-                    />
-                    <source src={videoUrl} type="video/webm" />
-                  </>
-                ) : (
-                  <source
-                    src={videoUrl}
-                    type={`video/${videoUrl.split(".").pop()}`}
-                  />
-                )}
-              </video>
+                poster="/images/affpapa_award.png"
+              />
             </div>
           </div>
 
@@ -237,29 +219,11 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
               slides.push(
                 <SwiperSlide key={`video-${index}`} style={{ width: "auto" }}>
                   <div className={styles.desktopVideoContainer}>
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      preload="auto"
-                      playsInline
+                    <LazyVideo
+                      src={videoUrl}
                       className={styles.desktopVideo}
-                    >
-                      {videoUrl.endsWith(".webm") ? (
-                        <>
-                          <source
-                            src={videoUrl.replace(/\.webm$/, ".mp4")}
-                            type="video/mp4"
-                          />
-                          <source src={videoUrl} type="video/webm" />
-                        </>
-                      ) : (
-                        <source
-                          src={videoUrl}
-                          type={`video/${videoUrl.split(".").pop()}`}
-                        />
-                      )}
-                    </video>
+                      poster="/images/affpapa_award.png"
+                    />
                   </div>
                 </SwiperSlide>
               );
