@@ -11,9 +11,11 @@ import { navMenuStore } from "@/store/navMenuStore";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { useLayoutEffect } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const NavMenu = observer(() => {
   const t = useTranslations("");
+  const isMobile = useMediaQuery("(max-width: 576px)");
   const locale = useLocale();
   const modalRoot = document.getElementById("modal");
   if (!modalRoot) return null;
@@ -23,8 +25,8 @@ export const NavMenu = observer(() => {
   useLayoutEffect(() => {
     if (isNavMenuOpen) {
       // Only prevent scrolling without fixing body position
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
 
       return () => {
         // Restore scrolling when menu closes
@@ -59,7 +61,9 @@ export const NavMenu = observer(() => {
       <nav className={styles.navMenuWrapper}>
         <div className={styles.navMenu}>
           <div className={styles.mobile_navMenuHeader}>
-            <Image src="/icons/logo.svg" alt="logo" width={100} height={50} />
+            {!isMobile && (
+              <Image src="/icons/logo.svg" alt="logo" width={100} height={50} />
+            )}
           </div>
 
           <div className={styles.navButtons}>
@@ -122,10 +126,11 @@ export const NavMenu = observer(() => {
               <SocialMediaButton variant="telegram36" opacity="100%" />
             )}
           </div>
-
-          <div className={styles.mobile_burgerContainer}>
-            <Burger isActive={isNavMenuOpen} onClick={handleCloseMenu} />
-          </div>
+          {!isMobile && (
+            <div className={styles.mobile_burgerContainer}>
+              <Burger isActive={isNavMenuOpen} onClick={handleCloseMenu} />
+            </div>
+          )}
         </div>
       </nav>
     </motion.div>,

@@ -33,6 +33,7 @@
   position: relative;
   width: 100px;
   height: 47px;
+  z-index: 999999999999;
   &_logo {
     object-fit: cover;
   }
@@ -104,11 +105,19 @@
   }
 }
 
+@media (max-width: 992px) {
+  //769
+  .header {
+    z-index: 1000;
+  }
+}
+
 @media (max-width: 768px) {
   //577
   .header {
     padding: 0 16px;
     height: 80px;
+    z-index: 1000000;
   }
 
   .authContainer {

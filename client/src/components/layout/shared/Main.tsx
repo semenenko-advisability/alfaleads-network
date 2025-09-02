@@ -42,12 +42,30 @@ export const Main = ({
             muted
             loop
             playsInline
-            className={styles.bgVideo}
+            className={` ${
+              pathname.includes("/advertisers")
+                ? styles.bgVideoAdvertisers
+                : styles.bgVideo
+            }`}
             preload="auto"
-            poster="/images/mainVideo.png"
+            poster={
+              pathname.includes("/advertisers")
+                ? "/images/wave_black.png"
+                : "/images/mainVideo.png"
+            }
           >
-            <source src="/videos/waves.webm" type="video/webm" />
-            <source src="/videos/waves.mp4" type="video/mp4" />
+            {pathname.includes("/advertisers") ? (
+              <>
+                <source src="/videos/wave_black.webm" type="video/webm" />
+                <source src="/videos/wave_black.mp4" type="video/mp4" />
+              </>
+            ) : (
+              <>
+                <source src="/videos/waves.webm" type="video/webm" />
+                <source src="/videos/waves.mp4" type="video/mp4" />
+              </>
+            )}
+
             {t("video_not_supported")}
           </video>
         </div>
