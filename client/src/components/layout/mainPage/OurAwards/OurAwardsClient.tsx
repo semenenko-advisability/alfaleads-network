@@ -16,7 +16,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "swiper/css/navigation";
 import { useTranslations } from "next-intl";
 import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
-import { LazyVideo } from "./LazyVideo";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 interface OurAwardsClientProps {
   initialAwards: AwardsTypes[];
 }

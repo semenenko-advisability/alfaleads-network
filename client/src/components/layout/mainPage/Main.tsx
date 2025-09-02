@@ -8,6 +8,7 @@ import { LayoutWrapper } from "@/components/ui/LayoutWrapper";
 import styles from "@/styles/sections/mainPage/main.module.scss";
 import { LogoRu } from "./LogoRu";
 import { LogoEn } from "./LogoEn";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 
 export const Main = async () => {
   const t = await getTranslations();
@@ -16,19 +17,14 @@ export const Main = async () => {
   return (
     <section>
       <div className={styles.bgVideoContainer}>
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
+        <LazyVideo
+          src="/videos/waves.webm"
           className={styles.bgVideo}
-          preload="auto"
           poster="/images/mainVideo.png"
+          preload="none"
         >
-          <source src="/videos/waves.webm" type="video/webm" />
-          <source src="/videos/waves.mp4" type="video/mp4" />
           {t("video_not_supported")}
-        </video>
+        </LazyVideo>
       </div>
 
       <div className={styles.callToActionContainer}>

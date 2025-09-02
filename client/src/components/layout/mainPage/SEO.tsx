@@ -1,4 +1,5 @@
 import { ActionButton } from "@/components/ui/ActionButton";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import styles from "@/styles/sections/mainPage/seo.module.scss";
 import { getTranslations } from "next-intl/server";
 
@@ -57,25 +58,17 @@ export const SEO = async () => {
           </div>
         </div>
 
-        <>
-          <div className={styles.videoContainer}>
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className={styles.video}
-              preload="metadata"
-              poster="/images/stubChain.png"
-              disablePictureInPicture
-              controlsList="nodownload nofullscreen noremoteplayback"
-            >
-              <source src="/videos/loop.webm" type="video/webm" />
-              <source src="/videos/loop.mp4" type="video/mp4" />
-              {t("video_not_supported")}
-            </video>
-          </div>
-        </>
+        <div className={styles.videoContainer}>
+          <LazyVideo
+            src="/videos/loop.webm"
+            className={styles.video}
+            poster="/images/stubChain.png"
+            disablePictureInPicture
+            controlsList="nodownload nofullscreen noremoteplayback"
+          >
+            {t("video_not_supported")}
+          </LazyVideo>
+        </div>
       </div>
 
       <div className={styles.actionContainer}>

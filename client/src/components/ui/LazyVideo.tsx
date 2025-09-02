@@ -1,15 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { VideoHTMLAttributes } from "react";
 
-export const LazyVideo = ({
-  src,
-  className,
-  poster,
-}: {
+interface LazyVideoProps extends VideoHTMLAttributes<HTMLVideoElement> {
   src: string;
-  className?: string;
-  poster?: string;
-}) => {
+}
+
+export const LazyVideo = ({ src, ...videoProps }: LazyVideoProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -58,9 +55,8 @@ export const LazyVideo = ({
       muted
       loop
       playsInline
-      className={className}
       preload="none"
-      poster={poster}
+      {...videoProps}
     >
       {shouldLoad && (
         <>
