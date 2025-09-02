@@ -70,9 +70,11 @@ export const NavMenu = observer(() => {
         exit={{ y: "-100%" }}
         transition={{
           type: "spring",
-          damping: 25,
-          stiffness: 120,
-          duration: 0.6,
+          damping: 28,
+          stiffness: 200,
+          mass: 0.8,
+          restDelta: 0.01,
+          restSpeed: 0.01,
         }}
       >
         <motion.div
@@ -80,18 +82,18 @@ export const NavMenu = observer(() => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ delay: 0.2, duration: 0.3 }}
+          transition={{ delay: 0.08, duration: 0.25, ease: "easeOut" }}
         >
           <motion.div
             className={styles.navButtons}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.4, staggerChildren: 0.1 }}
+            transition={{ delay: 0.15, duration: 0.3, ease: "easeOut" }}
           >
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.2, duration: 0.25, ease: "easeOut" }}
             >
               <NavButton
                 text={t("nav_menu_affiliates")}
@@ -102,7 +104,7 @@ export const NavMenu = observer(() => {
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.25, duration: 0.25, ease: "easeOut" }}
             >
               <NavButton
                 text={t("nav_menu_advertisers")}
@@ -113,7 +115,7 @@ export const NavMenu = observer(() => {
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.3, duration: 0.25, ease: "easeOut" }}
             >
               <NavButton
                 text={t("nav_menu_faq")}
@@ -124,7 +126,7 @@ export const NavMenu = observer(() => {
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.35, duration: 0.25, ease: "easeOut" }}
             >
               <NavButton
                 text={t("nav_menu_blog")}
@@ -135,7 +137,7 @@ export const NavMenu = observer(() => {
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
+              transition={{ delay: 0.4, duration: 0.25, ease: "easeOut" }}
             >
               <NavButton
                 text={t("nav_menu_careers")}
@@ -149,7 +151,7 @@ export const NavMenu = observer(() => {
             className={styles.mobile_navButtonsContainer}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.4 }}
+            transition={{ delay: 0.45, duration: 0.3, ease: "easeOut" }}
           >
             <NavButton
               text={t("nav_menu_login")}
@@ -179,7 +181,7 @@ export const NavMenu = observer(() => {
             className={styles.socialButtonsContainer}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.4 }}
+            transition={{ delay: 0.5, duration: 0.3, ease: "easeOut" }}
           >
             <SocialMediaButton variant="instagram" opacity="100%" />
             <SocialMediaButton variant="linkedIn" opacity="100%" />
@@ -193,7 +195,7 @@ export const NavMenu = observer(() => {
               className={styles.columnContent}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.1, duration: 0.4 }}
+              transition={{ delay: 0.55, duration: 0.3, ease: "easeOut" }}
             >
               <p className={styles.columnTitle}>
                 [ {t("footer_general_inquiries")} ]
