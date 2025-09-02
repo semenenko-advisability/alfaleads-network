@@ -7,6 +7,7 @@ import styles from "@/styles/sections/shared/main.module.scss";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import React from "react";
+import { LazyVideo } from "@/components/ui/LazyVideo";
 import { SocialMediaButton } from "@/components/ui/SocialMediaButton";
 
 interface MainProps {
@@ -37,37 +38,26 @@ export const Main = ({
     <section>
       {!pathname.includes("/blog") && (
         <div className={styles.bgVideoContainer}>
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className={` ${
+          <LazyVideo
+            src={
+              pathname.includes("/advertisers")
+                ? "/videos/wave_black.webm"
+                : "/videos/waves.webm"
+            }
+            className={
               pathname.includes("/advertisers")
                 ? styles.bgVideoAdvertisers
                 : styles.bgVideo
-            }`}
-            preload="auto"
+            }
             poster={
               pathname.includes("/advertisers")
                 ? "/images/wave_black.png"
                 : "/images/mainVideo.png"
             }
+            preload="none"
           >
-            {pathname.includes("/advertisers") ? (
-              <>
-                <source src="/videos/wave_black.webm" type="video/webm" />
-                <source src="/videos/wave_black.mp4" type="video/mp4" />
-              </>
-            ) : (
-              <>
-                <source src="/videos/waves.webm" type="video/webm" />
-                <source src="/videos/waves.mp4" type="video/mp4" />
-              </>
-            )}
-
             {t("video_not_supported")}
-          </video>
+          </LazyVideo>
         </div>
       )}
 
