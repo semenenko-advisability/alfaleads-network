@@ -12,7 +12,6 @@ import { navMenuStore } from "@/store/navMenuStore";
 import { useTranslations, useLocale } from "next-intl";
 import { AnimatePresence } from "framer-motion";
 import { LanguageSwitcher } from "../ui/LanguageSwitcher";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const Header = observer(() => {
   const t = useTranslations("");
@@ -22,7 +21,6 @@ export const Header = observer(() => {
   const [lastScrollY, setLastScrollY] = useState(0);
 
   const isNavMenuOpen = navMenuStore.isOpen;
-  const isMobile = useMediaQuery("(max-width: 576px)");
 
   const nextLocale = currentLocale === "en" ? "ru" : "en";
   const isFormPage = pathname.includes("/form");
@@ -122,9 +120,7 @@ export const Header = observer(() => {
               transition: "opacity 0.3s ease-in-out",
             }}
           >
-            {(!isMobile || (isMobile && !isNavMenuOpen)) && (
-              <LanguageSwitcher nextLocale={nextLocale} />
-            )}
+            <LanguageSwitcher nextLocale={nextLocale} />
           </div>
 
           <Burger

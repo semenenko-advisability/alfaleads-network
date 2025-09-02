@@ -10,13 +10,14 @@
 
 .navMenuWrapper {
   position: fixed;
-  top: 24px;
-  right: 60px;
-  width: 700px;
-  height: 550px;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
   background-color: transparent;
   z-index: 10000;
+  transform-origin: top center;
 }
 
 .navMenu {
@@ -25,11 +26,10 @@
   box-sizing: border-box;
   background-color: #030303;
   border-radius: 5px;
-  padding: 15px 144px 36px 23px;
+  padding: 160px 144px 36px 80px;
   z-index: 10000;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .navButtons {
@@ -37,11 +37,11 @@
   flex-direction: column;
   justify-items: start;
   align-items: flex-start;
-  gap: 20px;
+  gap: 12px;
 }
 
 .socialButtonsContainer {
-  margin-top: 11px;
+  margin-top: 62px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -64,11 +64,28 @@
   display: block;
 }
 
+.columnContent {
+  position: relative;
+  width: fit-content;
+  margin-top: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+  font-family: "RFDewi", sans-serif;
+  color: #9d9d9d;
+}
+
 @media (max-width: 1200px) {
   //993
-  .navMenuWrapper {
-    top: 24px;
-    right: 0;
+  .navMenu {
+    padding: 160px 20px 20px 20px;
   }
 }
 
@@ -88,7 +105,7 @@
   .navMenu {
     height: 100vh;
     border-radius: 0;
-    padding: 15px 20px 20px 20px;
+    padding: 90px 20px 20px 20px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -100,13 +117,6 @@
     &::-webkit-scrollbar {
       display: none;
     }
-  }
-
-  .mobile_navMenuHeader {
-    display: block;
-    flex-shrink: 0;
-    margin-top: 20px;
-    margin-bottom: 20px;
   }
 
   .navButtons {
@@ -126,32 +136,25 @@
   }
 
   .socialButtonsContainer {
-    margin-top: 39px;
+    margin-top: 38px;
     flex-shrink: 0;
-    margin-bottom: 40px;
-  }
-
-  .mobile_burgerContainer {
-    display: block;
-    position: absolute;
-    top: 44px;
-    right: 20px;
-    z-index: 10001;
+    margin-bottom: 0;
   }
 }
 
 @media (max-width: 768px) {
   //577
   .navMenu {
-    padding: 15px 16px 30px 16px;
+    padding: 0 16px 30px 16px;
   }
 
   .navButtons {
-    margin-top: 78px;
+    margin-top: 143px;
+    gap: 10px;
   }
 
   .mobile_navButtonsContainer {
-    margin-top: 40px;
+    margin-top: 69px;
   }
 
   .mobile_burgerContainer {
@@ -159,18 +162,15 @@
     right: 16px;
   }
 
-  .mobile_navMenuHeader {
-    margin-top: 0;
-  }
-
   .socialButtonsContainer {
-    margin-top: 30px;
-    margin-bottom: 30px;
+    margin-top: 38px;
+    margin-bottom: 0;
   }
 }
 
 @media (max-width: 576px) {
   .mobile_navButtonsContainer {
     column-gap: 4px;
+    row-gap: 12px;
   }
 }

@@ -3,9 +3,7 @@ import { createPortal } from "react-dom";
 import { NavButton } from "../ui/NavButton";
 import { RegisterNavButton } from "../ui/RegisterNavButton";
 import { SocialMediaButton } from "../ui/SocialMediaButton";
-import Image from "next/image";
 import styles from "@/styles/navMenu.module.scss";
-import { Burger } from "../ui/Burger";
 import { observer } from "mobx-react-lite";
 import { navMenuStore } from "@/store/navMenuStore";
 import { useLocale, useTranslations } from "next-intl";
@@ -15,7 +13,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export const NavMenu = observer(() => {
   const t = useTranslations("");
-  const isMobile = useMediaQuery("(max-width: 576px)");
+  const isMobile = useMediaQuery("(max-width: 992px)");
   const locale = useLocale();
   const modalRoot = document.getElementById("modal");
   if (!modalRoot) return null;
@@ -25,8 +23,8 @@ export const NavMenu = observer(() => {
   useLayoutEffect(() => {
     if (isNavMenuOpen) {
       // Only prevent scrolling without fixing body position
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
 
       return () => {
         // Restore scrolling when menu closes
@@ -56,45 +54,103 @@ export const NavMenu = observer(() => {
         zIndex: 9999,
       }}
     >
-      <div className={styles.overlay} onClick={handleCloseMenu} />
+      <motion.div
+        className={styles.overlay}
+        onClick={handleCloseMenu}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
+      />
 
-      <nav className={styles.navMenuWrapper}>
-        <div className={styles.navMenu}>
-          <div className={styles.mobile_navMenuHeader}>
-            {!isMobile && (
-              <Image src="/icons/logo.svg" alt="logo" width={100} height={50} />
-            )}
-          </div>
+      <motion.nav
+        className={styles.navMenuWrapper}
+        initial={{ y: "-100%" }}
+        animate={{ y: 0 }}
+        exit={{ y: "-100%" }}
+        transition={{
+          type: "spring",
+          damping: 25,
+          stiffness: 120,
+          duration: 0.6,
+        }}
+      >
+        <motion.div
+          className={styles.navMenu}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ delay: 0.2, duration: 0.3 }}
+        >
+          <motion.div
+            className={styles.navButtons}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.4, staggerChildren: 0.1 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              <NavButton
+                text={t("nav_menu_affiliates")}
+                position="navMenu"
+                link="/affiliates"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+            >
+              <NavButton
+                text={t("nav_menu_advertisers")}
+                position="navMenu"
+                link="/advertisers"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <NavButton
+                text={t("nav_menu_faq")}
+                position="navMenu"
+                link="/faq"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 }}
+            >
+              <NavButton
+                text={t("nav_menu_blog")}
+                position="navMenu"
+                link="/blog"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 }}
+            >
+              <NavButton
+                text={t("nav_menu_careers")}
+                position="navMenu"
+                link="https://alfaleadsgroup.com/career/"
+              />
+            </motion.div>
+          </motion.div>
 
-          <div className={styles.navButtons}>
-            <NavButton
-              text={t("nav_menu_affiliates")}
-              position="navMenu"
-              link="/affiliates"
-            />
-            <NavButton
-              text={t("nav_menu_advertisers")}
-              position="navMenu"
-              link="/advertisers"
-            />
-            <NavButton
-              text={t("nav_menu_faq")}
-              position="navMenu"
-              link="/faq"
-            />
-            <NavButton
-              text={t("nav_menu_blog")}
-              position="navMenu"
-              link="/blog"
-            />
-            <NavButton
-              text={t("nav_menu_careers")}
-              position="navMenu"
-              link="https://alfaleadsgroup.com/career/"
-            />
-          </div>
-
-          <div className={styles.mobile_navButtonsContainer}>
+          <motion.div
+            className={styles.mobile_navButtonsContainer}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.4 }}
+          >
             <NavButton
               text={t("nav_menu_login")}
               position="footer"
@@ -117,22 +173,40 @@ export const NavMenu = observer(() => {
               position="footer"
               link="mailto:support@alfaleads.net"
             />
-          </div>
+          </motion.div>
 
-          <div className={styles.socialButtonsContainer}>
+          <motion.div
+            className={styles.socialButtonsContainer}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.4 }}
+          >
             <SocialMediaButton variant="instagram" opacity="100%" />
             <SocialMediaButton variant="linkedIn" opacity="100%" />
             {locale === "ru" && (
               <SocialMediaButton variant="telegram36" opacity="100%" />
             )}
-          </div>
+          </motion.div>
+
           {!isMobile && (
-            <div className={styles.mobile_burgerContainer}>
-              <Burger isActive={isNavMenuOpen} onClick={handleCloseMenu} />
-            </div>
+            <motion.div
+              className={styles.columnContent}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 0.4 }}
+            >
+              <p className={styles.columnTitle}>
+                [ {t("footer_general_inquiries")} ]
+              </p>
+              <NavButton
+                text="support@alfaleads.net"
+                position="footer"
+                link="mailto:support@alfaleads.net"
+              />
+            </motion.div>
           )}
-        </div>
-      </nav>
+        </motion.div>
+      </motion.nav>
     </motion.div>,
     modalRoot
   );
