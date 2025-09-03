@@ -23,9 +23,13 @@ export async function BlogServer({ locale }: BlogServerProps) {
 
     return (
       <section className={styles.blog}>
-        <h2 className="sr-only">Blog Articles</h2>
-        <ArticlesHeaderServer locale={locale} latest={latest} second={second} />
-
+        <div className={styles.articlesHeaderContainer}>
+          <ArticlesHeaderServer
+            locale={locale}
+            latest={latest}
+            second={second}
+          />
+        </div>
         <div
           className={`${styles.othersContainer} ${
             others.length < 3 ? styles.lessThanThree : styles.moreThanThree

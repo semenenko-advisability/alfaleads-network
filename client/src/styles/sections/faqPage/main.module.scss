@@ -26,7 +26,6 @@
   align-items: center;
   gap: 10px;
   transition: all 0.3s ease-out;
-  width: 298px;
 
   &:focus-within {
     border: 1px solid $color-button-hover-border;
@@ -35,6 +34,14 @@
   &:hover {
     background-color: $color-input-background-hover;
   }
+}
+
+.enLabel {
+  width: 305px;
+}
+
+.ruLabel {
+  width: 345px;
 }
 
 .input {
@@ -91,6 +98,11 @@
 
   .label {
     margin-top: 0;
+  }
+
+  .enLabel,
+  .ruLabel {
+    width: 100%;
   }
 }
 

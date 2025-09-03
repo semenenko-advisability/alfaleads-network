@@ -12,6 +12,10 @@
   gap: 40px 20px;
 }
 
+.articlesHeaderContainer {
+  margin-top: 60px;
+}
+
 .lessThanThree {
   justify-content: left;
   grid-template-columns: repeat(auto-fit, minmax(406px, 406px));
@@ -92,6 +96,10 @@
   .secondTitle {
     margin-top: 16px;
     margin-bottom: 29px;
+  }
+
+  .articlesHeaderContainer {
+    margin-top: 26px;
   }
 }
 

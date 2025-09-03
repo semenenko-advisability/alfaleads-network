@@ -3,10 +3,11 @@ import SearchIcon from "@/assets/icons/search.svg";
 import { observer } from "mobx-react-lite";
 import styles from "@/styles/sections/faqPage/main.module.scss";
 import { faqSearchStore } from "@/store/faqSearchStore";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export const Main = observer(() => {
   const t = useTranslations();
+  const locale = useLocale();
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
@@ -23,7 +24,12 @@ export const Main = observer(() => {
         </h1>
       </div>
 
-      <label htmlFor="search" className={styles.label}>
+      <label
+        htmlFor="search"
+        className={`${styles.label} ${
+          locale === "en" ? styles.enLabel : styles.ruLabel
+        }`}
+      >
         <SearchIcon className={styles.searchIcon} />
         <input
           id="search"

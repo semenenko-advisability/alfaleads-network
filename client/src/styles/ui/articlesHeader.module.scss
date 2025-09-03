@@ -32,7 +32,8 @@
 }
 
 .latestTitle {
-  width: 69%;
+  width: 100%;
+  box-sizing: border-box;
   grid-column: 1 / 2;
 }
 
