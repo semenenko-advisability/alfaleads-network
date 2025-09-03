@@ -61,7 +61,7 @@ export const WordFromCEO = () => {
             }}
             loop={true}
           >
-            <SwiperSlide>
+            <SwiperSlide key="ceo_2_image">
               <CEOCardImage imagePath="/images/JuliaGerlein.png" />
               <CEOCardName
                 text={t("ceo_2_name")}
@@ -69,7 +69,7 @@ export const WordFromCEO = () => {
               />
             </SwiperSlide>
 
-            <SwiperSlide>
+            <SwiperSlide key="ceo_1_image">
               <CEOCardImage imagePath="/images/RomanManuylov.png" />
               <CEOCardName
                 text={t("ceo_1_name")}
@@ -99,7 +99,7 @@ export const WordFromCEO = () => {
             }}
             loop={true}
           >
-            <SwiperSlide>
+            <SwiperSlide key="ceo_2_text">
               <CEOCardText
                 text={
                   <>
@@ -117,7 +117,7 @@ export const WordFromCEO = () => {
               />
             </SwiperSlide>
 
-            <SwiperSlide>
+            <SwiperSlide key="ceo_1_text">
               <CEOCardText
                 text={
                   <>
@@ -153,7 +153,7 @@ export const WordFromCEO = () => {
             }}
             loop={true}
           >
-            <SwiperSlide>
+            <SwiperSlide key="ceo_2_card">
               <CEOCard
                 imagePath="/images/JuliaGerlein.png"
                 text={
@@ -173,7 +173,7 @@ export const WordFromCEO = () => {
                 position="CEO Alfaleads Network"
               />
             </SwiperSlide>
-            <SwiperSlide>
+            <SwiperSlide key="ceo_1_card">
               <CEOCard
                 imagePath="/images/RomanManuylov.png"
                 text={

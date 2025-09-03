@@ -164,7 +164,7 @@ export const TestimonialsClient = ({
           }}
         >
           {testimonialsDuplicated?.map((testimonial, index) => (
-            <SwiperSlide key={testimonial.id + index}>
+            <SwiperSlide key={`${testimonial.id}-${index}`}>
               <TestimonialCard
                 id={testimonial.id}
                 text={testimonial.text}

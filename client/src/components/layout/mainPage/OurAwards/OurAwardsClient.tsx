@@ -199,7 +199,10 @@ export const OurAwardsClient = ({ initialAwards }: OurAwardsClientProps) => {
           {awards.map((award, index) => {
             const slides = [];
             slides.push(
-              <SwiperSlide key={`award-${index}`} style={{ width: "auto" }}>
+              <SwiperSlide
+                key={`${award.title}-${index}`}
+                style={{ width: "auto" }}
+              >
                 <AwardCard
                   key={award.title}
                   from={award.from}

@@ -26,7 +26,7 @@ export const MeetConnectBuild = () => {
   return (
     <section className={styles.meetConnectBuild}>
       <Swiper
-         onSwiper={(swiper) => {
+        onSwiper={(swiper) => {
           swiperRef.current = swiper;
         }}
         slidesPerView={"auto"}
@@ -42,7 +42,10 @@ export const MeetConnectBuild = () => {
         onSlideChange={(s) => setActiveIndex(s.realIndex)}
       >
         {duplicatedImages.map((image, index) => (
-          <SwiperSlide key={index} className={styles.swiperSlide}>
+          <SwiperSlide
+            key={`${image.src}-${index}`}
+            className={styles.swiperSlide}
+          >
             <Image
               src={image.src}
               alt={image.alt}
@@ -59,7 +62,6 @@ export const MeetConnectBuild = () => {
         length={MEET_CONNECT_BUILD_IMAGES.length}
         active={activeIndex % MEET_CONNECT_BUILD_IMAGES.length}
         onDotClick={handleDotClick}
-
       />
     </section>
   );

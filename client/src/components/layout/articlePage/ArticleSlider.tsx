@@ -70,7 +70,10 @@ export const ArticleSlider = ({ slug, locale }: ArticleSliderProps) => {
         }}
       >
         {duplicatedImages.map((image, index) => (
-          <SwiperSlide key={index} className={styles.swiperSlide}>
+          <SwiperSlide
+            key={`${image.url}-${index}`}
+            className={styles.swiperSlide}
+          >
             <Image
               src={image.url}
               alt="article image"

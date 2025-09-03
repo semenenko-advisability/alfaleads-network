@@ -142,7 +142,10 @@ export const FutureEventsClient = ({
         }}
       >
         {duplicatedEvents.map((event, index) => (
-          <SwiperSlide key={index} className={styles.swiperSlide}>
+          <SwiperSlide
+            key={`${event.id}-${index}`}
+            className={styles.swiperSlide}
+          >
             <FutureEventCard
               key={event.id}
               id={event.id}
