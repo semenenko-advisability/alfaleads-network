@@ -19,6 +19,7 @@ export const NavMenu = observer(() => {
   if (!modalRoot) return null;
 
   const isNavMenuOpen = navMenuStore.isOpen;
+  const isClosing = navMenuStore.isClosing;
 
   useLayoutEffect(() => {
     if (isNavMenuOpen) {
@@ -34,17 +35,48 @@ export const NavMenu = observer(() => {
     }
   }, [isNavMenuOpen]);
 
+  // Don't render if menu is not open and not closing
+  if (!isNavMenuOpen && !isClosing) {
+    return null;
+  }
+
   const handleCloseMenu = () => {
     navMenuStore.toggleMenu(false);
+  };
+
+  // Animation variants for opening and closing
+  const getAnimationProps = (
+    openInitial: Record<string, number | string>,
+    openAnimate: Record<string, number | string>,
+    openTransition: Record<string, number | string | boolean>,
+    closeDelay: number = 0
+  ) => {
+    if (isClosing) {
+      return {
+        initial: openAnimate, // Start from the open state
+        animate: openInitial, // Go back to initial state
+        transition: {
+          ...openTransition,
+          delay: closeDelay,
+        },
+      };
+    }
+    return {
+      initial: openInitial,
+      animate: openAnimate,
+      transition: openTransition,
+    };
   };
 
   return createPortal(
     <motion.div
       key="nav-menu"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      {...getAnimationProps(
+        { opacity: 0 },
+        { opacity: 1 },
+        { duration: 0.3, ease: "easeOut" },
+        0.5 // Close after other elements
+      )}
       style={{
         position: "fixed",
         top: 0,
@@ -57,43 +89,55 @@ export const NavMenu = observer(() => {
       <motion.div
         className={styles.overlay}
         onClick={handleCloseMenu}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        {...getAnimationProps(
+          { opacity: 0 },
+          { opacity: 1 },
+          { duration: 0.2, ease: "easeOut" },
+          0.4 // Close slightly before main container
+        )}
       />
 
       <motion.nav
         className={styles.navMenuWrapper}
-        initial={{ y: "-100%" }}
-        animate={{ y: 0 }}
-        exit={{ y: "-100%" }}
-        transition={{
-          type: "spring",
-          damping: 28,
-          stiffness: 200,
-          mass: 0.8,
-          restDelta: 0.01,
-          restSpeed: 0.01,
-        }}
+        {...getAnimationProps(
+          { y: "-100%" },
+          { y: 0 },
+          {
+            type: "spring",
+            damping: 28,
+            stiffness: 200,
+            mass: 0.8,
+            restDelta: 0.01,
+            restSpeed: 0.01,
+          },
+          0.3 // Start closing earlier
+        )}
       >
         <motion.div
           className={styles.navMenu}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ delay: 0.08, duration: 0.25, ease: "easeOut" }}
+          {...getAnimationProps(
+            { opacity: 0 },
+            { opacity: 1 },
+            { delay: 0.08, duration: 0.25, ease: "easeOut" },
+            0.25 // Close earlier than nav wrapper
+          )}
         >
           <motion.div
             className={styles.navButtons}
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.3, ease: "easeOut" }}
+            {...getAnimationProps(
+              { opacity: 0, y: -20 },
+              { opacity: 1, y: 0 },
+              { delay: 0.15, duration: 0.3, ease: "easeOut" },
+              0.2 // Close before nav menu content
+            )}
           >
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.25, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: -15 },
+                { opacity: 1, y: 0 },
+                { delay: 0.2, duration: 0.25, ease: "easeOut" },
+                0.15 // Close first (reverse order)
+              )}
             >
               <NavButton
                 text={t("nav_menu_affiliates")}
@@ -102,9 +146,12 @@ export const NavMenu = observer(() => {
               />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.25, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: -15 },
+                { opacity: 1, y: 0 },
+                { delay: 0.25, duration: 0.25, ease: "easeOut" },
+                0.12 // Close second
+              )}
             >
               <NavButton
                 text={t("nav_menu_advertisers")}
@@ -113,9 +160,12 @@ export const NavMenu = observer(() => {
               />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.25, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: -15 },
+                { opacity: 1, y: 0 },
+                { delay: 0.3, duration: 0.25, ease: "easeOut" },
+                0.09 // Close third
+              )}
             >
               <NavButton
                 text={t("nav_menu_faq")}
@@ -124,9 +174,12 @@ export const NavMenu = observer(() => {
               />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.25, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: -15 },
+                { opacity: 1, y: 0 },
+                { delay: 0.35, duration: 0.25, ease: "easeOut" },
+                0.06 // Close fourth
+              )}
             >
               <NavButton
                 text={t("nav_menu_blog")}
@@ -135,9 +188,12 @@ export const NavMenu = observer(() => {
               />
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.25, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: -15 },
+                { opacity: 1, y: 0 },
+                { delay: 0.4, duration: 0.25, ease: "easeOut" },
+                0.03 // Close fifth (last button)
+              )}
             >
               <NavButton
                 text={t("nav_menu_careers")}
@@ -149,9 +205,12 @@ export const NavMenu = observer(() => {
 
           <motion.div
             className={styles.mobile_navButtonsContainer}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.3, ease: "easeOut" }}
+            {...getAnimationProps(
+              { opacity: 0, y: 20 },
+              { opacity: 1, y: 0 },
+              { delay: 0.45, duration: 0.3, ease: "easeOut" },
+              0.18 // Close after nav buttons container
+            )}
           >
             <NavButton
               text={t("nav_menu_login")}
@@ -179,9 +238,12 @@ export const NavMenu = observer(() => {
 
           <motion.div
             className={styles.socialButtonsContainer}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.3, ease: "easeOut" }}
+            {...getAnimationProps(
+              { opacity: 0, y: 20 },
+              { opacity: 1, y: 0 },
+              { delay: 0.5, duration: 0.3, ease: "easeOut" },
+              0.15 // Close after mobile buttons
+            )}
           >
             <SocialMediaButton variant="instagram" opacity="100%" />
             <SocialMediaButton variant="linkedIn" opacity="100%" />
@@ -193,9 +255,12 @@ export const NavMenu = observer(() => {
           {!isMobile && (
             <motion.div
               className={styles.columnContent}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.3, ease: "easeOut" }}
+              {...getAnimationProps(
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0 },
+                { delay: 0.55, duration: 0.3, ease: "easeOut" },
+                0.1 // Close last element first
+              )}
             >
               <p className={styles.columnTitle}>
                 [ {t("footer_general_inquiries")} ]
