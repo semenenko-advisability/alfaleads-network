@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieCard } from "@/components/ui/CookieCard";
 import { Analytics } from "@/components/analytics/Analytics";
+import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { routing } from "@/i18n/routing";
 import "@/styles/global.scss";
 import { ClientProviders } from "../providers/ClientProviders";
@@ -31,12 +32,14 @@ export default async function RootLayout(props: {
       <body>
         <Analytics />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ClientProviders>
-            <Header />
-            {children}
-            <Footer />
-            <CookieCard />
-          </ClientProviders>
+          <ErrorBoundary>
+            <ClientProviders>
+              <Header />
+              {children}
+              <Footer />
+              <CookieCard />
+            </ClientProviders>
+          </ErrorBoundary>
         </NextIntlClientProvider>
         <div id="modal" />
       </body>

@@ -585,5 +585,9 @@
   "link_copied": "Link copied",
   "read_the_article": "Read the article | Alfaleads Network",
   "more_news": "More news",
-  "advertiser_validation_website_link_invalid": "Invalid website link"
+  "advertiser_validation_website_link_invalid": "Invalid website link",
+  "error_boundary_title": "Something went wrong",
+  "error_boundary_description": "An unexpected error occurred. Please try reloading the page or return to the home page.",
+  "error_boundary_reload": "Reload page",
+  "error_boundary_go_home": "Go to home"
 }
