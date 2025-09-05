@@ -35,9 +35,6 @@ export const TestimonialsClient = ({
     placeholderData: initialTestimonials,
     staleTime: 30 * 60 * 1000, // 30 minutes
     gcTime: 60 * 60 * 1000,
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
   });
 
   const swiperRef = useRef<SwiperClass | null>(null);

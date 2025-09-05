@@ -20,7 +20,10 @@ export function ReactQueryProvider({ children }: ReactQueryProviderProps) {
             gcTime: 10 * 60 * 1000, // 10 minutes
             retry: 1,
             refetchOnWindowFocus: false,
-            refetchOnMount: false,
+            // Always refetch once after the component mounts on the client.
+            // This removes potential hydration mismatches while still
+            // allowing a generous staleTime for subsequent renders.
+            refetchOnMount: "always",
           },
         },
       })
