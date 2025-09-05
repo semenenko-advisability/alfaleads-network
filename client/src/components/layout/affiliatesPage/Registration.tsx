@@ -81,7 +81,7 @@ export const Registration = () => {
                 isActive={isActive}
                 isPrev={isPrev}
                 isNext={isNext}
-                onNext={isActive ? handleNext : undefined}
+                onNext={isActive ? handleNext : () => setActiveStep(i)}
                 onBack={isActive && i > 0 ? handlePrev : undefined}
                 activeStep={activeStep}
               />

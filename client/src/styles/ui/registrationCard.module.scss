@@ -20,8 +20,33 @@
   height: 100%;
   border-radius: 5px;
   z-index: 1;
-  transition: opacity 0.4s cubic-bezier(0.77, 0, 0.18, 1);
   pointer-events: auto;
+  transition: opacity 0.4s cubic-bezier(0.77, 0, 0.18, 1),
+    background-color 0.3s ease-in-out;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-highlight: none;
+  outline: none;
+  &:hover {
+    cursor: pointer;
+    background-color: #f72f81;
+  }
+}
+
+.backgroundColor1 {
+  background-color: #ff3b8b;
+}
+
+.backgroundColor2 {
+  background-color: #ff5097;
+}
+
+.backgroundColor3 {
+  background-color: #ff6ba8;
 }
 
 .verticalStepLabel {
@@ -114,10 +139,6 @@
   transition: opacity 0.4s 0.35s, transform 0.4s 0.35s;
 }
 
-// .translatedText {
-//   margin-left: 55px;
-// }
-
 .textActive {
   opacity: 1;
   transform: translateY(0);
@@ -204,10 +225,6 @@
   .verticalStepLabel {
     top: -150px;
     left: -2px;
-  }
-
-  .translatedText {
-    margin-left: 0;
   }
 
   .text {

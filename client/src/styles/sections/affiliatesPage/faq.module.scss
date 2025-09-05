@@ -47,6 +47,10 @@
   color: $color-text;
 }
 
+.buttonContainer {
+  margin-bottom: 9px;
+}
+
 @media (max-width: 1439px) {
   //1201
 }
@@ -107,6 +111,7 @@
   }
 
   .buttonContainer {
+    margin-bottom: 0;
     width: 328px;
   }
 }

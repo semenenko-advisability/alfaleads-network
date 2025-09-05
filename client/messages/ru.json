@@ -7,8 +7,8 @@
   "awards_title": "Награды",
   "testimonials_section_title": "Отзывы",
   "partners_section_title": "Партнеры",
-  "meet_connect_build_section_title": "Встречаемся. Общаемся. Создаем.",
-  "future_events_section_title": "Встретимся на конференциях",
+  "meet_connect_build_section_title": "Галерея",
+  "future_events_section_title": "Конференции",
   "media_partners_section_title": "Медиапартнеры",
   "whats_new_section_title": "Наши новости",
   "affiliates_section_title": "Аффилиаты",
@@ -81,9 +81,9 @@
         "title": "частые",
         "items": [
           {
-            "question": "У меня возникли сложности при прохождении регистрации, к кому обратиться?",
+            "question": "С какими источниками работает Alfaleads Network?",
             "answer": [
-              "Свяжитесь с нашей <support>Customer Care Team</support> либо напишите нам на почту <email>support@alfaleads.info</email>. Менеджеры оперативно помогут решить возникшую проблему."
+              "Мы работаем с SEO, ASO, UAC, FB, In-App и др. Если не нашли свой источник, обратитесь за уточнением к <support>Customer Care Team</support>."
             ]
           },
           {
@@ -93,9 +93,9 @@
             ]
           },
           {
-            "question": "С какими источниками работает Alfaleads Network?",
+            "question": "У меня возникли сложности при прохождении регистрации, к кому обратиться?",
             "answer": [
-              "Мы работаем с SEO, ASO, UAC, FB, In-App и др. Если не нашли свой источник, обратитесь за уточнением к <support>Customer Care Team</support>."
+              "Свяжитесь с нашей <support>Customer Care Team</support> либо напишите нам на почту <email>support@alfaleads.info</email>. Менеджеры оперативно помогут решить возникшую проблему."
             ]
           },
           {

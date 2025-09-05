@@ -1,11 +1,14 @@
-import { makeAutoObservable } from "mobx";
+import { action, makeAutoObservable } from "mobx";
 
 class StepStore {
   currentStep: number = 1;
   isFormSubmitted: boolean = false;
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, {
+      setCurrentStep: action,
+      setIsFormSubmitted: action,
+    });
   }
 
   setCurrentStep(step: number) {

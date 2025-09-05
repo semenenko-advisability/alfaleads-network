@@ -16,6 +16,12 @@
   color: $color-text;
 }
 
+@media (min-width: 1600px) {
+  .title {
+    width: 1232px;
+  }
+}
+
 .shareContainer {
   display: none;
 }

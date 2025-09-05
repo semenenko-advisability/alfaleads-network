@@ -7,8 +7,8 @@
   "awards_title": "Awards",
   "testimonials_section_title": "Testimonials",
   "partners_section_title": "Partners",
-  "meet_connect_build_section_title": "Meet. Connect. Build",
-  "future_events_section_title": "Future events",
+  "meet_connect_build_section_title": "Gallery",
+  "future_events_section_title": "Conferences",
   "media_partners_section_title": "Media partners",
   "whats_new_section_title": "What's new",
   "affiliates_section_title": "Affiliates",
@@ -79,9 +79,9 @@
         "title": "common",
         "items": [
           {
-            "question": "I’m having trouble completing the registration — who should I contact?",
+            "question": "What traffic sources does Alfaleads Network work with?",
             "answer": [
-              "Reach out to our <support>Customer Care Team</support> or email us at <email>support@alfaleads.info</email>. Our managers will help you resolve the issue quickly."
+              "We work with SEO, ASO, UAC, FB, In-App, etc. If you don’t see your traffic source listed, feel free to check with our <support>Customer Care Team</support>."
             ]
           },
           {
@@ -91,9 +91,9 @@
             ]
           },
           {
-            "question": "What traffic sources does Alfaleads Network work with?",
+            "question": "I’m having trouble completing the registration — who should I contact?",
             "answer": [
-              "We work with SEO, ASO, UAC, FB, In-App, etc. If you don’t see your traffic source listed, feel free to check with our <support>Customer Care Team</support>."
+              "Reach out to our <support>Customer Care Team</support> or email us at <email>support@alfaleads.info</email>. Our managers will help you resolve the issue quickly."
             ]
           },
           {

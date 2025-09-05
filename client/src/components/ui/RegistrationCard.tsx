@@ -28,10 +28,14 @@ export const RegistrationCard = ({
   onBack,
   activeStep,
 }: RegistrationCardProps) => {
-  const splittedText = text.split(" ");
-  const firstWord = splittedText.slice(0, 1).join(" ");
-  const otherPart = splittedText.slice(1).join(" ");
   const t = useTranslations();
+
+  const getClassName = (backgroundColor: string) => {
+    if (backgroundColor === "#FF3B8B") return styles.backgroundColor1;
+    if (backgroundColor === "#FF5097") return styles.backgroundColor2;
+    if (backgroundColor === "#FF6BA8") return styles.backgroundColor3;
+    return "";
+  };
 
   return (
     <div
@@ -44,13 +48,12 @@ export const RegistrationCard = ({
       style={{ backgroundColor: backgroundColor }}
     >
       <div
-        className={styles.overlay}
+        className={`${styles.overlay} ${getClassName(backgroundColor)}`}
         style={{
-          backgroundColor: backgroundColor,
           opacity: isActive ? 0 : 1,
           pointerEvents: isActive ? "none" : "auto",
-          transition: "opacity 0.4s cubic-bezier(.77,0,.18,1)",
         }}
+        onClick={!isActive && onNext ? onNext : undefined}
       />
       {!isActive && (
         <div
@@ -87,8 +90,7 @@ export const RegistrationCard = ({
             (isActive ? styles.textActive : styles.textInactive)
           }
         >
-          <span className={styles.translatedText}>{firstWord} </span>
-          {otherPart}
+          {text}
         </p>
       </div>
 

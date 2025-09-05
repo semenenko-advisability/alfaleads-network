@@ -1,20 +1,24 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, action, runInAction } from "mobx";
 
 class NavMenuStore {
   isOpen: boolean = false;
   isClosing: boolean = false;
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, {
+      toggleMenu: action,
+    });
   }
 
   toggleMenu = (value: boolean) => {
     if (!value && this.isOpen) {
       this.isClosing = true;
       setTimeout(() => {
-        this.isOpen = false;
-        this.isClosing = false;
-      }, 800); //total animation duration
+        runInAction(() => {
+          this.isOpen = false;
+          this.isClosing = false;
+        });
+      }, 800); // total animation duration
     } else if (value) {
       this.isOpen = true;
       this.isClosing = false;

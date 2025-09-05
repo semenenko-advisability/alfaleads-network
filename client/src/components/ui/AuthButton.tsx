@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { stepStore } from "@/store/stepStore";
 import { observer } from "mobx-react-lite";
+import { navMenuStore } from "@/store/navMenuStore";
 
 interface AuthButtonProps {
   text: string;
@@ -14,14 +15,14 @@ export const AuthButton = observer(({ text }: AuthButtonProps) => {
   const t = useTranslations("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleClickAffiliatesForm = () => {
-    stepStore.setCurrentStep(1);
-    return "/affiliates/form";
-  };
+  const isNavMenuOpen = navMenuStore.isOpen;
 
-  const handleClickAdvertisersForm = () => {
+  const handleLinkClick = () => {
     stepStore.setCurrentStep(1);
-    return "/advertisers/form";
+
+    if (isNavMenuOpen) {
+      navMenuStore.toggleMenu(false);
+    }
   };
 
   return (
@@ -44,15 +45,17 @@ export const AuthButton = observer(({ text }: AuthButtonProps) => {
       {isMenuOpen && (
         <div className={styles.dropdownMenu}>
           <Link
-            href={handleClickAffiliatesForm()}
+            href={"/affiliates/form"}
             className={styles.dropdownButton}
+            onClick={handleLinkClick}
           >
             {t("nav_menu_affiliates")}
           </Link>
 
           <Link
-            href={handleClickAdvertisersForm()}
+            href={"/advertisers/form"}
             className={styles.dropdownButton}
+            onClick={handleLinkClick}
           >
             {t("nav_menu_advertisers")}
           </Link>

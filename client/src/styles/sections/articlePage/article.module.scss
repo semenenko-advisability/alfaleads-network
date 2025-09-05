@@ -8,6 +8,12 @@
   column-gap: 84px;
 }
 
+@media (min-width: 1600px) {
+  .article {
+    grid-template-columns: 70% 1fr;
+  }
+}
+
 .shareContainer {
   grid-column: 2/3;
   grid-row: 1/2;
@@ -48,6 +54,12 @@
   grid-column: 1/2;
 }
 
+@media (min-width: 1600px) {
+  .imageContainer {
+    width: 100%;
+  }
+}
+
 .articleImage {
   position: absolute;
   border-radius: 5px;
@@ -63,9 +75,7 @@
 }
 
 .moreNewsbuttonContainer {
-  margin-top: 64px;
-  justify-self: start;
-  grid-column: 1/2;
+  display: none;
 }
 
 .articleSliderContainer {
@@ -242,7 +252,10 @@
   }
 
   .moreNewsbuttonContainer {
+    display: block;
     margin-top: 60px;
+    justify-self: start;
+    grid-column: 1/2;
   }
 }
 
