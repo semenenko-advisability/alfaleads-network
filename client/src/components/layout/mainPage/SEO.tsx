@@ -14,7 +14,13 @@ export const SEO = async () => {
           <span style={{ display: "block" }}>{t("seo_title_3")}</span>
         </h2>
 
-        <ActionButton href="/affiliates" text={t("affiliates")} width="142px" />
+        <div className={styles.actionButton}>
+          <ActionButton
+            href="/affiliates"
+            text={t("affiliates")}
+            width="142px"
+          />
+        </div>
       </div>
 
       <div className={styles.contentContainer}>

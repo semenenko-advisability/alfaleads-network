@@ -42,6 +42,10 @@
   align-items: flex-end;
 }
 
+.actionButton {
+  margin-bottom: 10px;
+}
+
 .seoTitle {
   font-size: 48px;
   font-weight: 600;
@@ -187,6 +191,10 @@
     flex-direction: row;
     gap: 78px;
     align-items: flex-end;
+  }
+
+  .topActionButton {
+    margin-bottom: 10px;
   }
 }
 
