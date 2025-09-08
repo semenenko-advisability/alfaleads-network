@@ -40,10 +40,10 @@ export const Header = observer(() => {
       setIsVisible(true);
       return;
     }
-
+    const windowHeight = window.innerHeight;
     const currentScrollY = window.scrollY;
     const isMobile = window.innerWidth <= 768;
-    const scrollThreshold = isMobile ? 80 : 100;
+    const scrollThreshold = isMobile ? windowHeight : windowHeight;
 
     // Update the flag indicating whether the scroll position passed the threshold
     setHasScrolledPastThreshold(currentScrollY > scrollThreshold);
