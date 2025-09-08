@@ -92,7 +92,6 @@
   width: 955px;
   height: 537px;
   object-fit: cover;
-  overflow: visible;
   top: -180px;
   left: -210px;
   z-index: -1;
@@ -119,6 +118,10 @@
   .actionText {
     font-size: 67px;
   }
+
+  .video {
+    left: -390px;
+  }
 }
 
 @media (max-width: 1200px) {
@@ -130,11 +133,10 @@
 
   .video {
     position: absolute;
-    width: 695px;
+    width: 805px;
     height: 437px;
     top: -519px;
-    left: 361px;
-    overflow: hidden;
+    left: 260px;
   }
 
   .contentContainer {
@@ -161,7 +163,7 @@
   .video {
     position: relative;
     top: 0;
-    left: 20%;
+    left: 0;
   }
 
   .contentContainer {

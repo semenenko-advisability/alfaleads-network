@@ -6,10 +6,8 @@ import type { YandexMetricaInitOptions } from "@/types/global";
 
 export const Analytics = () => {
   const { isAccepted } = useCookieConsent();
-  const measurementId =
-    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-  const yandexCounterId =
-    process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
+  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const yandexCounterId = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
 
   // Типизированная конфигурация для Яндекс.Метрики
   const yandexConfig: YandexMetricaInitOptions = {
@@ -23,13 +21,9 @@ export const Analytics = () => {
   const isCorrectDomain = () => {
     if (typeof window === "undefined") return false;
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-    const currentOrigin = window.location.origin;
+    const allowedDomains = ["https://alfaleads.net"];
 
-    return (
-      baseUrl === "https://alfaleads.net" &&
-      currentOrigin === "https://alfaleads.net"
-    );
+    return allowedDomains.includes(window.location.origin);
   };
 
   // if domain is correct and user has accepted cookies, load analytics
