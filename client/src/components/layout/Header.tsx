@@ -27,11 +27,12 @@ export const Header = observer(() => {
   const nextLocale = currentLocale === "en" ? "ru" : "en";
   const isFormPage = pathname.includes("/form");
   const welcomePage = "/";
+  const windowHeight = window.innerHeight;
 
   //update hasScrolledPastThreshold when the pathname changes
   useEffect(() => {
     const isMobile = window.innerWidth <= 768;
-    const scrollThreshold = isMobile ? 80 : 100;
+    const scrollThreshold = isMobile ? windowHeight : windowHeight;
     setHasScrolledPastThreshold(window.scrollY > scrollThreshold);
   }, [pathname]);
 
@@ -40,7 +41,6 @@ export const Header = observer(() => {
       setIsVisible(true);
       return;
     }
-    const windowHeight = window.innerHeight;
     const currentScrollY = window.scrollY;
     const isMobile = window.innerWidth <= 768;
     const scrollThreshold = isMobile ? windowHeight : windowHeight;
