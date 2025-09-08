@@ -19,12 +19,21 @@ export const Header = observer(() => {
   const currentLocale = useLocale();
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [hasScrolledPastThreshold, setHasScrolledPastThreshold] =
+    useState(false);
 
   const isNavMenuOpen = navMenuStore.isOpen;
 
   const nextLocale = currentLocale === "en" ? "ru" : "en";
   const isFormPage = pathname.includes("/form");
   const welcomePage = "/";
+
+  //update hasScrolledPastThreshold when the pathname changes
+  useEffect(() => {
+    const isMobile = window.innerWidth <= 768;
+    const scrollThreshold = isMobile ? 80 : 100;
+    setHasScrolledPastThreshold(window.scrollY > scrollThreshold);
+  }, [pathname]);
 
   const handleScroll = useCallback(() => {
     if (isNavMenuOpen) {
@@ -35,6 +44,9 @@ export const Header = observer(() => {
     const currentScrollY = window.scrollY;
     const isMobile = window.innerWidth <= 768;
     const scrollThreshold = isMobile ? 80 : 100;
+
+    // Update the flag indicating whether the scroll position passed the threshold
+    setHasScrolledPastThreshold(currentScrollY > scrollThreshold);
 
     if (currentScrollY < 10) {
       setIsVisible(true);
@@ -84,6 +96,10 @@ export const Header = observer(() => {
     <header
       className={`${styles.header} ${
         isVisible ? styles.visible : styles.hidden
+      } ${
+        hasScrolledPastThreshold
+          ? styles.filledBackground
+          : styles.transparentBackground
       }`}
     >
       <Link

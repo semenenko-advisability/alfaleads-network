@@ -12,14 +12,8 @@
   align-items: center;
   padding: 0 80px;
   z-index: 1000000;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 1) 10%,
-    rgba(0, 0, 0, 0) 40%
-  );
   transform: translateY(0);
-  transition: transform 0.3s ease-in-out;
-
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
   &.visible {
     transform: translateY(0);
   }
@@ -27,6 +21,19 @@
   &.hidden {
     transform: translateY(-100%);
   }
+}
+
+.transparentBackground {
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 3, 3, 1) 0%,
+    rgba(3, 3, 3, 0.5) 50%,
+    rgba(3, 3, 3, 0) 100%
+  );
+}
+
+.filledBackground {
+  background-color: #030303;
 }
 
 .logoContainer {
