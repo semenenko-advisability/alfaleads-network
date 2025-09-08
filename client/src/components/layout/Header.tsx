@@ -27,7 +27,7 @@ export const Header = observer(() => {
   const nextLocale = currentLocale === "en" ? "ru" : "en";
   const isFormPage = pathname.includes("/form");
   const welcomePage = "/";
-  const windowHeight = window.innerHeight;
+  const windowHeight = typeof window !== "undefined" ? window.innerHeight : 0;
 
   //update hasScrolledPastThreshold when the pathname changes
   useEffect(() => {
