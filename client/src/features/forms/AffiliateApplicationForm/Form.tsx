@@ -156,9 +156,12 @@ export const Form = observer(() => {
       let message = t("form_error_retry");
 
       if (typeof error === "object" && error !== null && "response" in error) {
+        const responseData = (error as any).response?.data;
+
         const serverError =
-          (error as any).response?.data?.errorData?.error ||
-          (error as any).response?.data?.error;
+          responseData?.errorData?.error ||
+          responseData?.data?.error ||
+          responseData?.error;
 
         if (serverError === "This email is already registered") {
           message = t("form_error_email_exists");
