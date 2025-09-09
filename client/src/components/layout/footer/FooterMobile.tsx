@@ -117,7 +117,7 @@ export const FooterMobile = () => {
               alt="Alfaleads Network"
               width={70}
               height={32}
-              priority
+              loading="lazy"
             />
             <small className={styles.columnTitle}>
               {t("footer_copyright")} {!isSmallScreen && "2025"}

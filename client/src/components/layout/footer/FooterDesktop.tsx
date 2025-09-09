@@ -22,7 +22,7 @@ export const FooterDesktop = () => {
             alt="Alfaleads Network"
             width={100}
             height={50}
-            priority
+            loading="lazy"
           />
         </Link>
       </div>
