@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CookieCard } from "@/components/ui/CookieCard";
 import { Analytics } from "@/features/analytics/Analytics";
+import { getCSPNonce } from "@/hooks/useCSPNonce";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { routing } from "@/i18n/routing";
 import "@/styles/global.scss";
@@ -21,6 +22,8 @@ export default async function RootLayout(props: {
 
   const messages = await getMessages({ locale });
 
+  const nonce = await getCSPNonce();
+
   return (
     <html lang={locale}>
       <head>
@@ -30,7 +33,7 @@ export default async function RootLayout(props: {
         <link rel="manifest" href="/favicons/site.webmanifest" />
       </head>
       <body>
-        <Analytics />
+        <Analytics nonce={nonce} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ErrorBoundary>
             <ClientProviders>

@@ -4,7 +4,11 @@ import Script from "next/script";
 import { useCookieConsent } from "@/hooks/useCookieConsent";
 import type { YandexMetricaInitOptions } from "@/types/global";
 
-export const Analytics = () => {
+interface AnalyticsProps {
+  nonce?: string;
+}
+
+export const Analytics = ({ nonce }: AnalyticsProps) => {
   const { isAccepted } = useCookieConsent();
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const yandexCounterId = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
@@ -61,10 +65,15 @@ export const Analytics = () => {
       {!isGAInitialized && (
         <>
           <Script
+            nonce={nonce}
             src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
             strategy="afterInteractive"
           />
-          <Script id="google-analytics" strategy="afterInteractive">
+          <Script
+            id="google-analytics"
+            strategy="afterInteractive"
+            nonce={nonce}
+          >
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
@@ -83,7 +92,7 @@ export const Analytics = () => {
 
       {/* Yandex Metrica */}
       {!isYMInitialized && (
-        <Script id="yandex-metrica" strategy="afterInteractive">
+        <Script id="yandex-metrica" strategy="afterInteractive" nonce={nonce}>
           {`
             (function(m,e,t,r,i,k,a){
               m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
