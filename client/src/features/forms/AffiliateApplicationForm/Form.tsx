@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useForm } from "react-hook-form";
 import { StepOne } from "./steps/stepOne";
@@ -19,6 +18,7 @@ import { FormCheckbox } from "@/components/ui/FormCheckbox";
 import { useLocale, useTranslations } from "next-intl";
 import { postAffiliateApplicationFormData } from "@/lib/postAffiliateApplicationFormData";
 import { useState, useCallback } from "react";
+import { extractServerError } from "@/lib/extractServerError";
 
 export const Form = observer(() => {
   const locale = useLocale();
@@ -155,17 +155,9 @@ export const Form = observer(() => {
 
       let message = t("form_error_retry");
 
-      if (typeof error === "object" && error !== null && "response" in error) {
-        const responseData = (error as any).response?.data;
-
-        const serverError =
-          responseData?.errorData?.error ||
-          responseData?.data?.error ||
-          responseData?.error;
-
-        if (serverError === "This email is already registered") {
-          message = t("form_error_email_exists");
-        }
+      const serverError = extractServerError(error);
+      if (serverError === "This email is already registered") {
+        message = t("form_error_email_exists");
       }
 
       setErrorMessage(message);

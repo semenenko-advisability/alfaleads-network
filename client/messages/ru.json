@@ -480,7 +480,8 @@
   "next_button": "Далее",
   "submit_button": "Зарегистрироваться",
   "form_submitting": "Отправка...",
-  "form_error_retry": "Ошибка!",
+  "form_error_retry": "Что-то пошло не так. Попробуйте ещё раз.",
+  "form_error_email_exists": "Такой e-mail уже зарегистрирован.",
   "advertisers_title": "Для сильного продукта —\nкачественный трафик",
   "advertisers_action_highlight": "Вы знаете свой оффер.",
   "advertisers_action_text": "Мы знаем, как его масштабировать.",
@@ -592,6 +593,5 @@
   "error_boundary_title": "Что-то пошло не так",
   "error_boundary_description": "Произошла неожиданная ошибка. Попробуйте перезагрузить страницу или вернуться на главную.",
   "error_boundary_reload": "Перезагрузить страницу",
-  "error_boundary_go_home": "На главную",
-  "form_error_email_exists": "Этот email уже зарегистрирован"
+  "error_boundary_go_home": "На главную"
 }

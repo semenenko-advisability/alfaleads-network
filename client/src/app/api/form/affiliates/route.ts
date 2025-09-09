@@ -292,9 +292,16 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       } else if (status && status >= 500) {
+        const specificError =
+          (errorData && typeof errorData === "object" && "error" in errorData
+            ? (errorData as any).error
+            : undefined) || undefined;
+
         return NextResponse.json(
           {
-            error: "Affise API server error. Please try again later.",
+            error:
+              specificError ||
+              "Affise API server error. Please try again later.",
             details: errorData || error.message,
           },
           { status: 502 }
