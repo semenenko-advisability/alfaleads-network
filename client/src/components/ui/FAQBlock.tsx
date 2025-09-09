@@ -53,7 +53,7 @@ export const FAQBlock = ({
         const tag = domNode.name as keyof typeof LINKS;
         const href = LINKS[tag][locale] || LINKS[tag].en;
         const isExternalLink =
-          href.startsWith("http") || href.startsWith("mailto:");
+          href.startsWith("http://") || href.startsWith("https://");
 
         return (
           <a
