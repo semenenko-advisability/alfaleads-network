@@ -1,59 +1,91 @@
 # Alfaleads Network
 
-## Project Structure
+## Общая структура репозитория
 
-```
+```text
 alfaleads-network/
-│
-├── client/   # Frontend (Next.js, React, TypeScript)
+├── client/      # Next.js фронтенд
+│   ├── public/  # статические файлы (иконки, шрифты, media и т.д.)
 │   ├── src/
-│   ├── public/
-│   ├── ...
-│   └── package.json
-│
-├── server/   # Backend (Strapi)
+│   │   ├── app/             # маршруты (app-router)
+│   │   ├── components/      # общие и layout-компоненты
+│   │   ├── features/        # feature-модули (формы, аналитика и др.)
+│   │   ├── hooks/           # кастомные React-хуки
+│   │   ├── constants/       # константы / данные для UI
+│   │   ├── lib/             # функции работы с API Strapi
+│   │   ├── store/           # MobX-сторы
+│   │   ├── styles/          # SCSS-стили (BEM + modules)
+│   │   └── types/           # типы TypeScript
 │   └── ...
-│
+├── server/      # Strapi бэкенд
+│   └── ...
 └── README.md
 ```
 
-## Running the Client (Frontend)
+## Быстрый старт
 
-Go to the `client` folder and install dependencies:
+Минимальные требования: Node.js >= 18, npm >= 9.
+
+1. Склонируйте репозиторий и установите зависимости:
+
+```bash
+git clone git@github.com:alfaleads/alfaleads-network.git
+cd alfaleds-network
+npm install # устанавливаются root-зависимости для husky и lint-staged
+```
+
+2. Запуск фронтенда (Next.js):
 
 ```bash
 cd client
 npm install
-```
-
-To start the development server:
-
-```bash
+# при необходимости скопируйте файл окружения
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+По умолчанию приложение будет доступно на http://localhost:3000.
 
-### Other commands
-
-- `npm run build` — build the production version
-- `npm start` — run the production build
-- `npm run lint` — run the linter
-
-## Running the Server (Backend)
+3. Запуск бэкенда (Strapi):
 
 ```bash
 cd server
 npm install
-```
-
-To start the development server:
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:1337/admin](http://localhost:1337/admin) in your browser.
+Strapi поднимется на http://localhost:1337 (админ-панель http://localhost:1337/admin).
 
-Enter email and password to log in
----
+## Основные скрипты клиента
+
+Все команды выполняются из директории `client`.
+
+| Скрипт          | Описание                                                  |
+| --------------- | --------------------------------------------------------- |
+| `npm run dev`   | Запуск dev-сервера c hot-reload                           |
+| `npm run build` | Production-сборка                                         |
+| `npm start`     | Запуск production-сборки (предварительно `npm run build`) |
+| `npm run lint`  | ESLint + Stylelint                                        |
+
+## Переменные окружения клиента
+
+| Переменная            | Описание                            |
+| --------------------- | ----------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Базовый URL Strapi API              |
+| `NEXT_PUBLIC_GTM_ID`  | ID Google Tag Manager (опционально) |
+
+Все переменные перечислены в `client/.env.example`.
+
+## Архитектура фронтенда
+
+Код организован по feature-first принципу. Структура `client/src`:
+
+- `app` – маршрутизация и серверные компоненты / layout.
+- `components` – переиспользуемые UI-и layout-компоненты.
+- `features` – крупные блоки с собственной логикой (формы регистрации, аналитика и т.д.).
+- `hooks` – кастомные хуки.
+- `lib` – работа с внешними API (fetch\*).
+- `store` – глобальное состояние на MobX.
+- `styles` – SCSS-модули и глобальные переменные.
+- `constants` – статические данные / enum-ы.
+- `types` – декларации TS для сущностей, приходящих из Strapi.
