@@ -12,6 +12,7 @@ interface SubmitButtonProps {
   onSubmit?: () => void;
   isLoading?: boolean;
   hasError?: boolean;
+  errorMessage?: string | null;
   isSuccess?: boolean;
 }
 
@@ -23,6 +24,7 @@ export const SubmitButton = observer(
     onSubmit,
     isLoading = false,
     hasError = false,
+    errorMessage = null,
     isSuccess = false,
   }: SubmitButtonProps) => {
     const currentStep = stepStore.currentStep;
@@ -48,7 +50,7 @@ export const SubmitButton = observer(
         return t("form_submitting");
       }
       if (hasError) {
-        return t("form_error_retry");
+        return errorMessage;
       }
       return isLastStep ? t("submit_button") : t("next_button");
     };

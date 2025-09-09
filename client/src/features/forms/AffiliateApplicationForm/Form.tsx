@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { useForm } from "react-hook-form";
 import { StepOne } from "./steps/stepOne";
@@ -25,6 +26,7 @@ export const Form = observer(() => {
   const isEn = locale === "en";
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const totalSteps = 3;
@@ -133,6 +135,7 @@ export const Form = observer(() => {
     try {
       setIsLoading(true);
       setHasError(false);
+      setErrorMessage(null);
       setIsSuccess(false);
 
       console.log("Form submitted:", data);
@@ -149,6 +152,20 @@ export const Form = observer(() => {
       }, 3000);
     } catch (error) {
       console.error("Form submission failed", error);
+
+      let message = t("form_error_retry");
+
+      if (typeof error === "object" && error !== null && "response" in error) {
+        const serverError =
+          (error as any).response?.data?.errorData?.error ||
+          (error as any).response?.data?.error;
+
+        if (serverError === "This email is already registered") {
+          message = t("form_error_email_exists");
+        }
+      }
+
+      setErrorMessage(message);
       setHasError(true);
 
       setTimeout(() => {
@@ -205,6 +222,7 @@ export const Form = observer(() => {
           onSubmit={() => handleSubmit(onSubmit)()}
           isLoading={isLoading}
           hasError={hasError}
+          errorMessage={errorMessage}
           isSuccess={isSuccess}
         />
 

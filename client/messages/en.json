@@ -589,5 +589,6 @@
   "error_boundary_title": "Something went wrong",
   "error_boundary_description": "An unexpected error occurred. Please try reloading the page or return to the home page.",
   "error_boundary_reload": "Reload page",
-  "error_boundary_go_home": "Go to home"
+  "error_boundary_go_home": "Go to home",
+  "form_error_email_exists": "This email is already registered"
 }

@@ -592,5 +592,6 @@
   "error_boundary_title": "Что-то пошло не так",
   "error_boundary_description": "Произошла неожиданная ошибка. Попробуйте перезагрузить страницу или вернуться на главную.",
   "error_boundary_reload": "Перезагрузить страницу",
-  "error_boundary_go_home": "На главную"
+  "error_boundary_go_home": "На главную",
+  "form_error_email_exists": "Этот email уже зарегистрирован"
 }
