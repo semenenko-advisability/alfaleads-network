@@ -297,6 +297,10 @@ export async function POST(request: Request) {
             ? (errorData as any).error
             : undefined) || undefined;
 
+        // Convert known business error to 409 to prevent Cloudflare from masking body
+        const statusCode =
+          specificError === "This email is already registered" ? 409 : 502;
+
         return NextResponse.json(
           {
             error:
@@ -304,7 +308,7 @@ export async function POST(request: Request) {
               "Affise API server error. Please try again later.",
             details: errorData || error.message,
           },
-          { status: 502 }
+          { status: statusCode }
         );
       } else {
         return NextResponse.json(
