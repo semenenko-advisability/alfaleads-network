@@ -472,6 +472,7 @@
   "validation_username_required": "At least one username is required",
   "validation_set_upload": "Only one file is allowed",
   "validation_documents_max": "Maximum 7 files allowed",
+  "validation_max_length": "Maximum 255 characters",
   "step_counter": "Step",
   "back_button": "Back",
   "next_button": "Next",

@@ -475,6 +475,7 @@
   "validation_username_required": "Укажите хотя бы одно имя пользователя",
   "validation_set_upload": "Допустимо загружать только один файл",
   "validation_documents_max": "Можно загрузить не более 7 файлов",
+  "validation_max_length": "Максимум 255 символов",
   "step_counter": "Шаг",
   "back_button": "Назад",
   "next_button": "Далее",
