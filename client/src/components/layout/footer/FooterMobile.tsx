@@ -57,6 +57,13 @@ export const FooterMobile = () => {
                 link="https://alfaleadsgroup.com/career/"
               />
             </li>
+            <li>
+              <NavButton
+                text={t("footer_contact_pr")}
+                position="footer"
+                link="mailto:pr@alfaleads.net"
+              />
+            </li>
           </ul>
         </nav>
 
@@ -122,7 +129,13 @@ export const FooterMobile = () => {
             <small className={styles.columnTitle}>
               {t("footer_copyright")} {!isSmallScreen && "2025"}
               {isSmallScreen && (
-                <span style={{ display: "flex", justifyContent: "end" }}>
+                <span
+                  style={{
+                    display: "flex",
+                    justifyContent: "start",
+                    marginTop: "7px",
+                  }}
+                >
                   2025
                 </span>
               )}
