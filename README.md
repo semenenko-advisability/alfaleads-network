@@ -26,12 +26,10 @@ alfaleads-network/
 
 Минимальные требования: Node.js >= 18, npm >= 9.
 
-1. Склонируйте репозиторий и установите зависимости:
+1. Склонируйте репозиторий:
 
 ```bash
-git clone git@github.com:alfaleads/alfaleads-network.git
-cd alfaleds-network
-npm install # устанавливаются root-зависимости для husky и lint-staged
+git clone ...
 ```
 
 2. Запуск фронтенда (Next.js):
