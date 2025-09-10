@@ -121,7 +121,7 @@ export const FooterMobile = () => {
             />
             <small className={styles.columnTitle}>
               {t("footer_copyright")} {!isSmallScreen && "2025"}
-              {!isEn && isSmallScreen && (
+              {isSmallScreen && (
                 <span style={{ display: "flex", justifyContent: "end" }}>
                   2025
                 </span>
