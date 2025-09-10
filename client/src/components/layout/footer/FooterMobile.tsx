@@ -114,7 +114,10 @@ export const FooterMobile = () => {
           </div>
         </div>
 
-        <div className={styles.rowContainer} style={{ marginTop: "39px" }}>
+        <div
+          className={styles.rowContainer}
+          style={{ marginTop: "39px", minHeight: "121px" }}
+        >
           <div
             className={styles.columnContent}
             style={{ display: "flex", justifyContent: "space-between" }}
@@ -133,7 +136,6 @@ export const FooterMobile = () => {
                   style={{
                     display: "flex",
                     justifyContent: "start",
-                    marginTop: "7px",
                   }}
                 >
                   2025
@@ -142,7 +144,11 @@ export const FooterMobile = () => {
             </small>
           </div>
 
-          <nav className={styles.columnContent} aria-label="Legal links">
+          <nav
+            className={styles.columnContent}
+            aria-label="Legal links"
+            style={{ marginTop: "auto" }}
+          >
             <ul>
               <li>
                 <NavButton
