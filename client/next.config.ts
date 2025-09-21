@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
                   : ` 'nonce-${nonce}'`
               }`,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com http://localhost:1337 https://mc.yandex.ru https://mc.yandex.com",
+              "img-src 'self' data: blob: https://ingenious-birthday-f607c6cbd8.strapiapp.com https://ingenious-birthday-f607c6cbd8.media.strapiapp.com http://localhost:1337 https://mc.yandex.ru https://mc.yandex.com https://www.google.com https://www.google.pl https://www.googleadservices.com https://googleads.g.doubleclick.net",
               "frame-src 'self' https://mc.yandex.ru https://mc.yandex.com",
               "font-src 'self' data:",
               "connect-src 'self' https://ingenious-birthday-f607c6cbd8.strapiapp.com https://dev-automation.alfaprojects.net https://api.hsforms.com https://staff.alfaleads.tech https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://region1.analytics.google.com https://mc.yandex.ru https://mc.yandex.com",
