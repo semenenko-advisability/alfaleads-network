@@ -1,7 +1,5 @@
 "use client";
-import { useEffect } from "react";
 import Script from "next/script";
-import { useCookieConsent } from "@/hooks/useCookieConsent";
 import type { YandexMetricaInitOptions } from "@/types/global";
 
 interface AnalyticsProps {
@@ -9,7 +7,6 @@ interface AnalyticsProps {
 }
 
 export const Analytics = ({ nonce }: AnalyticsProps) => {
-  const { isAccepted } = useCookieConsent();
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const yandexCounterId = process.env.NEXT_PUBLIC_YANDEX_METRICA_ID;
 
@@ -30,34 +27,10 @@ export const Analytics = ({ nonce }: AnalyticsProps) => {
     return allowedDomains.includes(window.location.origin);
   };
 
-  // if domain is correct and user has accepted cookies, load analytics
-  const shouldLoadAnalytics = isCorrectDomain() && isAccepted;
-
   const isGAInitialized = typeof window !== "undefined" && !!window.gtag;
   const isYMInitialized = typeof window !== "undefined" && !!window.ym;
 
-  useEffect(() => {
-    if (shouldLoadAnalytics && typeof window !== "undefined") {
-      // update cookie consent for GA if it's loaded
-      if (isGAInitialized) {
-        window.gtag("consent", "update", {
-          analytics_storage: "granted",
-          ad_storage: "granted",
-        });
-        console.log("Google Analytics enabled with user consent");
-      }
-
-      // Log if Yandex Metrica is loaded
-      if (isYMInitialized) {
-        console.log("Yandex Metrica enabled with user consent");
-      }
-    }
-  }, [shouldLoadAnalytics, isGAInitialized, isYMInitialized]);
-
-  // if conditions are not met, do not load scripts
-  if (!shouldLoadAnalytics) {
-    return null;
-  }
+  if (!isCorrectDomain()) return null;
 
   return (
     <>
@@ -77,11 +50,6 @@ export const Analytics = ({ nonce }: AnalyticsProps) => {
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
-              
-              gtag('consent', 'default', {
-                analytics_storage: 'denied',
-                ad_storage: 'denied'
-              });
               
               gtag('js', new Date());
               gtag('config', '${measurementId}');
