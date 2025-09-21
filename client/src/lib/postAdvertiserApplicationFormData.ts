@@ -34,17 +34,13 @@ export const postAdvertiserApplicationFormData = async (
       name: "LEGAL_CONSENT.subscription_type_9875866",
       value: data.termsAndConditions ? "true" : "false",
     },
-    // UTM and attribution
+    // UTM
+    { name: "full_url", value: attribution.full_url || "" },
     { name: "utm_source", value: attribution.utm_source || "" },
     { name: "utm_medium", value: attribution.utm_medium || "" },
     { name: "utm_campaign", value: attribution.utm_campaign || "" },
-    { name: "utm_term", value: attribution.utm_term || "" },
     { name: "utm_content", value: attribution.utm_content || "" },
-    { name: "initial_referrer", value: attribution.initial_referrer || "" },
-    {
-      name: "initial_landing_page",
-      value: attribution.initial_landing_page || "",
-    },
+    { name: "utm_term", value: attribution.utm_term || "" },
   ];
 
   const legalConsentOptions = {

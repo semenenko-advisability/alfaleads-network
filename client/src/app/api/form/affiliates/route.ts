@@ -163,14 +163,13 @@ export async function POST(request: Request) {
     const newsletter = formData.get("newsletter") === "true";
     const discovery_info = formData.get("discovery_info") as string;
 
-    // Parse UTM and attribution fields
+    // Parse UTM
+    const full_url = formData.get("full_url") as string;
     const utm_source = formData.get("utm_source") as string;
     const utm_medium = formData.get("utm_medium") as string;
     const utm_campaign = formData.get("utm_campaign") as string;
-    const utm_term = formData.get("utm_term") as string;
     const utm_content = formData.get("utm_content") as string;
-    const initial_referrer = formData.get("initial_referrer") as string;
-    const initial_landing_page = formData.get("initial_landing_page") as string;
+    const utm_term = formData.get("utm_term") as string;
 
     // Upload documents
     const docs = formData.getAll("documents") as File[];
@@ -248,14 +247,13 @@ export async function POST(request: Request) {
       target_countries,
       newsletter,
       discovery_info,
-      // UTM and attribution data
+      // UTM
+      full_url,
       utm_source,
       utm_medium,
       utm_campaign,
-      utm_term,
       utm_content,
-      initial_referrer,
-      initial_landing_page,
+      utm_term,
     };
 
     console.log("[Affise payload]", JSON.stringify(payload, null, 2));

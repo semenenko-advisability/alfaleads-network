@@ -27,19 +27,16 @@ export const postAffiliateApplicationFormData = async (
 
   // Attach attribution
   const attribution = getInitialAttributionFromCookies();
+  if (attribution.full_url) formData.append("full_url", attribution.full_url);
   if (attribution.utm_source)
     formData.append("utm_source", attribution.utm_source);
   if (attribution.utm_medium)
     formData.append("utm_medium", attribution.utm_medium);
   if (attribution.utm_campaign)
     formData.append("utm_campaign", attribution.utm_campaign);
-  if (attribution.utm_term) formData.append("utm_term", attribution.utm_term);
   if (attribution.utm_content)
     formData.append("utm_content", attribution.utm_content);
-  if (attribution.initial_referrer)
-    formData.append("initial_referrer", attribution.initial_referrer);
-  if (attribution.initial_landing_page)
-    formData.append("initial_landing_page", attribution.initial_landing_page);
+  if (attribution.utm_term) formData.append("utm_term", attribution.utm_term);
 
   // Add documents
   if (data.documents && data.documents.length > 0) {

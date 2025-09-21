@@ -57,14 +57,9 @@ export default function middleware(request: NextRequest) {
     const hasAnyUtm = Object.values(utmParams).some(Boolean);
     console.log("🎯 [Middleware] Has UTM params:", hasAnyUtm);
 
-    // Initial landing page
-    console.log("🏠 [Middleware] Setting initial landing page");
-    setIfAbsent("initial_landing_page", url.toString());
-
-    // Initial referrer (external), note: header can be null on direct visits
-    const referer = request.headers.get("referer");
-    console.log("🔗 [Middleware] Referrer header:", referer || "null");
-    setIfAbsent("initial_referrer", referer || "");
+    // Set full_url
+    console.log("🏠 [Middleware] Setting full_url");
+    setIfAbsent("full_url", url.toString());
 
     // Persist UTM params only on first visit
     if (hasAnyUtm) {
