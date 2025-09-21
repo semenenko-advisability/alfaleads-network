@@ -21,6 +21,7 @@ export const TextArea = ({
     <label className={styles.textArea}>
       <span className={styles.textAreaLabel}>{label}</span>
       <textarea
+        id={`textarea-${label}`}
         className={
           errorMessage
             ? `${styles.textAreaInput} ${styles.textAreaInputError}`

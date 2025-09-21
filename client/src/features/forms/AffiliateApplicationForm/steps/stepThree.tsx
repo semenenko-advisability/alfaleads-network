@@ -6,8 +6,6 @@ import { Select } from "@/components/ui/Select";
 import { useLocale, useTranslations } from "next-intl";
 import { Input } from "@/components/ui/Input";
 import { getBoolean } from "@/constants/boolean";
-// import { fetchCountries } from "@/lib/fetchCountries";
-// import { useEffect, useState } from "react";
 import { getCountryOptions } from "@/constants/countries";
 
 interface StepThreeProps {
@@ -15,20 +13,11 @@ interface StepThreeProps {
 }
 
 export const StepThree = ({ control }: StepThreeProps) => {
-  // const [countries, setCountries] = useState([]);
   const locale = useLocale();
   const t = useTranslations();
   const countryOptions = getCountryOptions(locale);
   const verticals = getVerticals(t);
   const booleanOptions = getBoolean(t);
-
-  // useEffect(() => {
-  //   const fetchCountriesData = async () => {
-  //     const countries = await fetchCountries();
-  //     setCountries(countries);
-  //   };
-  //   fetchCountriesData();
-  // }, []);
 
   return (
     <>

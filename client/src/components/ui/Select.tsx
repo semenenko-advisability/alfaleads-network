@@ -182,7 +182,7 @@ export const Select = ({
               </span>
             ))}
             <input
-              id="select-input"
+              id={`select-input-${label}`}
               type="text"
               placeholder={getPlaceholder()}
               value={searchTerm}
