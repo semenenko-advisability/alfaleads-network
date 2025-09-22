@@ -1,5 +1,5 @@
-@import "./variables";
-@import "./video-controls";
+@use "./variables" as *;
+@use "./video-controls" as *;
 
 html {
   scroll-behavior: smooth;

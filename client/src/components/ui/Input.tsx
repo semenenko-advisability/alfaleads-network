@@ -37,6 +37,7 @@ export const Input = ({
       <span className={styles.label}>{label}</span>
       <div className={styles.inputContainer}>
         <input
+          id={`input-${label}`}
           type={inputType}
           placeholder={placeholder}
           value={value}

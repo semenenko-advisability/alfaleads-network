@@ -163,6 +163,14 @@ export async function POST(request: Request) {
     const newsletter = formData.get("newsletter") === "true";
     const discovery_info = formData.get("discovery_info") as string;
 
+    // Parse UTM
+    const full_url = formData.get("full_url") as string;
+    const utm_source = formData.get("utm_source") as string;
+    const utm_medium = formData.get("utm_medium") as string;
+    const utm_campaign = formData.get("utm_campaign") as string;
+    const utm_content = formData.get("utm_content") as string;
+    const utm_term = formData.get("utm_term") as string;
+
     // Upload documents
     const docs = formData.getAll("documents") as File[];
     let stats: string[] = [];
@@ -239,6 +247,13 @@ export async function POST(request: Request) {
       target_countries,
       newsletter,
       discovery_info,
+      // UTM
+      full_url,
+      utm_source,
+      utm_medium,
+      utm_campaign,
+      utm_content,
+      utm_term,
     };
 
     console.log("[Affise payload]", JSON.stringify(payload, null, 2));

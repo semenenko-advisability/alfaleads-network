@@ -140,6 +140,7 @@ export const FileUpload = ({
         onClick={handleClick}
       >
         <input
+          id={`file-upload-${label}`}
           ref={fileInputRef}
           type="file"
           accept={accept}
