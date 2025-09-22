@@ -66,30 +66,13 @@ export const Form = observer(() => {
 
   const validationConfig = {
     stepFields: {
-      1: [
-        "first_name",
-        "last_name",
-        "email",
-        "companyName",
-        "targetGEOs",
-        "websiteLink",
-        "reference",
-      ] as (keyof AdvertiserApplicationFormValues)[],
-      2: [
-        "stayInTouch",
-        "refferedByPartner",
-        "termsAndConditions",
-      ] as (keyof AdvertiserApplicationFormValues)[],
+      1: ["first_name", "last_name", "email", "companyName", "targetGEOs", "websiteLink", "reference"] as (keyof AdvertiserApplicationFormValues)[],
+      2: ["stayInTouch", "refferedByPartner", "termsAndConditions"] as (keyof AdvertiserApplicationFormValues)[],
     },
     requiredSteps: [1, 2],
     customValidation: {
       2: (values: AdvertiserApplicationFormValues) => {
-        const hasRefferedByPartner = !!(
-          values.refferedByPartner &&
-          values.refferedByPartner.trim().length > 0 &&
-          (values.refferedByPartner === "Yes" ||
-            values.refferedByPartner === "No")
-        );
+        const hasRefferedByPartner = !!(values.refferedByPartner && values.refferedByPartner.trim().length > 0 && (values.refferedByPartner === "Yes" || values.refferedByPartner === "No"));
 
         const hasTermsAndConditions = values.termsAndConditions || false;
 
@@ -98,16 +81,9 @@ export const Form = observer(() => {
     },
   };
 
-  const { isCurrentStepValid } = useStepValidation(
-    control,
-    errors,
-    currentStep,
-    validationConfig
-  );
+  const { isCurrentStepValid } = useStepValidation(control, errors, currentStep, validationConfig);
 
-  const formId = isEn
-    ? `${process.env.NEXT_PUBLIC_HS_FORM_ID_EN}`
-    : `${process.env.NEXT_PUBLIC_HS_FORM_ID_RU}`;
+  const formId = isEn ? `${process.env.NEXT_PUBLIC_HS_FORM_ID_EN}` : `${process.env.NEXT_PUBLIC_HS_FORM_ID_RU}`;
 
   const onSubmit = async (data: AdvertiserApplicationFormValues) => {
     try {
@@ -139,10 +115,7 @@ export const Form = observer(() => {
   };
 
   const nextStep = async () => {
-    const currentStepFields =
-      validationConfig.stepFields[
-        currentStep as keyof typeof validationConfig.stepFields
-      ] || [];
+    const currentStepFields = validationConfig.stepFields[currentStep as keyof typeof validationConfig.stepFields] || [];
 
     const isValid = await trigger(currentStepFields);
 
@@ -171,27 +144,15 @@ export const Form = observer(() => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} id="form_ml092e">
       {renderCurrentStep()}
 
       <div className={styles.submitButtonContainer}>
-        <SubmitButton
-          totalSteps={totalSteps}
-          nextStep={nextStep}
-          isCurrentStepValid={isCurrentStepValid}
-          onSubmit={() => handleSubmit(onSubmit)()}
-          isLoading={isLoading}
-          hasError={hasError}
-          isSuccess={isSuccess}
-        />
+        <SubmitButton totalSteps={totalSteps} nextStep={nextStep} isCurrentStepValid={isCurrentStepValid} onSubmit={() => handleSubmit(onSubmit)()} isLoading={isLoading} hasError={hasError} isSuccess={isSuccess} />
 
         {currentStep === totalSteps && (
           <div>
-            <FormCheckbox
-              control={control}
-              name="subscribeToNewsletter"
-              label={t("form_subscribe_newsletter")}
-            />
+            <FormCheckbox control={control} name="subscribeToNewsletter" label={t("form_subscribe_newsletter")} />
 
             <FormCheckbox
               control={control}
@@ -199,26 +160,10 @@ export const Form = observer(() => {
               label={
                 <>
                   {t("form_terms_conditions")}{" "}
-                  <a
-                    href={
-                      isEn
-                        ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf"
-                        : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={isEn ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf" : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"} target="_blank" rel="noopener noreferrer">
                     {t("form_privacy_policy")}
                   </a>{" "}
-                  <a
-                    href={
-                      isEn
-                        ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
-                        : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={isEn ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf" : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"} target="_blank" rel="noopener noreferrer">
                     {t("form_terms_of_use")}
                   </a>
                   *
