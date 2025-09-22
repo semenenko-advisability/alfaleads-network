@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import axios from "axios";
 import FormData from "form-data";
+import { AffiliateApplicationFormTypes } from "@/types/AffiliateApplicationFormTypes";
 
 const affiseUrl = process.env.AFFISE_URL;
 const affiseToken = process.env.AFFISE_TOKEN;
@@ -67,7 +68,7 @@ async function uploadDocument(doc: File): Promise<string> {
   }
 }
 
-async function sendToAffise(payload: any) {
+async function sendToAffise(payload: AffiliateApplicationFormTypes) {
   try {
     return await axios.post(
       `${affiseUrl}/api/alfaleads/affiliate/register`,
@@ -164,12 +165,9 @@ export async function POST(request: Request) {
     const discovery_info = formData.get("discovery_info") as string;
 
     // Parse UTM
-    const full_url = formData.get("full_url") as string;
-    const utm_source = formData.get("utm_source") as string;
-    const utm_medium = formData.get("utm_medium") as string;
-    const utm_campaign = formData.get("utm_campaign") as string;
-    const utm_content = formData.get("utm_content") as string;
-    const utm_term = formData.get("utm_term") as string;
+    const utm = JSON.parse(
+      formData.get("utm") as string
+    ) as AffiliateApplicationFormTypes["utm"];
 
     // Upload documents
     const docs = formData.getAll("documents") as File[];
@@ -231,7 +229,7 @@ export async function POST(request: Request) {
     }
 
     // Payload for Affise
-    const payload = {
+    const payload: AffiliateApplicationFormTypes = {
       lang,
       first_name,
       last_name,
@@ -247,13 +245,7 @@ export async function POST(request: Request) {
       target_countries,
       newsletter,
       discovery_info,
-      // UTM
-      full_url,
-      utm_source,
-      utm_medium,
-      utm_campaign,
-      utm_content,
-      utm_term,
+      utm,
     };
 
     console.log("[Affise payload]", JSON.stringify(payload, null, 2));
