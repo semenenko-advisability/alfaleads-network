@@ -73,24 +73,49 @@ export const Form = observer(() => {
 
   const validationConfig = {
     stepFields: {
-      1: ["first_name", "last_name", "email", "password", "messengers", "username"] as (keyof AffiliateApplicationFormValues)[],
-      2: ["experience", "trafficSources"] as (keyof AffiliateApplicationFormValues)[],
-      3: ["verticals", "refferedByPartner", "termsAndConditions"] as (keyof AffiliateApplicationFormValues)[],
+      1: [
+        "first_name",
+        "last_name",
+        "email",
+        "password",
+        "messengers",
+        "username",
+      ] as (keyof AffiliateApplicationFormValues)[],
+      2: [
+        "experience",
+        "trafficSources",
+      ] as (keyof AffiliateApplicationFormValues)[],
+      3: [
+        "verticals",
+        "refferedByPartner",
+        "termsAndConditions",
+      ] as (keyof AffiliateApplicationFormValues)[],
     },
     requiredSteps: [1, 2, 3],
     customValidation: {
       2: (values: AffiliateApplicationFormValues) => {
-        const hasTrafficSources = !!(values.trafficSources && values.trafficSources.trim().length > 0);
+        const hasTrafficSources = !!(
+          values.trafficSources && values.trafficSources.trim().length > 0
+        );
 
-        const hasDocuments = !!(values.documents && values.documents.length > 0);
+        const hasDocuments = !!(
+          values.documents && values.documents.length > 0
+        );
         const cannotAccessStats = values.cannotAccessStats || false;
         const documentsValid = hasDocuments || cannotAccessStats;
 
         return hasTrafficSources && documentsValid;
       },
       3: (values: AffiliateApplicationFormValues) => {
-        const hasVerticals = !!(values.verticals && values.verticals.length > 0);
-        const hasRefferedByPartner = !!(values.refferedByPartner && values.refferedByPartner.trim().length > 0 && (values.refferedByPartner === "Yes" || values.refferedByPartner === "No"));
+        const hasVerticals = !!(
+          values.verticals && values.verticals.length > 0
+        );
+        const hasRefferedByPartner = !!(
+          values.refferedByPartner &&
+          values.refferedByPartner.trim().length > 0 &&
+          (values.refferedByPartner === "Yes" ||
+            values.refferedByPartner === "No")
+        );
 
         const hasTermsAndConditions = values.termsAndConditions === true;
 
@@ -99,7 +124,12 @@ export const Form = observer(() => {
     },
   };
 
-  const { isCurrentStepValid } = useStepValidation(control, errors, currentStep, validationConfig);
+  const { isCurrentStepValid } = useStepValidation(
+    control,
+    errors,
+    currentStep,
+    validationConfig
+  );
 
   const onSubmit = async (data: AffiliateApplicationFormValues) => {
     try {
@@ -108,6 +138,8 @@ export const Form = observer(() => {
       setErrorMessage(null);
       setIsSuccess(false);
 
+      ym(103966710, "reachGoal", isEn ? "form_submit_affiliates_en" : "form_submit_affiliates_ru");
+      
       console.log("Form submitted:", data);
 
       await postAffiliateApplicationFormData(data, locale);
@@ -142,7 +174,10 @@ export const Form = observer(() => {
   };
 
   const nextStep = async () => {
-    const currentStepFields = validationConfig.stepFields[currentStep as keyof typeof validationConfig.stepFields] || [];
+    const currentStepFields =
+      validationConfig.stepFields[
+        currentStep as keyof typeof validationConfig.stepFields
+      ] || [];
 
     await trigger(currentStepFields);
 
@@ -173,15 +208,28 @@ export const Form = observer(() => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.form} id="form_1b8g28">
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       {renderCurrentStep()}
 
       <div className={styles.submitButtonContainer}>
-        <SubmitButton totalSteps={totalSteps} nextStep={nextStep} isCurrentStepValid={isCurrentStepValid} onSubmit={() => handleSubmit(onSubmit)()} isLoading={isLoading} hasError={hasError} errorMessage={errorMessage} isSuccess={isSuccess} />
+        <SubmitButton
+          totalSteps={totalSteps}
+          nextStep={nextStep}
+          isCurrentStepValid={isCurrentStepValid}
+          onSubmit={() => handleSubmit(onSubmit)()}
+          isLoading={isLoading}
+          hasError={hasError}
+          errorMessage={errorMessage}
+          isSuccess={isSuccess}
+        />
 
         {currentStep === totalSteps && (
           <div>
-            <FormCheckbox control={control} name="subscribeToNewsletter" label={t("form_subscribe_newsletter")} />
+            <FormCheckbox
+              control={control}
+              name="subscribeToNewsletter"
+              label={t("form_subscribe_newsletter")}
+            />
 
             <FormCheckbox
               control={control}
@@ -189,11 +237,27 @@ export const Form = observer(() => {
               label={
                 <>
                   {t("form_terms_conditions")}{" "}
-                  <a href={isEn ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf" : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-Privacy-Policy-Alfaleads-Network.pdf"
+                        : "/documents/ru/ru-Privacy-Policy-Alfaleads-Network.pdf"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {t("form_privacy_policy")}
                   </a>
                   {" & "}
-                  <a href={isEn ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf" : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={
+                      isEn
+                        ? "/documents/en/en-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                        : "/documents/ru/ru-TERMS-AND-CONDITIONS-ALFALEADS-NETWORK-AFFILIATE-PROGRAM.pdf"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {t("form_terms_of_use")}
                   </a>
                   *
