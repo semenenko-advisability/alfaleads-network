@@ -74,12 +74,14 @@ export const Analytics = ({ nonce }: AnalyticsProps) => {
               })(window,document,'script','dataLayer','GTM-TDB64V3Q');
             `}
           </Script>
-          <>
-            {`
-              <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDB64V3Q"
-              height="0" width="0" style="display:none;visibility:hidden"></iframe></noScript>
-            `}
-          </>
+          <noscript
+            dangerouslySetInnerHTML={{
+              __html: `
+                <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDB64V3Q"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+              `,
+            }}
+          />
         </>
       )}
 
