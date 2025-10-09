@@ -138,7 +138,7 @@ export const Form = observer(() => {
       setErrorMessage(null);
       setIsSuccess(false);
 
-      window.ym(parseInt(process.env.NEXT_PUBLIC_YANDEX_METRICA_ID, 10), "reachGoal", isEn ? "form_submit_affiliates_en" : "form_submit_affiliates_ru");
+      window.ym(103966710, "reachGoal", isEn ? "form_submit_affiliates_en" : "form_submit_affiliates_ru");
 
       console.log("Form submitted:", data);
 

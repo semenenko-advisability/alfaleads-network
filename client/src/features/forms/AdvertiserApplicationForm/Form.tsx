@@ -115,7 +115,7 @@ export const Form = observer(() => {
       setHasError(false);
       setIsSuccess(false);
 
-      window.ym(parseInt(process.env.NEXT_PUBLIC_YANDEX_METRICA_ID, 10), "reachGoal", isEn ? "form_submit_advertisers_en" : "form_submit_advertisers_ru");
+      window.ym(103966710, "reachGoal", isEn ? "form_submit_advertisers_en" : "form_submit_advertisers_ru");
 
       console.log("Form submitted:", data);
       await postAdvertiserApplicationFormData(data, formId);
